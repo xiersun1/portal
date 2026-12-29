@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>星屑アルケミー / Starlight Merge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="同じ星をくっつけて、銀河をつくる。なぞって落とすだけの物理合成パズル。">
+<meta name="theme-color" content="#0a1236">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="星屑アルケミー / Starlight Merge">
+<meta property="og:description" content="同じ星をくっつけて、銀河をつくる。なぞって落とすだけの物理合成パズル。">
+<meta property="og:image" content="cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d3c8f'/%3E%3Cpath d='M16 4.500l3.500 7.400 8 1-5.900 5.600 1.500 8L16 22.600l-7.100 3.900 1.500-8-5.900-5.600 8-1z' fill='%23ffd63a' stroke='%23fff6dc' stroke-width='1.200' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261225">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path d="m16 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.400" height="14" rx="1.800" fill="currentColor"/><rect x="13.600" y="5" width="4.400" height="14" rx="1.800" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-shake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-13 24 25)"><path d="M16 9.500h16M18 10v4.600a4 4 0 0 1-1.300 2.900A9 9 0 0 0 13.500 24v10.500a5.500 5.500 0 0 0 5.500 5.500h10a5.500 5.500 0 0 0 5.500-5.500V24a9 9 0 0 0-3.200-6.500 4 4 0 0 1-1.300-2.900V10"/><g fill="currentColor" stroke="none"><circle cx="20" cy="33.500" r="3"/><circle cx="27.600" cy="31.600" r="4"/><circle cx="21.500" cy="26" r="2.200"/></g></g><path d="M6 17.500c-2.600 4.300-2.600 9.200 0 13.500M42 17.500c2.600 4.300 2.600 9.200 0 13.500"/></g></symbol>
+    <symbol id="i-erase" viewBox="0 0 48 48"><path d="M37.500 5 22 21.500M43 10.500 26.500 26M37.500 5c3-1.800 7.300 2.500 5.500 5.500" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><path d="m15.500 21.500 3.500 6.900 7.700 1-5.600 5.400 1.400 7.700-7-3.700-7 3.700 1.400-7.700-5.600-5.400 7.700-1z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+    <symbol id="i-skin" viewBox="0 0 48 48"><path d="M24 6C13 6 5 13.600 5 23.500S12.600 42 22 42c3 0 4.400-1.900 4.400-4.100 0-2-1.500-2.900-1.500-4.700 0-2.300 1.900-3.700 4.300-3.700H34c5.200 0 9-3.600 9-8.700C43 12.400 34.800 6 24 6z" fill="none" stroke="currentColor" stroke-width="3.300" stroke-linejoin="round"/><g fill="currentColor"><circle cx="14" cy="22.500" r="3.300"/><circle cx="21" cy="14.500" r="3.300"/><circle cx="31.500" cy="15.500" r="3.300"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 48 48"><path d="M19 27.500V9.700a3.700 3.700 0 0 1 7.400 0v11.200l10.300 2.300a5 5 0 0 1 3.900 5.700l-1.500 9.300A7.500 7.500 0 0 1 31.700 44.500H24a8 8 0 0 1-6.400-3.200L9.300 30.200a3.400 3.400 0 0 1 4.900-4.700z" fill="currentColor" stroke="#2a1350" stroke-width="2.600" stroke-linejoin="round"/><path d="M26.400 21v6M31.600 22.200v5.300M36.500 23.500v4.600" stroke="#2a1350" stroke-width="2.200" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13c-4-3.600-9.500-4.800-17-4.500V37c7.500-.3 13 .9 17 4.500 4-3.600 9.500-4.800 17-4.500V8.500C33.500 8.200 28 9.400 24 13zM24 13v28" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linejoin="round"/></symbol>
+    <symbol id="i-daily" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M7 19h34M16 6v7M32 6v7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="m24 23 2.3 4.6 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7z" fill="currentColor"/></symbol>
+    <symbol id="i-hold" viewBox="0 0 48 48"><path d="M12 19a13 13 0 0 1 22-6M36 29a13 13 0 0 1-22 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M35 8v7h-7M13 40v-7h7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="currentColor"/></symbol>
+
+    <symbol id="r-gravity" viewBox="0 0 48 48"><path d="M29.500 8.500A15.600 15.600 0 1 0 39.500 29 13 13 0 0 1 29.500 8.500z" fill="currentColor"/><circle cx="37.500" cy="13" r="4.200" fill="currentColor"/><path d="M31.500 21.500c2.800.6 5.700-.3 7.700-2.300" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+    <symbol id="r-golden" viewBox="0 0 48 48"><path d="M7.500 35V14h33v21zM28.500 14v21M28.500 27h12M33 27v8" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" opacity=".7"/><path d="M7.500 35c0-11.600 9.400-21 21-21 6.600 0 12 5.800 12 13 0 4.400-3.400 8-7.500 8-2.500 0-4.500-2-4.500-4.200" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="r-comet" viewBox="0 0 48 48"><path d="M17 21 41 6.500M22.500 25.500 42 15M25.500 32 41.500 25" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/><path d="m14.500 21.500 3.400 6.700 7.500 1-5.400 5.200 1.300 7.400-6.800-3.500-6.700 3.500 1.300-7.400-5.400-5.200 7.400-1z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="r-oracle" viewBox="0 0 48 48"><path d="M5 25s7.200-11.500 19-11.500S43 25 43 25s-7.200 11.500-19 11.500S5 25 5 25z" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linejoin="round"/><path d="m24 17.500 2 5 5.400 2.500-5.400 2.400-2 5.100-2-5.100-5.400-2.400 5.400-2.500z" fill="currentColor"/><path d="M24 4.500v4M11.500 7.500l2 3.600M36.500 7.500l-2 3.600" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="r-hour" viewBox="0 0 48 48"><path d="M12.500 6.500h23M12.500 41.500h23M16 7v7c0 6 6.500 7 6.500 10S16 28 16 34v7M32 7v7c0 6-6.500 7-6.500 10S32 28 32 34v7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.500 16h11c-1 3.200-3.800 4.600-5.500 6.500-1.700-1.900-4.500-3.300-5.500-6.500zM18.500 38.500c.4-4.500 3.500-6.500 5.500-6.500s5.100 2 5.500 6.500z" fill="currentColor"/></symbol>
+    <symbol id="r-twin" viewBox="0 0 48 48"><path d="m31 8 3.600 7.300 8.100 1.100-5.900 5.600 1.500 8L31 26.200 23.700 30l1.500-8-5.900-5.600 8.100-1.100z" fill="currentColor" opacity=".62"/><path d="m17 16.500 3.900 7.800 8.600 1.200-6.300 6 1.600 8.500-7.800-4.100L9.200 40l1.600-8.500-6.300-6 8.600-1.200z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+    <symbol id="r-tiny" viewBox="0 0 48 48"><path d="M18.500 6.500h11M20.500 7v11.500L10.300 36a4.200 4.200 0 0 0 3.600 6.300h20.200a4.200 4.200 0 0 0 3.600-6.300L27.500 18.500V7" fill="none" stroke="currentColor" stroke-width="3.300" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.500 31.500h15l3 5.300a1.700 1.700 0 0 1-1.500 2.500H15a1.700 1.700 0 0 1-1.500-2.500z" fill="currentColor"/><circle cx="24" cy="25.500" r="2.200" fill="currentColor"/></symbol>
+    <symbol id="r-echo" viewBox="0 0 48 48"><path d="M24 12.500 32 20l-3 14h-10l-3-14z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.500 15.500c-3 5.300-3 11.700 0 17M37.500 15.500c3 5.300 3 11.700 0 17" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/><path d="M24 5v3M24 38.500v3" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/></symbol>
+    <symbol id="r-shaker" viewBox="0 0 48 48"><path d="M12 13.500a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v4.500H12z" fill="currentColor"/><path d="M14 21h20l-2.300 16.700a4 4 0 0 1-4 3.500h-7.400a4 4 0 0 1-4-3.500z" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linejoin="round"/><g fill="currentColor"><circle cx="21" cy="27.500" r="1.900"/><circle cx="27" cy="31" r="1.900"/><circle cx="21.500" cy="35" r="1.700"/></g></symbol>
+    <symbol id="r-tweezer" viewBox="0 0 48 48"><path d="M37.500 5 17 25.500M43 10.500 22.500 31M37.500 5c3-1.800 7.300 2.500 5.500 5.500M17 25.500l-4.500 10M22.500 31l-10 4.500" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="39" r="4.500" fill="currentColor"/></symbol>
+    <symbol id="r-pocket" viewBox="0 0 48 48"><path d="M10 14h28v13c0 8.5-6.2 14.5-14 14.5S10 35.5 10 27V14z" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/><path d="M10 20h28" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m24 23 2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z" fill="currentColor"/><path d="M17 9l7-4 7 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="r-magnet2" viewBox="0 0 48 48"><circle cx="16" cy="24" r="9.5" fill="currentColor" opacity=".82"/><circle cx="32" cy="24" r="9.5" fill="currentColor"/><path d="M24 9v6M24 33v6M18 11l6 5 6-5M18 37l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="app" data-skin="sky">
+  <div id="bgs" aria-hidden="true"></div>
+
+  <div id="hud">
+    <h1 id="brand"><canvas aria-hidden="true"></canvas><span class="sr">星屑アルケミー Starlight Merge</span></h1>
+
+    <section id="card" class="label" aria-label="スコア">
+      <p class="caps"><span>スコア</span><span id="bestLine">ベスト <b id="best">0</b></span></p>
+      <output id="score" aria-live="off">0</output>
+      <div id="tube" role="img" aria-label="錬成ゲージ"><i id="xp"></i><span id="lv">錬成 Lv.1</span></div>
+      <div id="dailyBar" hidden></div>
+      <div id="seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path id="wax"/><circle cx="50" cy="50" r="35" class="rail"/><circle cx="50" cy="50" r="35" id="arc" pathLength="100"/></svg>
+        <b id="mult">x1</b>
+      </div>
+    </section>
+    <div id="relics" aria-label="持っている錬成カード"></div>
+
+    <button id="ring" type="button" aria-label="星の図鑑をひらく"><canvas id="ringcv"></canvas><canvas id="nextcv"></canvas></button>
+
+    <div id="sys">
+      <button id="bMute" class="round" type="button" aria-label="音を消す"><svg><use href="#i-sound"/></svg></button>
+      <button id="bPause" class="round" type="button" aria-label="一時停止"><svg><use href="#i-pause"/></svg></button>
+    </div>
+
+    <div id="stage"></div>
+
+    <div id="tools">
+      <div id="items">
+        <button id="bHold" class="item hold" type="button" aria-label="ホールド"><canvas id="holdcv" aria-hidden="true"></canvas><span class="nm"><b>ホールド</b><small>手持ちと交換</small></span><b class="short">ホールド</b><i class="badge key">H</i></button>
+        <button id="bShake" class="item" type="button"><svg><use href="#i-shake"/></svg><span class="nm"><b>星くずシェイク</b><small>瓶を揺らす</small></span><b class="short">シェイク</b><i class="badge">1</i></button>
+        <button id="bErase" class="item" type="button"><svg><use href="#i-erase"/></svg><span class="nm"><b>小玉を1個消去</b><small>ピンチ回避</small></span><b class="short">1個消去</b><i class="badge">1</i></button>
+      </div>
+      <div id="links">
+        <button id="bDaily" class="link" type="button"><svg><use href="#i-daily"/></svg><b class="short">今日の調合</b><b class="long">今日の調合</b><i class="dot" id="dailyDot" hidden></i></button>
+        <button id="bSkin" class="link" type="button"><svg><use href="#i-skin"/></svg><b class="short">スキン</b><b class="long">スキンを着せかえる</b></button>
+        <button id="bMemo" class="link" type="button" hidden><span class="emo">💰</span><b class="short">メモ</b><b class="long">マネタイズ設計メモ</b></button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <div id="intro">
+    <canvas id="logo" aria-hidden="true"></canvas>
+    <p id="hint">なぞってねらい、はなして落とす</p>
+    <svg id="finger" aria-hidden="true"><use href="#i-hand"/></svg>
+  </div>
+  <div id="eraseBar" hidden><span>消したい小玉をタップ</span><button id="bEraseNo" type="button">やめる</button></div>
+  <div id="banner" class="label" hidden><canvas></canvas><p><small></small><b></b></p></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<dialog id="dDraft" aria-labelledby="tDraft">
+  <div class="draft">
+    <h2 id="tDraft">錬成カードを1枚えらぶ</h2>
+    <p id="pDraft"></p>
+    <div id="cards"></div>
+  </div>
+</dialog>
+
+<dialog id="dOffer" aria-labelledby="tOffer">
+  <div class="sheet label">
+    <div class="medal big" id="offerIcon"><svg><use href="#i-shake"/></svg></div>
+    <h2 id="tOffer"></h2>
+    <p id="pOffer"></p>
+    <div class="two pick"><button class="btn" type="button" data-v="ad" id="bOfferAd">📺 広告を見て回復</button><button class="btn" type="button" data-v="no">見ないで続ける</button></div>
+  </div>
+</dialog>
+
+<dialog id="dAd" aria-labelledby="tAd">
+  <div class="ad">
+    <header><h2 id="tAd">スポンサー動画</h2><button class="skip" type="button" data-v="skip" id="bSkip"></button></header>
+    <div class="spot" aria-hidden="true">
+      <canvas id="adcv"></canvas>
+      <p><b>流れ星便</b><span>願いごと、3秒でお届け。</span></p>
+    </div>
+    <footer><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rail"/><circle cx="22" cy="22" r="18" id="adArc" pathLength="100"/></svg><b id="adNum">3</b><p id="adNote"></p></footer>
+  </div>
+</dialog>
+
+<dialog id="dOver" aria-labelledby="tOver">
+  <div class="sheet label">
+    <h2 id="tOver">瓶があふれた！</h2>
+    <p>光っている上位3段を消して、続きから遊べます。</p>
+    <div class="two pick"><button class="btn" type="button" data-v="go" id="bCont"></button><button class="btn" type="button" data-v="end">結果を見る</button></div>
+    <p class="fine" id="pOver"></p>
+  </div>
+</dialog>
+
+<dialog id="dResult" aria-labelledby="tRes">
+  <div class="sheet label">
+    <h2 id="tRes"></h2>
+    <div class="final"><canvas id="resOrb" aria-hidden="true"></canvas><output id="resScore">0</output></div>
+    <p id="resNear"></p>
+    <dl id="resStats"></dl>
+    <button class="btn wide" type="button" data-v="again">もう一回</button>
+    <div class="two"><button class="btn quiet" type="button" id="bShare">結果をシェア</button><button class="btn quiet" type="button" id="bResBook">星の図鑑</button></div>
+  </div>
+</dialog>
+
+<dialog id="dPause" aria-labelledby="tPause">
+  <div class="sheet label">
+    <h2 id="tPause">ひと休み</h2>
+    <button class="btn wide" type="button" data-v="ok">つづける</button>
+    <div class="switches"><label><input type="checkbox" id="swSe"><i></i>音を鳴らす</label><label><input type="checkbox" id="swBgm"><i></i>BGMを流す</label></div>
+    <div class="two"><button class="btn quiet" type="button" id="bPBook">星の図鑑</button><button class="btn quiet" type="button" data-v="restart">最初からやり直す</button></div>
+    <ul id="owned"></ul>
+    <p class="fine keysHelp">キーボード: ← → でねらう、スペースで落とす、H ホールド、1 シェイク、2 消去、カード 1〜3、M 消音</p>
+  </div>
+</dialog>
+
+<dialog id="dBook" aria-labelledby="tBook">
+  <div class="sheet label broad">
+    <header><h2 id="tBook">星の図鑑</h2><button class="x" type="button" data-v="x" aria-label="とじる"><svg><use href="#i-close"/></svg></button></header>
+    <div class="scroll"><p id="pBook"></p><div id="shelf"></div></div>
+  </div>
+</dialog>
+
+<dialog id="dShop" aria-labelledby="tShop">
+  <div class="sheet label shop">
+    <header><h2 id="tShop">スターライトパック</h2><button class="x" type="button" data-v="x" aria-label="とじる"><svg><use href="#i-close"/></svg></button></header>
+    <div class="scroll">
+      <div id="skins" role="radiogroup" aria-label="スキンを試着する">
+        <button type="button" role="radio" data-skin="sky"><canvas></canvas><b><i>🌌</i> 夜空アルケミー</b><small></small></button>
+        <button type="button" role="radio" data-skin="stained"><canvas></canvas><b><i>🪟</i> ステンドグラス</b><small></small></button>
+        <button type="button" role="radio" data-skin="wagashi"><canvas></canvas><b><i>🍵</i> 和菓子スイカ</b><small></small></button>
+        <button type="button" role="radio" data-skin="jewel"><canvas></canvas><b><i>💎</i> 宝石クリスタル</b><small></small></button>
+      </div>
+      <canvas id="lineup" aria-hidden="true"></canvas>
+      <ul id="perks"><li>スキン2種。星も瓶も背景も音色も変わる</li><li>リトライ時の全画面広告なし</li><li>広告を見ずにアイテムを回復</li></ul>
+    </div>
+    <button class="btn wide" type="button" id="bBuy"></button>
+    <p class="fine" id="pShop"></p>
+  </div>
+</dialog>
+
+<dialog id="dDaily" aria-labelledby="tDaily">
+  <div class="sheet label daily">
+    <header><h2 id="tDaily">今日の調合</h2><button class="x" type="button" data-v="x" aria-label="とじる"><svg><use href="#i-close"/></svg></button></header>
+    <p id="dailySub" class="dailySub"></p>
+    <ul id="dailyGoals"></ul>
+    <p id="dailyBest" class="fine"></p>
+    <button class="btn wide" type="button" data-v="play" id="bDailyPlay">今日の調合に挑戦する</button>
+    <button class="btn quiet wide" type="button" data-v="normal" id="bDailyNormal" hidden>通常モードにもどる</button>
+  </div>
+</dialog>
+
+<dialog id="dMemo" aria-labelledby="tMemo">
+  <div class="sheet label memo">
+    <header><h2 id="tMemo">💰 マネタイズ設計メモ</h2><button class="x" type="button" data-v="x" aria-label="とじる"><svg><use href="#i-close"/></svg></button></header>
+    <div class="scroll" id="memoBody"></div>
+  </div>
+</dialog>
+
+<script src="game.js?v=20261225"></script>
+</body>
+</html>

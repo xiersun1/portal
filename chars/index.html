@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual-First Viral Character Designs — オリジナル6体ピッチギャラリー</title>
+  <style>
+    :root {
+      --bg: #0c0c10;
+      --card: #15151d;
+      --border: #2a2a38;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f43f5e;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1c1426 0%, #0c0c10 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 18px 48px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1420px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: clamp(1.35rem, 2.8vw, 2rem); letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; max-width: 820px; }
+    .formula-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; color: #e5e7eb;
+    }
+    .pill strong { color: #fb7185; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 22px;
+    }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(244,63,94,0.55); }
+    .img-wrap {
+      position: relative; background: #09090d; cursor: zoom-in; aspect-ratio: 16 / 9; overflow: hidden;
+    }
+    .img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.25s ease;
+    }
+    .img-wrap:hover img { transform: scale(1.02); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(0,0,0,0.72); color: #fff; font-size: 0.72rem;
+      padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+    }
+    .body { padding: 16px 18px 18px; }
+    .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .num {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      padding: 2px 8px; border-radius: 6px; margin-right: 6px; color: #09090d;
+    }
+    .title { font-size: 1.15rem; font-weight: 800; }
+    .en { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .tag {
+      font-size: 0.74rem; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #d1d5db;
+    }
+    .swatches { display: inline-flex; gap: 5px; align-items: center; }
+    .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
+    .meta-grid { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 0.85rem; }
+    .meta-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 9px 12px;
+    }
+    .meta-box b { color: #fcd34d; display: block; font-size: 0.75rem; margin-bottom: 2px; }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 18px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🎨 ビジュアル1発でバズる完全オリジナルキャラデザ（6方向）</h1>
+        <p class="sub">ファム・スール／超てんちゃん／Helltaker系譜の「0.5秒で記憶に残る記号シルエット × 2〜3色コントラスト × 激カワ×ヤバいギャップ × 対面ゲーム映え」を分析し、完全オリジナルIPとして6系統を設計。画像クリックで全画面拡大。</p>
+      </div>
+    </header>
+
+    <div class="formula-bar">
+      <span class="pill"><strong>① 記号シルエット</strong>：影絵5秒で判別</span>
+      <span class="pill"><strong>② 3色ロック</strong>：Xタイムライン＆Steamサムネ最強視認性</span>
+      <span class="pill"><strong>③ 激カワ×背徳</strong>：天使顔↔狂気顔の極端ギャップ</span>
+      <span class="pill"><strong>④ ファンアート耐性</strong>：描きやすい太線＆大胆モチーフ</span>
+    </div>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="" />
+  </div>
+
+  <script>
+    const CHARS = [
+      {
+        id: '01',
+        name: 'ネムリ・ノクチルカ',
+        en: 'Nemuri Noctiluca',
+        img: './01_nemuri_insomnia_nurse.jpg',
+        accent: '#5eead4',
+        colors: ['#161c2e', '#5eead4', '#f8fafc', '#f472b6'],
+        tags: ['不眠症ナース悪魔', 'メンヘラ×医療サイケ', '時計針ぐるぐる目', '羊もこもこカーデ'],
+        silhouette: 'おでこアイマスク＋小さな悪魔角＋お団子ツイン＋光るドクロ薬瓶＋注射器ペン。',
+        hook: '深夜2時の病室で対面する「致死量ギリギリのお薬ルーレット／不眠症カウンセリング」系。優しげな笑顔→発作みたいなグルグル目の落差が強烈。'
+      },
+      {
+        id: '02',
+        name: 'ルージュ・ベレッタ',
+        en: 'Rouge Beretta',
+        img: './02_rouge_casino_bunny.jpg',
+        accent: '#ef4444',
+        colors: ['#111116', '#dc2626', '#f8fafc', '#f59e0b'],
+        tags: ['折れ耳カジノバニー', 'ドSディーラー', 'ギザ歯×ダイス瞳', '負けず嫌い垂れ耳'],
+        silhouette: '左耳ピン立ち（金リング＋スペード）×右耳ボキ折れ（巨大安全ピン）の非対称バニーシルエット＋白インナーの黒姫カット。',
+        hook: 'Helltaker×賭ケグルイ×Buckshot Roulette系。勝ってる時のドヤ顔と、負けて両耳ぺたんと垂れてむくれる3番目表情のギャップでファンアート確定。'
+      },
+      {
+        id: '03',
+        name: 'パチコ・エラー (404)',
+        en: 'Pachiko // 404',
+        img: './03_pachiko_y2k_virus.jpg',
+        accent: '#a3e635',
+        colors: ['#111827', '#22d3ee', '#a3e635', '#f472b6'],
+        tags: ['平成レトロPCウイルス', 'Y2K×地雷サイバー', 'コンセント毛先ツインテ', 'BSODオッドアイ'],
+        silhouette: 'コイルコード＆黄色プラグで終わる巨大水色ツインテ＋猫耳アンテナヘッドホン＋警告[!]＆[×]ヘアピン＋フロッピーチャーム。',
+        hook: 'NEEDY GIRL OVERDOSE×MiSide系。「他のファイル消されたくなかったら私と遊んで？」と画面ガラスの内側から迫るデスクトップ常駐ホラー×コメディ。'
+      },
+      {
+        id: '04',
+        name: 'ベルゼ・スウィーティ',
+        en: 'Belze Sweety',
+        img: './04_belze_diner_demon.jpg',
+        accent: '#f472b6',
+        colors: ['#f9a8d4', '#3b1d14', '#18181b', '#a855f7'],
+        tags: ['暴食50sダイナー悪魔', 'ハエのホログラム羽', '毒カワ×アメリカンレトロ', 'ローラースケート'],
+        silhouette: 'ホイップクリーム渦巻きお団子（チョコ垂れ毛先）＋チェリー爆弾ピン＋市松模様ウェイトレス帽＋半透明ホログラム虫羽＋毒紫シェイク。',
+        hook: '深夜の呪われたダイナーで「毒入り巨大パフェ／シェイク」を押し付け合う毒見ロシアン＆ハイテンション接客アクション。グッズ・フィギュア化映え最強。'
+      },
+      {
+        id: '05',
+        name: 'キサラギ・カラス',
+        en: 'Kisaragi Karasu',
+        img: './05_karasu_occult_mikogal.jpg',
+        accent: '#f59e0b',
+        colors: ['#141414', '#dc2626', '#facc15', '#faf5eb'],
+        tags: ['呪い質屋の巫女ギャル', '和風オカルト×ダウナー', '巨大お札ヘアピン', '三つ目カラス相棒'],
+        silhouette: '黒ウルフカット＋蛍光黄インナー＋頭に斜め貼りされた巨大黄色お札＋肩に乗る真顔の三つ目カラス＋オフショル現代巫女。',
+        hook: '呪物とガラクタを見抜く「怪異質屋・真贋鑑定カウンターゲーム」（Papers, Pleaseの和風怪異版）。ダウナー色気と猫目ホラー覚醒の落差が国内外で刺さる。'
+      },
+      {
+        id: '06',
+        name: 'ミミ・ミミック',
+        en: 'Mimi Mimic',
+        img: './06_mimi_mimic_nun.jpg',
+        accent: '#c084fc',
+        colors: ['#18181f', '#d97706', '#e2dcf5', '#9333ea'],
+        tags: ['宝箱ミミック擬態シスター', '一発ネタ最強シルエット', '鍵穴の瞳×南京錠チョーカー', 'ギザ歯＆長舌'],
+        silhouette: 'シスターのベール自体が「牙の生えた木製ゴールド宝箱の蓋」！首に巨大南京錠、瞳が黄金の鍵穴、手に巨大スケルトンキー。',
+        hook: '0.2秒で「えっベールがミミックじゃんｗｗ最高！」とバズる一撃必殺アイデア。聖女スマイル→下顎まで宝箱がパカッと開く3番目表情が完全にX万バズ仕様。'
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = CHARS.map(c => `
+      <article class="card">
+        <div class="img-wrap" onclick="openLb('${c.img}')">
+          <img src="${c.img}" alt="${c.name}" loading="lazy" />
+          <span class="zoom-hint">🔍 クリックで拡大</span>
+        </div>
+        <div class="body">
+          <div class="head-row">
+            <div>
+              <span class="num" style="background:${c.accent}">#${c.id}</span>
+              <span class="title">${c.name}</span>
+              <span class="en">${c.en}</span>
+            </div>
+            <div class="swatches">
+              ${c.colors.map(hex => `<span class="sw" style="background:${hex}" title="${hex}"></span>`).join('')}
+            </div>
+          </div>
+          <div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="meta-grid">
+            <div class="meta-box"><b>🔑 0.5秒で覚えるシルエット記号</b>${c.silhouette}</div>
+            <div class="meta-box"><b>🎮 この子が主役なら売れるゲーム企画フック</b>${c.hook}</div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    function openLb(src) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+  </script>
+</body>
+</html>

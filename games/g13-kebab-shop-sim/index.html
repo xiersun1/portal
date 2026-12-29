@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>深夜ケバブ伝説 〜MIDNIGHT KEBAB LEGEND〜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160c29'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'%3E%F0%9F%8C%AF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- ==================== TOP HUD BAR ==================== -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <div class="hud-pill day-pill">
+          <span id="hudDay" class="day-badge">DAY 1</span>
+          <span id="hudClock" class="clock-text">19:00</span>
+          <div class="clock-track"><div id="clockFill" class="clock-fill"></div></div>
+        </div>
+        <div id="hudTier" class="hud-pill tier-pill">軽トラ屋台</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-pill cash-pill">
+          <span class="pill-ico">💰</span>
+          <span id="hudCash" class="cash-val">¥2,000</span>
+        </div>
+        <div id="hudCombo" class="hud-pill combo-pill hidden">COMBO ×1.0</div>
+        <div id="hudViral" class="hud-pill viral-pill hidden">📱 バズ拡散中!</div>
+        <div class="hud-pill rating-pill">
+          <span>★</span><span id="hudRating">4.0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btnEndShift" class="hud-icon-btn" title="早じまい（営業終了）">🌙</button>
+        <button id="btnHelp" class="hud-icon-btn" title="遊び方">❓</button>
+        <button id="btnMute" class="hud-icon-btn" title="サウンド切替">🔊</button>
+      </div>
+    </header>
+
+    <!-- ==================== UPPER STREET WINDOW ==================== -->
+    <section id="streetWrap" class="street-wrap">
+      <canvas id="streetCanvas"></canvas>
+      <div id="serveHintBanner" class="serve-hint hidden">👆 注文に合うお客さんをタップ（またはドラッグ）で提供！</div>
+    </section>
+
+    <!-- ==================== LOWER TACTILE COOKING COUNTER ==================== -->
+    <main class="counter-deck">
+      <!-- STATION 1: ROTATING DONER SPIT -->
+      <section id="spitStation" class="station spit-station">
+        <div class="station-head">
+          <span class="st-title">🔥 回転グリル</span>
+          <span class="st-meta">
+            <span id="meatTrayLabel" class="badge-warm">トレー 6/12</span>
+            <span id="rawMeatLabel" class="badge-stock">🥩28</span>
+          </span>
+        </div>
+        <div class="spit-canvas-box">
+          <canvas id="spitCanvas"></canvas>
+        </div>
+        <button id="btnQuickSlice" class="action-btn slice-btn" type="button">
+          🔪 削ぎ切り <span class="key-hint">Space</span>
+        </button>
+      </section>
+
+      <!-- STATION 2: ASSEMBLY MAT + INGREDIENTS + SAUCES + PANINI + READY TRAY -->
+      <section class="station center-station">
+        <div class="mat-top-row">
+          <div class="bread-col">
+            <button id="btnBreadPita" class="bread-btn" type="button">
+              <span class="ico">🫓</span>
+              <span class="lbl">ピタ</span>
+              <span id="stockPita" class="stk">16</span>
+            </button>
+            <button id="btnBreadLavash" class="bread-btn" type="button">
+              <span class="ico">🌯</span>
+              <span class="lbl">ラップ</span>
+              <span id="stockLavash" class="stk">16</span>
+            </button>
+          </div>
+
+          <div class="mat-canvas-box">
+            <canvas id="matCanvas"></canvas>
+          </div>
+
+          <div class="mat-actions-col">
+            <button id="btnWrap" class="action-btn wrap-btn" type="button" disabled>
+              🌀 巻く!<span class="key-hint">R</span>
+            </button>
+            <button id="btnTrash" class="action-btn trash-btn" type="button" title="作り直す">
+              🗑️ 捨てる
+            </button>
+          </div>
+        </div>
+
+        <!-- INGREDIENT BINS + SQUEEZE SAUCES -->
+        <div class="prep-strip">
+          <div id="ingGrid" class="ing-grid"></div>
+          <div id="sauceRow" class="sauce-row"></div>
+        </div>
+
+        <!-- PANINI GRILL + READY SERVING TRAY -->
+        <div class="serve-strip">
+          <div class="sub-tray panini-tray">
+            <div class="sub-label">🔥 パニーニグリル <small>(+30%チップ)</small></div>
+            <div id="paniniRow" class="slot-row"></div>
+          </div>
+          <div class="sub-tray ready-tray">
+            <div class="sub-label">🍱 お渡しトレー <small>(客へタップ/ドラッグ)</small></div>
+            <div id="readyRow" class="slot-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATION 3: SIDE FRYER & CHILLED DRINKS -->
+      <section class="station sides-station">
+        <div class="station-head">
+          <span class="st-title">🍟 サイド＆ドリンク</span>
+        </div>
+
+        <!-- French Fryer -->
+        <div class="side-card fryer-card">
+          <div class="side-card-top">
+            <span class="side-name">🍟 ポテト</span>
+            <span id="fryerStatus" class="side-count">準備 2</span>
+          </div>
+          <div class="progress-mini"><div id="fryerBar" class="progress-mini-fill"></div></div>
+          <div class="side-btn-pair">
+            <button id="btnFryer" class="mini-btn fry-cook-btn" type="button">揚げる <small id="stockFries">18</small></button>
+            <button id="btnServeFries" class="mini-btn fry-serve-btn" type="button">🍟 渡す</button>
+          </div>
+        </div>
+
+        <!-- Drinks Dispenser -->
+        <div class="drinks-pair">
+          <button id="btnCola" class="drink-card cola-card" type="button">
+            <span class="drink-ico">🥤</span>
+            <span class="drink-name">コーラ</span>
+            <span id="colaStatus" class="drink-state">注ぐ</span>
+          </button>
+          <button id="btnAyran" class="drink-card ayran-card" type="button">
+            <span class="drink-ico">🥛</span>
+            <span class="drink-name">アイラン</span>
+            <span id="ayranStatus" class="drink-state">注ぐ</span>
+          </button>
+        </div>
+        <div class="drink-stock-line">ドリンク原液: <strong id="stockDrink">18</strong></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING DRAG GHOST -->
+  <div id="dragGhost" class="drag-ghost hidden"></div>
+
+  <!-- TOAST NOTIFICATION AREA -->
+  <div id="toastArea" class="toast-area"></div>
+
+  <!-- ==================== TITLE OVERLAY ==================== -->
+  <div id="titleOverlay" class="overlay title-overlay">
+    <div class="title-card">
+      <div class="neon-ribbon">TOKYO NEON ALLEY × ISTANBUL SPICE</div>
+      <h1 class="game-logo">
+        <span class="logo-jp">深夜ケバブ伝説</span>
+        <span class="logo-en">〜 MIDNIGHT KEBAB LEGEND 〜</span>
+      </h1>
+      <p class="title-lead">
+        真夜中の東京路地裏で伝説のケバブ屋台を開業！<br />
+        肉を削ぎ、具材と秘伝ソースを豪快に巻き上げ、軽トラ屋台から<strong>ネオン2階建てケバブ御殿</strong>を目指せ！
+      </p>
+
+      <div class="feature-chips">
+        <span>🔪 回転肉を直感削ぎ切り</span>
+        <span>🌯 爆速ラップ＆パニーニ焼き</span>
+        <span>📱 VIP配信者でバズ乱舞</span>
+        <span>🏪 18種の屋台＆バイト改装</span>
+      </div>
+
+      <div id="titleBestInfo" class="title-save-info hidden"></div>
+
+      <div class="title-btns">
+        <button id="btnContinue" class="cta-btn cta-continue hidden" type="button">
+          📂 つづきから営業
+        </button>
+        <button id="btnStartNew" class="cta-btn cta-primary" type="button">
+          🔥 新規開店する！
+        </button>
+        <button id="btnTitleHelp" class="cta-btn cta-ghost" type="button">
+          📖 遊び方・操作ガイド
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HELP / GUIDE MODAL ==================== -->
+  <div id="helpOverlay" class="overlay modal-overlay hidden">
+    <div class="modal-card help-card">
+      <div class="modal-header">
+        <h2>📖 深夜ケバブ伝説 遊び方ガイド</h2>
+        <button id="btnCloseHelp" class="close-btn" type="button">✕</button>
+      </div>
+      <div class="help-body">
+        <div class="help-step">
+          <span class="step-num">1</span>
+          <div><strong>回転グリルで肉を削ぐ！</strong><br />左の肉塊をスワイプ／長押し（または「削ぎ切り」ボタン・Spaceキー）で肉トレーに補充！</div>
+        </div>
+        <div class="help-step">
+          <span class="step-num">2</span>
+          <div><strong>注文通りにラップ作成！</strong><br />「ピタ」か「ラップ」を選び、🥩肉（肉増しは2回！）、野菜、秘伝ソースを乗せて「🌀巻く！」（またはまな板をスワイプ）！</div>
+        </div>
+        <div class="help-step">
+          <span class="step-num">3</span>
+          <div><strong>パニーニグリルで+30%チップ！</strong><br />お渡しトレーのケバブをタップ→グリルで黄金色になるまで焼くとチップ+30%！（焦げ注意🔥）</div>
+        </div>
+        <div class="help-step">
+          <span class="step-num">4</span>
+          <div><strong>お客さんへ爆速提供＆サイド配膳！</strong><br />完成ケバブやポテト・コーラ・アイランを<strong>お客さんへタップ or ドラッグ</strong>！連続成功でコンボ倍率最大×3.0！</div>
+        </div>
+        <div class="help-step">
+          <span class="step-num">5</span>
+          <div><strong>VIP＆泥棒に反応せよ！</strong><br />⭐VIP配信者に完璧提供すると<strong>SNSバズ発生</strong>！🚨食い逃げ泥棒はタップ連打で撃退して報奨金ゲット！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== END-OF-DAY & MANAGEMENT MODAL ==================== -->
+  <div id="mgmtOverlay" class="overlay modal-overlay hidden">
+    <div class="modal-card mgmt-card">
+      <div class="mgmt-top">
+        <div>
+          <h2 id="mgmtDayTitle">DAY 1 営業終了！</h2>
+          <div id="mgmtSubLine" class="mgmt-sub">軽トラ屋台 • 評価 ★4.0</div>
+        </div>
+        <div class="mgmt-wallet">
+          <span class="lbl">現在資金</span>
+          <span id="mgmtCashBadge" class="val">¥2,000</span>
+        </div>
+      </div>
+
+      <div class="mgmt-tabs">
+        <button id="tabLedger" class="mgmt-tab active" data-tab="ledger" type="button">📊 営業日報</button>
+        <button id="tabMarket" class="mgmt-tab" data-tab="market" type="button">🥬 市場仕入れ</button>
+        <button id="tabUpgrades" class="mgmt-tab" data-tab="upgrades" type="button">🏪 屋台改装(18)</button>
+      </div>
+
+      <div class="mgmt-body">
+        <!-- TAB 1: END OF DAY LEDGER -->
+        <div id="paneLedger" class="mgmt-pane active"></div>
+
+        <!-- TAB 2: WHOLESALE MARKET & RESTOCK -->
+        <div id="paneMarket" class="mgmt-pane">
+          <div class="market-banner">
+            <div id="marketTicker" class="market-ticker">📉 本日の市場ニュース読み込み中...</div>
+            <button id="btnAutoRestock" class="restock-all-btn" type="button">📦 おすすめ一括補充</button>
+          </div>
+          <div id="marketGrid" class="market-grid"></div>
+        </div>
+
+        <!-- TAB 3: 18 VISIBLE UPGRADES -->
+        <div id="paneUpgrades" class="mgmt-pane">
+          <div id="upgradeCats" class="upgrade-cats">
+            <button class="cat-pill active" data-cat="all" type="button">すべて</button>
+            <button class="cat-pill" data-cat="cooking" type="button">🔥 調理設備</button>
+            <button class="cat-pill" data-cat="stall" type="button">🌃 店舗改装</button>
+            <button class="cat-pill" data-cat="staff" type="button">👨‍🍳 バイト</button>
+            <button class="cat-pill" data-cat="vip" type="button">👑 VIPメニュー</button>
+          </div>
+          <div id="upgradeGrid" class="upgrade-grid"></div>
+        </div>
+      </div>
+
+      <div class="mgmt-footer">
+        <button id="btnToMarket" class="cta-btn cta-secondary" type="button">🥬 仕入れ・改装を見る</button>
+        <button id="btnNextDay" class="cta-btn cta-primary" type="button">🌙 次の夜の営業へ (DAY 2)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

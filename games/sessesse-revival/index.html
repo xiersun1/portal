@@ -1,0 +1,3600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5d9eff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235d9eff'/%3E%3Cpath d='M10 28 L12 8 L26 18 Z' fill='%234c4c50'/%3E%3Cpath d='M54 28 L52 8 L38 18 Z' fill='%23d4742a'/%3E%3Cellipse cx='32' cy='37' rx='22' ry='19' fill='%23fff'/%3E%3Ccircle cx='24' cy='34' r='3.5' fill='%23151518'/%3E%3Ccircle cx='40' cy='34' r='3.5' fill='%23151518'/%3E%3Cpolygon points='29,40 35,40 32,44' fill='%23151518'/%3E%3Crect x='18' y='52' width='28' height='5' rx='2.5' fill='%23e52020'/%3E%3Ccircle cx='32' cy='57' r='4' fill='%23ffd93d'/%3E%3C/svg%3E">
+<title>せっせっせ〜の よいよいよい</title>
+<style>
+  :root {
+    --olive-border: #746431;
+    --olive-dark: #54461d;
+    --cream-card: #fdf9e4;
+    --cream-band: #f1e9ca;
+    --lyrics-green: #2ee85f;
+    --touch-red: #e61c1c;
+    --ui-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--ui-font);
+    background: linear-gradient(180deg, #4b8ff5 0%, #8bc4ff 48%, #b7e2ff 68%, #6ac944 68%, #4da82f 100%);
+    touch-action: manipulation;
+  }
+
+  /* Desktop Stage Wrapper */
+  .stage-shell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 16px 24px;
+    position: relative;
+  }
+
+  /* Subtle decorative desktop background mountain silhouettes behind frame */
+  .desktop-bg-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* Phone Frame (Desktop: crisp 9:16 portrait bezel; Mobile: 100% edge-to-edge) */
+  .phone-frame {
+    position: relative;
+    z-index: 2;
+    height: min(94vh, 692px);
+    width: calc(min(94vh, 692px) * 9 / 16);
+    max-width: 100%;
+    background: #000000;
+    border-radius: 30px;
+    padding: 8px;
+    box-shadow:
+      0 22px 54px rgba(15, 36, 68, 0.42),
+      0 4px 14px rgba(0, 0, 0, 0.28),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .app-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #5d9eff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Desktop Side Guide Panel */
+  .side-guide {
+    position: relative;
+    z-index: 2;
+    width: 268px;
+    background: rgba(253, 249, 228, 0.94);
+    border: 5px solid var(--olive-border);
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+    box-shadow: 0 14px 34px rgba(20, 42, 70, 0.26);
+    color: #2b2314;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .side-guide h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    text-align: center;
+    color: #2b2314;
+    border-bottom: 2px solid #d6cba2;
+    padding-bottom: 7px;
+    letter-spacing: 0.04em;
+  }
+
+  .key-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .key-item {
+    background: #ffffff;
+    border: 2px solid #c9bc8d;
+    border-radius: 9px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .key-item .kbd-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #fffdf6 0%, #e9dec0 100%);
+    border: 1.5px solid #8c7b45;
+    box-shadow: 0 2px 0 #8c7b45;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #2b2314;
+    line-height: 1;
+  }
+
+  .key-item .k-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #635327;
+  }
+
+  .rank-mini {
+    background: #ffffff;
+    border: 2px solid #c9bc8d;
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+
+  .rank-mini-hd {
+    font-size: 11px;
+    font-weight: 900;
+    color: #746431;
+    margin-bottom: 5px;
+    letter-spacing: 0.05em;
+  }
+
+  .rank-mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .rank-mini-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rank-mini-row .rm-time {
+    color: #7a6a38;
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+  }
+
+  .side-note {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #5c4e2a;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  /* Responsive: Mobile Portrait fills 100% edge-to-edge */
+  @media (max-width: 820px) {
+    .side-guide, .desktop-bg-decor {
+      display: none;
+    }
+    .stage-shell {
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 520px), (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    .stage-shell {
+      padding: 0;
+    }
+    .phone-frame {
+      width: 100vw;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .app-viewport {
+      border-radius: 0;
+    }
+  }
+
+  /* =========================================================
+     SCREENS
+     ========================================================= */
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  /* =========================================================
+     TITLE SCREEN (Faithful to 2014 Panel 2)
+     ========================================================= */
+  #screenTitle {
+    background: #5d9eff;
+    position: absolute;
+    inset: 0;
+  }
+
+  #titleCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .title-overlay {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+
+  .title-top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 30px;
+    pointer-events: auto;
+  }
+
+  .title-logo-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2%;
+    animation: titleFloat 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 5px 7px rgba(18, 42, 74, 0.34));
+  }
+
+  @keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .title-logo-svg {
+    width: 96%;
+    max-width: 360px;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+
+  .title-spacer {
+    flex: 1 1 auto;
+    min-height: 130px;
+  }
+
+  /* Classic 2014 2x2 Glossy Orange-Cream Buttons */
+  .title-btn-grid {
+    width: 100%;
+    max-width: 344px;
+    margin: 0 auto 4%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 13px;
+    pointer-events: auto;
+  }
+
+  .gloss-btn {
+    position: relative;
+    height: 60px;
+    border-radius: 14px;
+    border: 3.5px solid #ffffff;
+    background: linear-gradient(180deg,
+      #fffaf0 0%,
+      #ffe8b8 42%,
+      #f7b34c 52%,
+      #eb942a 86%,
+      #df831c 100%
+    );
+    box-shadow:
+      0 5px 10px rgba(24, 58, 18, 0.34),
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -2px 4px rgba(168, 82, 8, 0.25) inset;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    transition: transform 0.08s ease, filter 0.08s ease;
+    font-family: var(--ui-font);
+  }
+
+  .gloss-btn::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 2px;
+    height: 44%;
+    border-radius: 10px 10px 50% 50% / 10px 10px 14px 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.12) 100%);
+    pointer-events: none;
+  }
+
+  .gloss-btn span {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(19px, 5.2vw, 23px);
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px #823906;
+    text-shadow: 0 2.5px 4px rgba(96, 38, 4, 0.45);
+    white-space: nowrap;
+  }
+
+  .gloss-btn:hover {
+    filter: brightness(1.05);
+  }
+
+  .gloss-btn:active {
+    transform: translateY(2px) scale(0.97);
+    filter: brightness(0.95);
+  }
+
+  .title-best-strip {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 1.5px 3px rgba(20, 62, 16, 0.75);
+    letter-spacing: 0.03em;
+    min-height: 18px;
+  }
+
+  /* =========================================================
+     GAMEPLAY SCREEN (Faithful to 2014 Panels 3, 4, 5)
+     ========================================================= */
+  #screenGame {
+    background: #000000;
+  }
+
+  /* Top 55% — Alps Meadow + Standing Calico Cat Canvas */
+  .stage-area {
+    position: relative;
+    flex: 55 1 0;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    background: #5d9eff;
+  }
+
+  #gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Tiny unobtrusive sky corner controls */
+  .sky-hud {
+    position: absolute;
+    top: max(6px, env(safe-area-inset-top));
+    left: 7px;
+    right: 7px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .sky-hud-group {
+    display: flex;
+    gap: 5px;
+    pointer-events: auto;
+  }
+
+  .sky-icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: rgba(34, 72, 128, 0.34);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.08s ease, background 0.12s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  }
+
+  .sky-icon-btn:hover {
+    background: rgba(34, 72, 128, 0.54);
+  }
+
+  .sky-icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  .sky-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sky-timer-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 36, 70, 0.32);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    min-width: 78px;
+    text-align: center;
+  }
+
+  .oni-badge {
+    position: absolute;
+    top: max(40px, calc(env(safe-area-inset-top) + 34px));
+    right: 8px;
+    z-index: 4;
+    background: #d91b1b;
+    color: #fff;
+    border: 1.5px solid #fff;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    display: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  }
+
+  .oni-badge.show {
+    display: inline-block;
+  }
+
+  /* Middle Strip — Classic Black Karaoke Lyrics Bar */
+  .lyrics-bar-outer {
+    flex: 0 0 auto;
+    background: #000000;
+    padding: 4px 5px;
+    width: 100%;
+  }
+
+  .lyrics-bar-inner {
+    width: 100%;
+    height: 40px;
+    background: #000000;
+    border: 2.5px solid #ffffff;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: center;
+    padding: 0 3px;
+  }
+
+  .lyric-slot {
+    text-align: center;
+    font-size: clamp(13px, 3.6vw, 16px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 0.05s ease, transform 0.08s ease;
+    letter-spacing: -0.03em;
+  }
+
+  .lyric-slot.lit {
+    color: var(--lyrics-green);
+    text-shadow: 0 0 8px rgba(46, 232, 95, 0.45);
+  }
+
+  .lyric-slot.just-hit {
+    transform: scale(1.16);
+  }
+
+  /* Bottom 38% — Exact 4-Button Striped Cat-Paw Grid */
+  .paw-deck {
+    position: relative;
+    flex: 38 1 0;
+    min-height: 0;
+    width: 100%;
+    background: #000000;
+    padding: 3px 5px max(6px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1.56fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .paw-btn {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: 13px;
+    border: 3px solid #a8b0ba;
+    background: linear-gradient(180deg,
+      #ffffff 0%,
+      #f2f5f8 46%,
+      #dde3ea 56%,
+      #cbd3dc 100%
+    );
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.98),
+      inset 0 -4px 7px rgba(96, 108, 124, 0.34),
+      inset 2px 0 3px rgba(255, 255, 255, 0.6),
+      inset -2px 0 3px rgba(120, 132, 148, 0.25);
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transition: filter 0.12s ease, transform 0.05s ease;
+    touch-action: manipulation;
+  }
+
+  .paw-btn::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 3px;
+    height: 40%;
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #btnLEFT  { grid-column: 1; grid-row: 1 / 3; }
+  #btnBOTH  { grid-column: 2; grid-row: 1; }
+  #btnCLAP  { grid-column: 2; grid-row: 2; }
+  #btnRIGHT { grid-column: 3; grid-row: 1 / 3; }
+
+  .paw-svg {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Dimmed state during intro (Matches Panel 3!) */
+  .paw-deck.deck-dimmed .paw-btn {
+    filter: brightness(0.45) saturate(0.75);
+    pointer-events: none;
+  }
+
+  /* Tactile Press & Hit Flash */
+  .paw-btn.pressed {
+    transform: scale(0.965);
+    filter: brightness(0.92);
+  }
+
+  .paw-btn.hit-flash {
+    border-color: #2ee85f;
+    box-shadow:
+      inset 0 0 0 3px rgba(46, 232, 95, 0.55),
+      0 0 12px rgba(46, 232, 95, 0.5);
+  }
+
+  /* Wrong tap red flash & shake */
+  .paw-btn.wrong-flash {
+    border-color: #ef2323;
+    background: linear-gradient(180deg, #ffe2e2 0%, #ffbcbc 54%, #f48c8c 100%);
+    animation: btnShake 0.2s linear;
+  }
+
+  @keyframes btnShake {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-5px); }
+    45%  { transform: translateX(5px); }
+    70%  { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* THE ICONIC RED-RING WHITE "TOUCH" STAMP (Matches Panels 4 & 5!) */
+  .touch-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4.5px solid var(--touch-red);
+    box-shadow:
+      0 3px 8px rgba(0, 0, 0, 0.3),
+      inset 0 0 0 1.5px rgba(230, 28, 28, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.04s linear;
+  }
+
+  .touch-stamp span {
+    color: var(--touch-red);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    font-family: "Arial Black", "Impact", "Hiragino Kaku Gothic Std", sans-serif;
+    transform: scaleY(1.1);
+    line-height: 1;
+  }
+
+  .paw-btn.is-target .touch-stamp {
+    opacity: 1;
+    animation: touchPop 0.14s cubic-bezier(0.22, 1.35, 0.45, 1) forwards;
+  }
+
+  @keyframes touchPop {
+    0%   { transform: translate(-50%, -50%) scale(0.76); }
+    70%  { transform: translate(-50%, -50%) scale(1.06); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+  }
+
+  /* Subtle tiny keycap hints on desktop only (hidden on touch phones) */
+  .btn-key-hint {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    z-index: 4;
+    font-size: 9.5px;
+    font-weight: 900;
+    color: rgba(70, 82, 98, 0.52);
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 4px;
+    padding: 1px 4px;
+    pointer-events: none;
+    line-height: 1.2;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .btn-key-hint {
+      display: none;
+    }
+  }
+
+  /* =========================================================
+     CLASSIC 2014 OLIVE-BORDERED CREAM MODALS (Panels 6, 7, 8)
+     ========================================================= */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.14);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .classic-card {
+    width: 86%;
+    max-width: 316px;
+    background: linear-gradient(180deg,
+      var(--cream-card) 0%,
+      var(--cream-card) 74%,
+      var(--cream-band) 74%,
+      var(--cream-band) 100%
+    );
+    border: 7px solid var(--olive-border);
+    border-radius: 15px;
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.36),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    padding: 22px 18px 20px;
+    color: #14120c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: cardPop 0.16s cubic-bezier(0.2, 1.2, 0.4, 1);
+  }
+
+  @keyframes cardPop {
+    from { transform: scale(0.92); }
+    to   { transform: scale(1); }
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: #111111;
+    text-align: center;
+  }
+
+  /* Result Popup Specifics (Exact Panels 6, 7, 8!) */
+  .result-time-row {
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .result-time-val {
+    font-size: 34px;
+    font-weight: 900;
+    color: #111111;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .result-time-unit {
+    font-size: 20px;
+    font-weight: 900;
+    color: #111111;
+  }
+
+  .new-record-pill {
+    display: none;
+    margin-bottom: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff5630 0%, #d91c1c 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    box-shadow: 0 2px 5px rgba(217, 28, 28, 0.35);
+  }
+
+  .new-record-pill.show {
+    display: inline-block;
+  }
+
+  .shogo-wrap {
+    width: 100%;
+    margin: 6px 0 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .shogo-tab {
+    background: var(--olive-border);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 3px 13px 2px;
+    border-radius: 6px 6px 0 0;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
+  .shogo-box {
+    width: 100%;
+    background: #ffffff;
+    border: 2.5px solid var(--olive-border);
+    border-radius: 0 5px 5px 5px;
+    padding: 11px 10px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: #181610;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .card-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .classic-ok-btn {
+    min-width: 98px;
+    height: 48px;
+    padding: 0 18px;
+    background: #fffef7;
+    border: 4px solid #594b21;
+    border-radius: 6px;
+    font-family: var(--ui-font);
+    font-size: 22px;
+    font-weight: 900;
+    color: #111111;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(89, 75, 33, 0.25);
+    transition: transform 0.07s ease, background 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .classic-ok-btn:hover {
+    background: #fff7d6;
+  }
+
+  .classic-ok-btn:active {
+    transform: translateY(2px);
+  }
+
+  .classic-retry-btn {
+    min-width: 112px;
+    height: 48px;
+    padding: 0 14px;
+    background: linear-gradient(180deg, #fff6d1 0%, #f7ce68 100%);
+    border: 4px solid #746431;
+    border-radius: 6px;
+    font-family: var(--ui-font);
+    font-size: 16px;
+    font-weight: 900;
+    color: #362808;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(89, 75, 33, 0.25);
+    transition: transform 0.07s ease, filter 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .classic-retry-btn:hover {
+    filter: brightness(1.04);
+  }
+
+  .classic-retry-btn:active {
+    transform: translateY(2px);
+  }
+
+  /* Secondary Modals (Score, Titles, HowTo) */
+  .classic-card.wide-info {
+    width: 90%;
+    max-width: 336px;
+    max-height: 88%;
+    padding: 16px 15px 14px;
+    background: var(--cream-card);
+  }
+
+  .classic-card.wide-info .card-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .modal-body-scroll {
+    width: 100%;
+    overflow-y: auto;
+    max-height: 54vh;
+    padding-right: 2px;
+    margin-bottom: 12px;
+  }
+
+  .info-box {
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid var(--olive-border);
+    border-radius: 7px;
+    padding: 10px 11px;
+    margin-bottom: 9px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px dashed #ddd4b4;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  .stat-row:last-child {
+    border-bottom: none;
+  }
+
+  .stat-val {
+    font-weight: 900;
+    color: #201a0d;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .recent-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #3d331b;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .oni-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    background: #fff5e5;
+    border: 2px solid #c97a2c;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+  }
+
+  .oni-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .oni-toggle-text strong {
+    font-size: 13px;
+    color: #9e260e;
+  }
+
+  .oni-toggle-text small {
+    font-size: 10.5px;
+    color: #6b4e2b;
+    font-weight: 700;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #c8bfa0;
+    border: 2px solid #746431;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.15s ease;
+  }
+
+  .toggle-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease;
+  }
+
+  .toggle-switch.on {
+    background: #e03124;
+    border-color: #8c170f;
+  }
+
+  .toggle-switch.on::after {
+    transform: translateX(20px);
+  }
+
+  /* Titles List */
+  .titles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .title-rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #f5f0db;
+    border: 2px solid #c4b88d;
+    color: #7c7150;
+  }
+
+  .title-rank-item.unlocked {
+    background: #ffffff;
+    border-color: var(--olive-border);
+    color: #18140b;
+    box-shadow: 0 2px 4px rgba(116, 100, 49, 0.12);
+  }
+
+  .rank-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rank-badge-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #d8cfa9;
+    color: #7a6f4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .title-rank-item.unlocked .rank-badge-dot {
+    background: #f6b63b;
+    color: #ffffff;
+    text-shadow: 0 1px 1px rgba(130, 62, 0, 0.5);
+  }
+
+  .rank-item-name {
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .rank-item-cond {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #746431;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* How To Play */
+  .howto-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #292214;
+  }
+
+  .howto-step {
+    background: #ffffff;
+    border: 2px solid #cfc396;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .howto-step strong {
+    color: #c92020;
+  }
+</style>
+</head>
+<body>
+
+<div class="desktop-bg-decor" aria-hidden="true">
+  <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="bgMtn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+        <stop offset="32%" stop-color="#d5ecff" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#5fa5c2" stop-opacity="0.5"/>
+      </linearGradient>
+    </defs>
+    <path d="M-60,640 L210,330 Q235,305 260,330 L560,640 Z" fill="url(#bgMtn)"/>
+    <path d="M900,640 L1180,310 Q1210,280 1240,310 L1520,640 Z" fill="url(#bgMtn)"/>
+    <ellipse cx="320" cy="760" rx="540" ry="200" fill="#6fd147" opacity="0.55"/>
+    <ellipse cx="1120" cy="770" rx="580" ry="220" fill="#59ba37" opacity="0.55"/>
+  </svg>
+</div>
+
+<div class="stage-shell">
+  <!-- Main 9:16 Portrait Frame -->
+  <div class="phone-frame" id="phoneFrame">
+    <div class="app-viewport" id="appViewport">
+
+      <!-- =====================================
+           TITLE SCREEN (2014 Panel 2 Faithful)
+           ===================================== -->
+      <section class="screen active" id="screenTitle" aria-label="タイトル画面">
+        <canvas id="titleCanvas"></canvas>
+
+        <div class="title-overlay">
+          <div class="title-top-bar">
+            <button class="sky-icon-btn" id="btnTitleMute" type="button" title="サウンド切替" aria-label="サウンド切替"></button>
+          </div>
+
+          <!-- Chunky 2014 Bouncy Title Logo -->
+          <div class="title-logo-wrap">
+            <svg class="title-logo-svg" viewBox="0 0 420 146" role="img" aria-label="せっせっせ〜の よいよいよい">
+              <defs>
+                <linearGradient id="gradTopTitle" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff6b00"/>
+                  <stop offset="52%" stop-color="#ff9914"/>
+                  <stop offset="100%" stop-color="#ffd53d"/>
+                </linearGradient>
+                <linearGradient id="gradBotTitle" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1f9c1c"/>
+                  <stop offset="55%" stop-color="#43cb25"/>
+                  <stop offset="100%" stop-color="#96ee3d"/>
+                </linearGradient>
+              </defs>
+              <!-- Top line: せっせっせ〜の -->
+              <g transform="translate(198, 62) rotate(-2.2)">
+                <text x="0" y="0" text-anchor="middle"
+                  font-family="'Hiragino Maru Gothic ProN','Yu Gothic UI','Meiryo',sans-serif"
+                  font-weight="900" font-size="52" letter-spacing="-1"
+                  fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" paint-order="stroke">せっせっせ〜の</text>
+                <text x="0" y="0" text-anchor="middle"
+                  font-family="'Hiragino Maru Gothic ProN','Yu Gothic UI','Meiryo',sans-serif"
+                  font-weight="900" font-size="52" letter-spacing="-1"
+                  fill="url(#gradTopTitle)" stroke="#a84100" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">せっせっせ〜の</text>
+              </g>
+              <!-- Bottom line: よいよいよい (offset slightly right like original Panel 2!) -->
+              <g transform="translate(232, 124) rotate(-1)">
+                <text x="0" y="0" text-anchor="middle"
+                  font-family="'Hiragino Maru Gothic ProN','Yu Gothic UI','Meiryo',sans-serif"
+                  font-weight="900" font-size="55" letter-spacing="-1"
+                  fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" paint-order="stroke">よいよいよい</text>
+                <text x="0" y="0" text-anchor="middle"
+                  font-family="'Hiragino Maru Gothic ProN','Yu Gothic UI','Meiryo',sans-serif"
+                  font-weight="900" font-size="55" letter-spacing="-1"
+                  fill="url(#gradBotTitle)" stroke="#115e0f" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">よいよいよい</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="title-spacer"></div>
+
+          <!-- Classic 2x2 Glossy Orange-Cream Buttons -->
+          <div>
+            <div class="title-btn-grid">
+              <button class="gloss-btn" id="btnStart" type="button"><span>スタート</span></button>
+              <button class="gloss-btn" id="btnScore" type="button"><span>スコア</span></button>
+              <button class="gloss-btn" id="btnTitles" type="button"><span>称号一覧</span></button>
+              <button class="gloss-btn" id="btnHowTo" type="button"><span>あそびかた</span></button>
+            </div>
+            <div class="title-best-strip" id="titleBestStrip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           GAMEPLAY SCREEN (2014 Panels 3, 4, 5)
+           ===================================== -->
+      <section class="screen" id="screenGame" aria-label="ゲーム画面">
+        <!-- Top 55%: Alps Meadow + Calico Cat + Player Slap Canvas -->
+        <div class="stage-area">
+          <canvas id="gameCanvas"></canvas>
+
+          <div class="sky-hud">
+            <div class="sky-hud-group">
+              <button class="sky-icon-btn" id="btnGameHome" type="button" title="タイトルへ" aria-label="タイトルへ">
+                <svg viewBox="0 0 24 24"><path d="M3 11.5 L12 4 L21 11.5"/><path d="M6 10.5 V20 H18 V10.5"/></svg>
+              </button>
+              <button class="sky-icon-btn" id="btnGameRetry" type="button" title="やりなおし (R)" aria-label="やりなおし">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><polyline points="20 4 20 10 14 10"/></svg>
+              </button>
+            </div>
+            <div class="sky-timer-pill" id="liveTimer">0.000</div>
+            <div class="sky-hud-group">
+              <button class="sky-icon-btn" id="btnGameMute" type="button" title="サウンド切替" aria-label="サウンド切替"></button>
+            </div>
+          </div>
+          <div class="oni-badge" id="oniBadge">鬼モード</div>
+        </div>
+
+        <!-- Middle Strip: Classic Black Karaoke Lyrics Bar (8 slots) -->
+        <div class="lyrics-bar-outer">
+          <div class="lyrics-bar-inner" id="lyricsBar" aria-live="polite">
+            <span class="lyric-slot">せっ</span>
+            <span class="lyric-slot">せっ</span>
+            <span class="lyric-slot">せ〜</span>
+            <span class="lyric-slot">の</span>
+            <span class="lyric-slot">よい</span>
+            <span class="lyric-slot">よい</span>
+            <span class="lyric-slot">よい</span>
+            <span class="lyric-slot">！</span>
+          </div>
+        </div>
+
+        <!-- Bottom 38%: Exact 3-Column 4-Button Striped Cat-Paw Grid -->
+        <div class="paw-deck deck-dimmed" id="pawDeck">
+          <!-- LEFT COLUMN (Tall): 1 Orange-Striped Paw -->
+          <button class="paw-btn" id="btnLEFT" data-act="LEFT" type="button" aria-label="左手タッチ">
+            <span class="btn-key-hint">A / ←</span>
+            <svg class="paw-svg" viewBox="0 0 110 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="pawGradL" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fdf1d6"/>
+                  <stop offset="40%" stop-color="#f7dfb4"/>
+                  <stop offset="56%" stop-color="#efa949"/>
+                  <stop offset="100%" stop-color="#df8b29"/>
+                </linearGradient>
+                <clipPath id="clipPawL">
+                  <path d="M22,216 L27,132 C22,122 18,107 22,92 C24,80 33,73 41,75 C45,67 65,67 69,75 C77,73 86,80 88,92 C92,107 88,122 83,132 L88,216 Z"/>
+                </clipPath>
+              </defs>
+              <g>
+                <path d="M22,216 L27,132 C22,122 18,107 22,92 C24,80 33,73 41,75 C45,67 65,67 69,75 C77,73 86,80 88,92 C92,107 88,122 83,132 L88,216 Z" fill="url(#pawGradL)"/>
+                <g clip-path="url(#clipPawL)">
+                  <path d="M18,144 Q55,137 92,144 L92,155 Q55,148 18,155 Z" fill="#c77420"/>
+                  <path d="M18,169 Q55,162 92,169 L92,180 Q55,173 18,180 Z" fill="#c77420"/>
+                  <path d="M18,194 Q55,187 92,194 L92,205 Q55,198 18,205 Z" fill="#c77420"/>
+                </g>
+                <path d="M22,216 L27,132 C22,122 18,107 22,92 C24,80 33,73 41,75 C45,67 65,67 69,75 C77,73 86,80 88,92 C92,107 88,122 83,132 L88,216" fill="none" stroke="#5e3d1e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Toe crease lines -->
+                <path d="M41,75 C42,84 43,90 44,94" fill="none" stroke="#6f4a27" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M69,75 C68,84 67,90 66,94" fill="none" stroke="#6f4a27" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="touch-stamp"><span>TOUCH</span></div>
+          </button>
+
+          <!-- CENTER TOP: 2 Orange-Striped Paws Forward (両手タッチ) -->
+          <button class="paw-btn" id="btnBOTH" data-act="BOTH" type="button" aria-label="両手タッチ">
+            <span class="btn-key-hint">W / ↑</span>
+            <svg class="paw-svg" viewBox="0 0 180 112" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="pawGradB" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fdf1d6"/>
+                  <stop offset="44%" stop-color="#f7dfb4"/>
+                  <stop offset="60%" stop-color="#efa949"/>
+                  <stop offset="100%" stop-color="#df8b29"/>
+                </linearGradient>
+                <clipPath id="clipPawBL">
+                  <path d="M36,118 L40,62 C36,55 34,44 37,33 C39,24 46,19 52,21 C56,14 70,14 74,21 C80,19 87,24 89,33 C92,44 89,55 85,62 L88,118 Z"/>
+                </clipPath>
+                <clipPath id="clipPawBR">
+                  <path d="M92,118 L95,62 C91,55 88,44 91,33 C93,24 100,19 106,21 C110,14 124,14 128,21 C134,19 141,24 143,33 C146,44 144,55 140,62 L144,118 Z"/>
+                </clipPath>
+              </defs>
+              <!-- Left paw -->
+              <g transform="translate(-8, 0)">
+                <path d="M36,118 L40,62 C36,55 34,44 37,33 C39,24 46,19 52,21 C56,14 70,14 74,21 C80,19 87,24 89,33 C92,44 89,55 85,62 L88,118 Z" fill="url(#pawGradB)"/>
+                <g clip-path="url(#clipPawBL)">
+                  <path d="M32,72 Q62,67 92,72 L92,81 Q62,76 32,81 Z" fill="#c77420"/>
+                  <path d="M32,91 Q62,86 92,91 L92,100 Q62,95 32,100 Z" fill="#c77420"/>
+                </g>
+                <path d="M36,118 L40,62 C36,55 34,44 37,33 C39,24 46,19 52,21 C56,14 70,14 74,21 C80,19 87,24 89,33 C92,44 89,55 85,62 L88,118" fill="none" stroke="#5e3d1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M52,21 C53,27 54,32 54,35" fill="none" stroke="#6f4a27" stroke-width="2" stroke-linecap="round"/>
+                <path d="M74,21 C73,27 72,32 72,35" fill="none" stroke="#6f4a27" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Right paw -->
+              <g transform="translate(8, 0)">
+                <path d="M92,118 L95,62 C91,55 88,44 91,33 C93,24 100,19 106,21 C110,14 124,14 128,21 C134,19 141,24 143,33 C146,44 144,55 140,62 L144,118 Z" fill="url(#pawGradB)"/>
+                <g clip-path="url(#clipPawBR)">
+                  <path d="M88,72 Q118,67 148,72 L148,81 Q118,76 88,81 Z" fill="#c77420"/>
+                  <path d="M88,91 Q118,86 148,91 L148,100 Q118,95 88,100 Z" fill="#c77420"/>
+                </g>
+                <path d="M92,118 L95,62 C91,55 88,44 91,33 C93,24 100,19 106,21 C110,14 124,14 128,21 C134,19 141,24 143,33 C146,44 144,55 140,62 L144,118" fill="none" stroke="#5e3d1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M106,21 C107,27 108,32 108,35" fill="none" stroke="#6f4a27" stroke-width="2" stroke-linecap="round"/>
+                <path d="M128,21 C127,27 126,32 126,35" fill="none" stroke="#6f4a27" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="touch-stamp"><span>TOUCH</span></div>
+          </button>
+
+          <!-- CENTER BOTTOM: 2 Orange-Striped Paws Clapping Together (自分で拍手) -->
+          <button class="paw-btn" id="btnCLAP" data-act="CLAP" type="button" aria-label="自分で拍手">
+            <span class="btn-key-hint">S / Space</span>
+            <svg class="paw-svg" viewBox="0 0 180 112" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="pawGradCL" x1="0.8" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%" stop-color="#fdf1d6"/>
+                  <stop offset="44%" stop-color="#f7dfb4"/>
+                  <stop offset="62%" stop-color="#efa949"/>
+                  <stop offset="100%" stop-color="#df8b29"/>
+                </linearGradient>
+                <clipPath id="clipClapL">
+                  <path d="M18,116 L58,64 C58,48 64,28 74,20 C82,14 89,22 89,36 L89,68 C89,73 84,78 78,80 L55,116 Z"/>
+                </clipPath>
+                <clipPath id="clipClapR">
+                  <path d="M162,116 L122,64 C122,48 116,28 106,20 C98,14 91,22 91,36 L91,68 C91,73 96,78 102,80 L125,116 Z"/>
+                </clipPath>
+              </defs>
+              <!-- Left angled clapping arm -->
+              <g>
+                <path d="M18,116 L58,64 C58,48 64,28 74,20 C82,14 89,22 89,36 L89,68 C89,73 84,78 78,80 L55,116 Z" fill="url(#pawGradCL)"/>
+                <g clip-path="url(#clipClapL)">
+                  <path d="M40,66 L80,86 L74,95 L34,75 Z" fill="#c77420"/>
+                  <path d="M26,86 L68,107 L62,116 L20,95 Z" fill="#c77420"/>
+                </g>
+                <path d="M18,116 L58,64 C58,48 64,28 74,20 C82,14 89,22 89,36 L89,68 C89,73 84,78 78,80 L55,116" fill="none" stroke="#5e3d1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Right angled clapping arm -->
+              <g>
+                <path d="M162,116 L122,64 C122,48 116,28 106,20 C98,14 91,22 91,36 L91,68 C91,73 96,78 102,80 L125,116 Z" fill="url(#pawGradCL)"/>
+                <g clip-path="url(#clipClapR)">
+                  <path d="M140,66 L100,86 L106,95 L146,75 Z" fill="#c77420"/>
+                  <path d="M154,86 L112,107 L118,116 L160,95 Z" fill="#c77420"/>
+                </g>
+                <path d="M162,116 L122,64 C122,48 116,28 106,20 C98,14 91,22 91,36 L91,68 C91,73 96,78 102,80 L125,116" fill="none" stroke="#5e3d1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <div class="touch-stamp"><span>TOUCH</span></div>
+          </button>
+
+          <!-- RIGHT COLUMN (Tall): 1 Orange-Striped Paw -->
+          <button class="paw-btn" id="btnRIGHT" data-act="RIGHT" type="button" aria-label="右手タッチ">
+            <span class="btn-key-hint">D / →</span>
+            <svg class="paw-svg" viewBox="0 0 110 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="pawGradR" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fdf1d6"/>
+                  <stop offset="40%" stop-color="#f7dfb4"/>
+                  <stop offset="56%" stop-color="#efa949"/>
+                  <stop offset="100%" stop-color="#df8b29"/>
+                </linearGradient>
+                <clipPath id="clipPawR">
+                  <path d="M22,216 L27,132 C22,122 18,107 22,92 C24,80 33,73 41,75 C45,67 65,67 69,75 C77,73 86,80 88,92 C92,107 88,122 83,132 L88,216 Z"/>
+                </clipPath>
+              </defs>
+              <g>
+                <path d="M22,216 L27,132 C22,122 18,107 22,92 C24,80 33,73 41,75 C45,67 65,67 69,75 C77,73 86,80 88,92 C92,107 88,122 83,132 L88,216 Z" fill="url(#pawGradR)"/>
+                <g clip-path="url(#clipPawR)">
+                  <path d="M18,144 Q55,137 92,144 L92,155 Q55,148 18,155 Z" fill="#c77420"/>
+                  <path d="M18,169 Q55,162 92,169 L92,180 Q55,173 18,180 Z" fill="#c77420"/>
+                  <path d="M18,194 Q55,187 92,194 L92,205 Q55,198 18,205 Z" fill="#c77420"/>
+                </g>
+                <path d="M22,216 L27,132 C22,122 18,107 22,92 C24,80 33,73 41,75 C45,67 65,67 69,75 C77,73 86,80 88,92 C92,107 88,122 83,132 L88,216" fill="none" stroke="#5e3d1e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M41,75 C42,84 43,90 44,94" fill="none" stroke="#6f4a27" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M69,75 C68,84 67,90 66,94" fill="none" stroke="#6f4a27" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="touch-stamp"><span>TOUCH</span></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================
+           RESULT POPUP (2014 Panels 6, 7, 8)
+           ===================================== -->
+      <div class="modal-backdrop" id="modalResult" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+        <div class="classic-card">
+          <h2 class="card-title" id="resTitle">結果発表</h2>
+          <div class="result-time-row">
+            <span class="result-time-val" id="resTimeVal">17.345</span>
+            <span class="result-time-unit" id="resTimeUnit">秒</span>
+          </div>
+          <div class="new-record-pill" id="resNewRecord">NEW RECORD!</div>
+          <div class="shogo-wrap" id="resShogoWrap">
+            <div class="shogo-tab" id="resShogoTab">称号</div>
+            <div class="shogo-box" id="resRankName">特急ねこ</div>
+          </div>
+          <div class="card-actions">
+            <button class="classic-ok-btn" id="btnResultOk" type="button">OK</button>
+            <button class="classic-retry-btn" id="btnResultRetry" type="button">もう一回</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           SCORE & SETTINGS MODAL
+           ===================================== -->
+      <div class="modal-backdrop" id="modalScore" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+        <div class="classic-card wide-info">
+          <h2 class="card-title" id="scoreModalTitle">スコア</h2>
+          <div class="modal-body-scroll">
+            <div class="info-box">
+              <div class="stat-row">
+                <span>ベストタイム</span>
+                <span class="stat-val" id="statBestTime">--.--- 秒</span>
+              </div>
+              <div class="stat-row">
+                <span>最高称号</span>
+                <span class="stat-val" id="statBestRank">未獲得</span>
+              </div>
+              <div class="stat-row">
+                <span>プレイ回数 / クリア</span>
+                <span class="stat-val" id="statPlays">0回 / 0回</span>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <div style="font-size:12px;font-weight:900;color:#746431;margin-bottom:4px;">最近の記録</div>
+              <div class="recent-list" id="recentRunsList">
+                <div class="recent-row" style="color:#8c8060;">まだ記録がありません</div>
+              </div>
+            </div>
+
+            <div class="oni-toggle-row">
+              <div class="oni-toggle-text">
+                <strong>ミス即終了（鬼モード）</strong>
+                <small>OFFならミスしても時間ロスのみで続行</small>
+              </div>
+              <button class="toggle-switch" id="btnOniToggle" type="button" role="switch" aria-checked="false" aria-label="ミス即終了（鬼モード）切替"></button>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="classic-ok-btn" id="btnScoreOk" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           TITLES (称号一覧) MODAL
+           ===================================== -->
+      <div class="modal-backdrop" id="modalTitles" role="dialog" aria-modal="true" aria-labelledby="titlesModalTitle">
+        <div class="classic-card wide-info">
+          <h2 class="card-title" id="titlesModalTitle">称号一覧</h2>
+          <div class="modal-body-scroll">
+            <div style="font-size:12px;font-weight:900;color:#746431;text-align:center;margin-bottom:8px;" id="titlesProgress">獲得済み：0 / 6</div>
+            <div class="titles-list" id="titlesList"></div>
+          </div>
+          <div class="card-actions">
+            <button class="classic-ok-btn" id="btnTitlesOk" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           HOW TO PLAY (あそびかた) MODAL
+           ===================================== -->
+      <div class="modal-backdrop" id="modalHowTo" role="dialog" aria-modal="true" aria-labelledby="howtoModalTitle">
+        <div class="classic-card wide-info">
+          <h2 class="card-title" id="howtoModalTitle">あそびかた</h2>
+          <div class="modal-body-scroll">
+            <div class="howto-list">
+              <div class="howto-step">
+                1. 「せっ せっ せ〜 の よい よい よい ！」の合図のあと、アルプス一万尺がスタート！
+              </div>
+              <div class="howto-step">
+                2. 赤い <strong>TOUCH</strong> マークが出たにくきゅうボタンをすばやくタップ！
+                <br>（左手・右手・両手・拍手の4ボタン）
+              </div>
+              <div class="howto-step">
+                3. 最後まで（全64拍）クリアしたタイムに応じて<strong>称号</strong>がもらえます！
+                <br>めざせ <strong>10.500秒未満「神ねこ」</strong>！
+              </div>
+              <div class="howto-step">
+                4. PCキーボード操作にも対応：
+                <br>左 <strong>A / ←</strong>・両手 <strong>W / ↑</strong>・拍手 <strong>S / Space / ↓</strong>・右 <strong>D / →</strong>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="classic-ok-btn" id="btnHowToOk" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Desktop Side Keyboard Guide -->
+  <aside class="side-guide" aria-label="キーボード操作ガイド">
+    <h2>🐾 キーボード操作ガイド</h2>
+    <div class="key-grid">
+      <div class="key-item">
+        <div class="kbd-row"><span class="kbd">A</span><span class="kbd">←</span></div>
+        <span class="k-label">左手タッチ</span>
+      </div>
+      <div class="key-item">
+        <div class="kbd-row"><span class="kbd">D</span><span class="kbd">→</span></div>
+        <span class="k-label">右手タッチ</span>
+      </div>
+      <div class="key-item">
+        <div class="kbd-row"><span class="kbd">W</span><span class="kbd">↑</span></div>
+        <span class="k-label">両手タッチ</span>
+      </div>
+      <div class="key-item">
+        <div class="kbd-row"><span class="kbd">S</span><span class="kbd">Space</span></div>
+        <span class="k-label">自分で拍手</span>
+      </div>
+    </div>
+
+    <div class="rank-mini">
+      <div class="rank-mini-hd">🏆 称号タイム目安</div>
+      <div class="rank-mini-list">
+        <div class="rank-mini-row"><span>神ねこ</span><span class="rm-time">10.500秒未満</span></div>
+        <div class="rank-mini-row"><span>リニアねこ</span><span class="rm-time">10.500〜12.999秒</span></div>
+        <div class="rank-mini-row"><span>新幹線ねこ</span><span class="rm-time">13.000〜15.999秒</span></div>
+        <div class="rank-mini-row"><span>特急ねこ</span><span class="rm-time">16.000〜19.999秒</span></div>
+        <div class="rank-mini-row"><span>普通ねこ</span><span class="rm-time">20.000〜25.999秒</span></div>
+        <div class="rank-mini-row"><span>捨てねこ</span><span class="rm-time">26.000秒〜</span></div>
+      </div>
+    </div>
+
+    <div class="side-note">
+      <span class="kbd">R</span> で即リトライ / <span class="kbd">M</span> で消音<br>
+      スマホは全画面タッチ対応！
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. CONSTANTS: AUTHENTIC 2014 ALPS ICHIMANJAKU SONG, CHOREOGRAPHY & RANKS
+  // =========================================================================
+  const STORAGE_KEY = 'sessesse_2014_revival_v1';
+
+  const RANKS = [
+    { id: 'kami',      name: '神ねこ',     maxMs: 10500,    condText: '10.500秒未満' },
+    { id: 'linear',    name: 'リニアねこ', maxMs: 13000,    condText: '10.500〜12.999秒' },
+    { id: 'shinkansen',name: '新幹線ねこ', maxMs: 16000,    condText: '13.000〜15.999秒' },
+    { id: 'tokkyu',    name: '特急ねこ',   maxMs: 20000,    condText: '16.000〜19.999秒' },
+    { id: 'futsu',     name: '普通ねこ',   maxMs: 26000,    condText: '20.000〜25.999秒' },
+    { id: 'sute',      name: '捨てねこ',   maxMs: Infinity, condText: '26.000秒〜' },
+  ];
+
+  function getRankForMs(ms) {
+    for (const r of RANKS) {
+      if (ms < r.maxMs) return r;
+    }
+    return RANKS[RANKS.length - 1];
+  }
+
+  // Note frequencies (Hz) in C major — 100% pitch-accurate アルプス一万尺 (Yankee Doodle) + bass/chords
+  const NOTE = {
+    F2: 87.31,  G2: 98.00,  A2: 110.00, B2: 123.47,
+    C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, C6: 1046.50,
+  };
+
+  const CHORDS = {
+    C:  { bass: NOTE.C3, alt: NOTE.G2, tri: [NOTE.E4, NOTE.G4, NOTE.C5] },
+    F:  { bass: NOTE.F2, alt: NOTE.C3, tri: [NOTE.F4, NOTE.A4, NOTE.C5] },
+    G7: { bass: NOTE.G2, alt: NOTE.D3, tri: [NOTE.F4, NOTE.G4, NOTE.B4] },
+  };
+
+  // Intro 8 beats: 100% VERIFIED from official Japanese warabe-uta sheet music (pianojuku.info ocharaka.pdf Bars 1-4!)
+  // Right hand: ラ(A4) ソ(G4) ｜ ラー(A4) ソ(G4) ｜ ミ(E4) ソ(G4) ｜ ラ(A4) 休符
+  // Left hand:  ラ(A3) ミ(E3) ｜ ラ(A3)         ｜ ミ(E3)        ｜ ラ(A3)
+  const INTRO_SLOTS   = ['せっ', 'せっ', 'せ〜', 'の', 'よい', 'よい', 'よい', '！'];
+  const INTRO_NOTES   = [NOTE.A4, NOTE.G4, NOTE.A4, NOTE.G4, NOTE.E4, NOTE.G4, NOTE.A4, null];
+  const INTRO_BASS    = [NOTE.A3, NOTE.E3, NOTE.A3, null,    NOTE.E3, null,    NOTE.A3, null];
+  // Authentic phrasing offsets (ms): "せ〜" holds slightly longer before short triplet pickup "の"!
+  const INTRO_OFFSETS = [140, 420, 700, 1070, 1260, 1540, 1820, 2100];
+
+  // Authentic consistent 2014 Alps Ichimanjaku hand-clap choreography (matches Panels 4 & 5!)
+  // 拍手(CLAP) → 左(LEFT) → 拍手(CLAP) → 右(RIGHT) → 拍手(CLAP) → 両手(BOTH) → 拍手(CLAP) → 両手(BOTH)
+  const ALPS_CYCLE = ['CLAP', 'LEFT', 'CLAP', 'RIGHT', 'CLAP', 'BOTH', 'CLAP', 'BOTH'];
+
+  // 8 phrases = 64 playable beats — 100% VERIFIED note-for-note against official C-major Alps sheet music (alps.pdf Bars 1-16!)
+  const PHRASES = [
+    {
+      // Bars 1-2: ド ド レ ミ | ド ミ レ ソ (Bass: ド ド | ド ソ)
+      lyrics: ['ア', 'ル', 'プ', 'ス', 'いち', 'まん', 'じゃ', 'く'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.C5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.C5, NOTE.E5, NOTE.D5, NOTE.G4],
+      chords: ['C', 'C', 'C', 'C', 'C', 'C', 'G7', 'G7'],
+      holds:  [0, 0, 0, 0, 0, 0, 0, 0],
+    },
+    {
+      // Bars 3-4: ド ド レ ミ | ド(2拍) シ ソ (Bass: ド ド | ド ソ)
+      lyrics: ['こ', 'や', 'り', 'の', 'う', 'ー', 'え', 'で'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.C5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.C5, NOTE.C5, NOTE.B4, NOTE.G4],
+      chords: ['C', 'C', 'C', 'C', 'C', 'C', 'G7', 'G7'],
+      holds:  [0, 0, 0, 0, 0, 1, 0, 0],
+    },
+    {
+      // Bars 5-6: ド ド レ ミ | ファ ミ レ ド (Bass: ド ド | ファ ファ)
+      lyrics: ['ア', 'ル', 'ペ', 'ン', 'お', 'ど', 'り', 'を'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.C5, NOTE.C5, NOTE.D5, NOTE.E5, NOTE.F5, NOTE.E5, NOTE.D5, NOTE.C5],
+      chords: ['C', 'C', 'C', 'C', 'F', 'F', 'F', 'F'],
+      holds:  [0, 0, 0, 0, 0, 0, 0, 0],
+    },
+    {
+      // Bars 7-8: シ ソ ラ シ | ド(2拍) ド(2拍) (Bass: ソ ソ | ド ド)
+      lyrics: ['さ', 'あ', 'お', 'ど', 'り', 'ま', 'しょ', '！'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.B4, NOTE.G4, NOTE.A4, NOTE.B4, NOTE.C5, NOTE.C5, NOTE.C5, NOTE.C5],
+      chords: ['G7', 'G7', 'G7', 'G7', 'C', 'C', 'C', 'C'],
+      holds:  [0, 0, 0, 0, 0, 1, 0, 1],
+    },
+    {
+      // Bars 9-10: ラ シ ラ ソ | ラ シ ド ラ (Bass: ファ ファ | ファ ファ)
+      lyrics: ['ラー', 'ラ', 'ラ', 'ラ', 'ラ', 'ラ', 'ラ', 'ラ'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.A4, NOTE.B4, NOTE.A4, NOTE.G4, NOTE.A4, NOTE.B4, NOTE.C5, NOTE.A4],
+      chords: ['F', 'F', 'F', 'F', 'F', 'F', 'F', 'F'],
+      holds:  [0, 0, 0, 0, 0, 0, 0, 0],
+    },
+    {
+      // Bars 11-12: ソ ラ ソ ファ | ミ(2拍) ソ(2拍) (Bass: ド ド | ド ド)
+      lyrics: ['ラー', 'ラ', 'ラ', 'ラ', 'ラー', '♪', 'ラー', '♪'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.G4, NOTE.A4, NOTE.G4, NOTE.F4, NOTE.E4, NOTE.E4, NOTE.G4, NOTE.G4],
+      chords: ['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'],
+      holds:  [0, 0, 0, 0, 0, 1, 0, 1],
+    },
+    {
+      // Bars 13-14: ラ シ ラ ソ | ラ シ ド ラ (Bass: ファ ファ | ファ ファ)
+      lyrics: ['ラー', 'ラ', 'ラ', 'ラ', 'ラ', 'ラ', 'ラ', 'ラ'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.A4, NOTE.B4, NOTE.A4, NOTE.G4, NOTE.A4, NOTE.B4, NOTE.C5, NOTE.A4],
+      chords: ['F', 'F', 'F', 'F', 'F', 'F', 'F', 'F'],
+      holds:  [0, 0, 0, 0, 0, 0, 0, 0],
+    },
+    {
+      // Bars 15-16: ソ ド シ レ | ド(全音符) (Bass: ド ソ | ド)
+      lyrics: ['ラー', 'ラ', 'ラ', 'ラ', 'ラー', '♪', 'ラー', '！'],
+      acts:   ALPS_CYCLE,
+      notes:  [NOTE.G4, NOTE.C5, NOTE.B4, NOTE.D5, NOTE.C5, NOTE.C5, NOTE.C5, NOTE.C5],
+      chords: ['C', 'C', 'G7', 'G7', 'C', 'C', 'C', 'C'],
+      holds:  [0, 0, 0, 0, 0, 1, 0, 1],
+    },
+  ];
+
+  // Flatten into 64 sequential beats
+  const BEATS = [];
+  PHRASES.forEach((p, lineIdx) => {
+    for (let slot = 0; slot < 8; slot++) {
+      BEATS.push({
+        lineIdx,
+        slot,
+        lyric: p.lyrics[slot],
+        act: p.acts[slot],
+        note: p.notes[slot],
+        chord: p.chords[slot],
+        hold: !!p.holds[slot],
+      });
+    }
+  });
+  const TOTAL_BEATS = BEATS.length; // 64
+
+  // =========================================================================
+  // 2. SAVE DATA (localStorage)
+  // =========================================================================
+  function defaultSave() {
+    return {
+      bestMs: null,
+      bestRankId: null,
+      playCount: 0,
+      clearCount: 0,
+      unlockedRanks: [],
+      recentRuns: [],
+      oniMode: false,
+      muted: false,
+    };
+  }
+
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultSave();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultSave(), parsed);
+    } catch {
+      return defaultSave();
+    }
+  }
+
+  function persistSave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+    } catch {
+      // ignore quota / private mode errors
+    }
+  }
+
+  const saveData = loadSave();
+
+  // =========================================================================
+  // 3. STUDIO-GRADE PROCEDURAL WEB AUDIO ENGINE (0 EXTERNAL FILES, iOS SAFE)
+  //    Warm Marimba/Celeste Lead + Polka Bass + Ukulele Chords + Room Reverb
+  //    + Layered 3-Snap Human Hand Claps & Tambourine Shimmer
+  // =========================================================================
+  const AudioEngine = (() => {
+    let ctx = null;
+    let dryBus = null;
+    let wetBus = null;
+    let noiseBuffer = null;
+    let tambBuffer = null;
+    let iosUnlocked = false;
+    const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+    let unlockAudioEl = null;
+
+    function buildRoomImpulse(ac) {
+      const dur = 0.42;
+      const len = Math.floor(ac.sampleRate * dur);
+      const ir = ac.createBuffer(2, len, ac.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          const t = i / len;
+          const env = Math.pow(1 - t, 3.1);
+          d[i] = (Math.random() * 2 - 1) * env * 0.45;
+        }
+      }
+      return ir;
+    }
+
+    function unlockIOS() {
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch {}
+      if (!unlockAudioEl) {
+        try {
+          unlockAudioEl = document.createElement('audio');
+          unlockAudioEl.setAttribute('playsinline', '');
+          unlockAudioEl.setAttribute('webkit-playsinline', '');
+          unlockAudioEl.preload = 'auto';
+          unlockAudioEl.src = SILENT_WAV;
+          unlockAudioEl.volume = 0.01;
+        } catch {}
+      }
+      if (unlockAudioEl && !iosUnlocked) {
+        const p = unlockAudioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { iosUnlocked = true; }).catch(() => {});
+        } else {
+          iosUnlocked = true;
+        }
+      }
+      const ac = ensure(true);
+      if (ac) {
+        try {
+          const b = ac.createBuffer(1, 1, ac.sampleRate);
+          const s = ac.createBufferSource();
+          s.buffer = b;
+          s.connect(ac.destination);
+          s.start(0);
+        } catch {}
+      }
+    }
+
+    function ensure(fromGesture = false) {
+      if (saveData.muted) return null;
+      if (fromGesture) {
+        try {
+          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+            navigator.audioSession.type = 'playback';
+          }
+        } catch {}
+      }
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+        const master = ctx.createGain();
+        master.gain.value = 1.25;
+        if (ctx.createDynamicsCompressor) {
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -10;
+          comp.ratio.value = 4;
+          comp.attack.value = 0.004;
+          comp.release.value = 0.09;
+          master.connect(comp);
+          comp.connect(ctx.destination);
+        } else {
+          master.connect(ctx.destination);
+        }
+        dryBus = ctx.createGain();
+        dryBus.gain.value = 0.92;
+        dryBus.connect(master);
+
+        if (ctx.createConvolver) {
+          const conv = ctx.createConvolver();
+          conv.buffer = buildRoomImpulse(ctx);
+          const wet = ctx.createGain();
+          wet.gain.value = 0.17;
+          conv.connect(wet);
+          wet.connect(master);
+          wetBus = conv;
+        } else {
+          wetBus = dryBus;
+        }
+      }
+      if (ctx.state !== 'running') {
+        ctx.resume().catch(() => {});
+      }
+      if (!noiseBuffer && ctx) {
+        const len = Math.floor(ctx.sampleRate * 0.12);
+        noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.022));
+        }
+      }
+      if (!tambBuffer && ctx) {
+        const len = Math.floor(ctx.sampleRate * 0.16);
+        tambBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = tambBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.045));
+        }
+      }
+      return ctx;
+    }
+
+    ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'keydown'].forEach((ev) => {
+      window.addEventListener(ev, () => { if (!saveData.muted) unlockIOS(); }, { passive: true });
+    });
+
+    function route(node, sendReverb = true) {
+      node.connect(dryBus);
+      if (sendReverb && wetBus && wetBus !== dryBus) node.connect(wetBus);
+    }
+
+    // Glossy Nintendo-style wooden marimba + bell sparkle melody note
+    function playMarimba(freq, vol = 0.28, dur = 0.30, delay = 0) {
+      const ac = ensure();
+      if (!ac) return;
+      const t = ac.currentTime + delay;
+
+      // Fundamental warm woody sine + slight triangle warmth
+      const body = ac.createOscillator();
+      body.type = 'sine';
+      body.frequency.setValueAtTime(freq, t);
+
+      const warm = ac.createOscillator();
+      warm.type = 'triangle';
+      warm.frequency.setValueAtTime(freq, t);
+
+      // 4x marimba overtone bar click (characteristic bright wooden attack!)
+      const bar = ac.createOscillator();
+      bar.type = 'sine';
+      bar.frequency.setValueAtTime(freq * 4, t);
+
+      // 2x celeste shimmer overtone
+      const chime = ac.createOscillator();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(freq * 2, t);
+
+      const env = ac.createGain();
+      env.gain.setValueAtTime(0.0008, t);
+      env.gain.linearRampToValueAtTime(vol, t + 0.004);
+      env.gain.exponentialRampToValueAtTime(vol * 0.32, t + dur * 0.42);
+      env.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+      const wGain = ac.createGain();
+      wGain.gain.setValueAtTime(0.35, t);
+
+      const barGain = ac.createGain();
+      barGain.gain.setValueAtTime(0.24, t);
+      barGain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+
+      const chGain = ac.createGain();
+      chGain.gain.setValueAtTime(0.22, t);
+      chGain.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.55);
+
+      body.connect(env);
+      warm.connect(wGain); wGain.connect(env);
+      bar.connect(barGain); barGain.connect(env);
+      chime.connect(chGain); chGain.connect(env);
+      route(env, true);
+
+      [body, warm, bar, chime].forEach((o) => {
+        o.start(t);
+        o.stop(t + dur + 0.03);
+      });
+    }
+
+    // Bouncy polka-march bass + ukulele off-beat chord accompaniment!
+    function playAccompaniment(chordKey, slot) {
+      const ac = ensure();
+      if (!ac) return;
+      const ch = CHORDS[chordKey] || CHORDS.C;
+      const t = ac.currentTime;
+
+      if (slot % 2 === 0) {
+        // Strong beat: warm bouncy polka bass ("Oom!")
+        const bassFreq = (slot % 4 === 0) ? ch.bass : ch.alt;
+        const osc = ac.createOscillator();
+        const sub = ac.createOscillator();
+        const lp = ac.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(520, t);
+        lp.frequency.exponentialRampToValueAtTime(180, t + 0.16);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(bassFreq, t);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(bassFreq * 2, t);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.20, t + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+
+        const sg = ac.createGain();
+        sg.gain.setValueAtTime(0.32, t);
+
+        osc.connect(lp);
+        sub.connect(sg); sg.connect(lp);
+        lp.connect(g);
+        route(g, false);
+        osc.start(t); sub.start(t);
+        osc.stop(t + 0.21); sub.stop(t + 0.21);
+      } else {
+        // Off-beat: bright crisp ukulele/piano chord pluck ("Pah!")
+        ch.tri.forEach((f, idx) => {
+          const st = t + idx * 0.006; // subtle guitar strum spread!
+          const osc = ac.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, st);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, st);
+          g.gain.linearRampToValueAtTime(0.055, st + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.001, st + 0.12);
+          osc.connect(g);
+          route(g, true);
+          osc.start(st);
+          osc.stop(st + 0.13);
+        });
+      }
+    }
+
+    // Hyper-satisfying layered 3-snap human hand clap / paw slap + tambourine on BOTH
+    function playClapSfx(act) {
+      const ac = ensure();
+      if (!ac || !noiseBuffer) return;
+      const t = ac.currentTime;
+
+      // 3 micro-staggered noise snaps create genuine real-palm clap realism!
+      const snaps = act === 'CLAP'
+        ? [{ d: 0, f: 1550, q: 1.4, a: 0.28 }, { d: 0.008, f: 2300, q: 1.8, a: 0.22 }, { d: 0.017, f: 1750, q: 1.2, a: 0.18 }]
+        : act === 'BOTH'
+        ? [{ d: 0, f: 1180, q: 1.1, a: 0.34 }, { d: 0.010, f: 1950, q: 1.3, a: 0.28 }, { d: 0.020, f: 1450, q: 1.1, a: 0.20 }]
+        : [{ d: 0, f: act === 'LEFT' ? 1280 : 1580, q: 1.3, a: 0.26 }, { d: 0.009, f: act === 'LEFT' ? 1900 : 2350, q: 1.6, a: 0.19 }];
+
+      snaps.forEach((sp) => {
+        const st = t + sp.d;
+        const src = ac.createBufferSource();
+        src.buffer = noiseBuffer;
+        const flt = ac.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(sp.f, st);
+        flt.Q.setValueAtTime(sp.q, st);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(sp.a, st);
+        g.gain.exponentialRampToValueAtTime(0.001, st + 0.055);
+        src.connect(flt); flt.connect(g);
+        route(g, true);
+        src.start(st);
+      });
+
+      // Warm palm-cup low thump (pitched slightly distinct for Left / Right / Clap / Both)
+      const pop = ac.createOscillator();
+      const popG = ac.createGain();
+      const pitchStart = act === 'BOTH' ? 210 : act === 'LEFT' ? 245 : act === 'RIGHT' ? 295 : 270;
+      pop.type = 'sine';
+      pop.frequency.setValueAtTime(pitchStart, t);
+      pop.frequency.exponentialRampToValueAtTime(82, t + 0.052);
+      popG.gain.setValueAtTime(act === 'BOTH' ? 0.24 : 0.17, t);
+      popG.gain.exponentialRampToValueAtTime(0.001, t + 0.058);
+      pop.connect(popG);
+      route(popG, false);
+      pop.start(t);
+      pop.stop(t + 0.065);
+
+      // Cheerful metallic tambourine sparkle on BOTH (両手タッチ)!
+      if (act === 'BOTH' && tambBuffer) {
+        const ts = ac.createBufferSource();
+        ts.buffer = tambBuffer;
+        const hp = ac.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(6400, t);
+        const tg = ac.createGain();
+        tg.gain.setValueAtTime(0.11, t);
+        tg.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        ts.connect(hp); hp.connect(tg);
+        route(tg, true);
+        ts.start(t);
+      }
+    }
+
+    function playIntroBeat(index) {
+      const freq = INTRO_NOTES[index];
+      const bassFreq = INTRO_BASS[index];
+      const ac = ensure();
+      if (!ac) return;
+      const t = ac.currentTime;
+      if (freq) {
+        // Authentic ocharaka.pdf durations: 'せ〜' (index 2) rings warm & longer, 'の' (index 3) is crisp triplet pickup!
+        const dur = index === 2 ? 0.42 : (index === 3 ? 0.17 : 0.27);
+        playMarimba(freq, 0.30, dur);
+        if (bassFreq) {
+          const osc = ac.createOscillator();
+          const lp = ac.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.setValueAtTime(480, t);
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(bassFreq, t);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.18, t + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(lp); lp.connect(g);
+          route(g, false);
+          osc.start(t); osc.stop(t + 0.30);
+        }
+      } else {
+        // Beat 8 ('！' rest in ocharaka.pdf Bar 4): crisp hand clap lead-in straight to 'ア' (C5)!
+        playClapSfx('CLAP');
+      }
+      // Crisp wooden rhythm-block tick
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(index === 7 ? 1050 : (index % 2 === 0 ? 780 : 660), t);
+      osc.frequency.exponentialRampToValueAtTime(420, t + 0.032);
+      g.gain.setValueAtTime(0.10, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.038);
+      osc.connect(g);
+      route(g, true);
+      osc.start(t);
+      osc.stop(t + 0.042);
+    }
+
+    function playHit(beat) {
+      playClapSfx(beat.act);
+      playAccompaniment(beat.chord, beat.slot);
+      // On sustained hold beats, play a softer gentle bell echo so melody flows smoothly!
+      if (beat.hold) {
+        playMarimba(beat.note, 0.16, 0.24);
+      } else {
+        playMarimba(beat.note, 0.30, 0.32);
+      }
+    }
+
+    function playWrong() {
+      const ac = ensure();
+      if (!ac) return;
+      const t = ac.currentTime;
+      [158, 148].forEach((f) => {
+        const osc = ac.createOscillator();
+        const lp = ac.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(620, t);
+        const g = ac.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.14, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        osc.connect(lp); lp.connect(g);
+        route(g, false);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      });
+    }
+
+    function playVictory() {
+      // Sparkling C-major9 harp/marimba fanfare!
+      [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.B5 || 987.77, NOTE.C6].forEach((f, idx) => {
+        playMarimba(f, 0.26, 0.45, idx * 0.065);
+      });
+      // Joyful finale bass & chord
+      playAccompaniment('C', 0);
+      // Adorable pitch-curved cat "にゃ〜ん♪"
+      const ac = ensure();
+      if (!ac) return;
+      const t = ac.currentTime + 0.32;
+      const osc = ac.createOscillator();
+      const flt = ac.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(1400, t);
+      flt.Q.setValueAtTime(2.2, t);
+      const g = ac.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(620, t);
+      osc.frequency.exponentialRampToValueAtTime(980, t + 0.10);
+      osc.frequency.exponentialRampToValueAtTime(700, t + 0.30);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.16, t + 0.045);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+      osc.connect(flt); flt.connect(g);
+      route(g, true);
+      osc.start(t);
+      osc.stop(t + 0.36);
+    }
+
+    function playUiClick() {
+      unlockIOS();
+      playMarimba(880, 0.16, 0.10);
+    }
+
+    return { ensure, unlockIOS, playIntroBeat, playHit, playWrong, playVictory, playUiClick };
+  })();
+
+  // =========================================================================
+  // 4. DOM REFERENCES
+  // =========================================================================
+  const el = {
+    screenTitle: document.getElementById('screenTitle'),
+    screenGame: document.getElementById('screenGame'),
+    titleCanvas: document.getElementById('titleCanvas'),
+    gameCanvas: document.getElementById('gameCanvas'),
+    btnStart: document.getElementById('btnStart'),
+    btnScore: document.getElementById('btnScore'),
+    btnTitles: document.getElementById('btnTitles'),
+    btnHowTo: document.getElementById('btnHowTo'),
+    btnTitleMute: document.getElementById('btnTitleMute'),
+    btnGameMute: document.getElementById('btnGameMute'),
+    btnGameHome: document.getElementById('btnGameHome'),
+    btnGameRetry: document.getElementById('btnGameRetry'),
+    titleBestStrip: document.getElementById('titleBestStrip'),
+    liveTimer: document.getElementById('liveTimer'),
+    oniBadge: document.getElementById('oniBadge'),
+    lyricsBar: document.getElementById('lyricsBar'),
+    pawDeck: document.getElementById('pawDeck'),
+    pawBtns: {
+      LEFT: document.getElementById('btnLEFT'),
+      BOTH: document.getElementById('btnBOTH'),
+      CLAP: document.getElementById('btnCLAP'),
+      RIGHT: document.getElementById('btnRIGHT'),
+    },
+    modalResult: document.getElementById('modalResult'),
+    resTitle: document.getElementById('resTitle'),
+    resTimeVal: document.getElementById('resTimeVal'),
+    resTimeUnit: document.getElementById('resTimeUnit'),
+    resNewRecord: document.getElementById('resNewRecord'),
+    resShogoTab: document.getElementById('resShogoTab'),
+    resRankName: document.getElementById('resRankName'),
+    btnResultOk: document.getElementById('btnResultOk'),
+    btnResultRetry: document.getElementById('btnResultRetry'),
+    modalScore: document.getElementById('modalScore'),
+    statBestTime: document.getElementById('statBestTime'),
+    statBestRank: document.getElementById('statBestRank'),
+    statPlays: document.getElementById('statPlays'),
+    recentRunsList: document.getElementById('recentRunsList'),
+    btnOniToggle: document.getElementById('btnOniToggle'),
+    btnScoreOk: document.getElementById('btnScoreOk'),
+    modalTitles: document.getElementById('modalTitles'),
+    titlesProgress: document.getElementById('titlesProgress'),
+    titlesList: document.getElementById('titlesList'),
+    btnTitlesOk: document.getElementById('btnTitlesOk'),
+    modalHowTo: document.getElementById('modalHowTo'),
+    btnHowToOk: document.getElementById('btnHowToOk'),
+  };
+
+  // =========================================================================
+  // 5. GAME STATE
+  // =========================================================================
+  const state = {
+    screen: 'title',       // 'title' | 'game'
+    phase: 'IDLE',         // 'IDLE' | 'INTRO' | 'PLAYING' | 'FINISHED' | 'FAILED'
+    introIndex: -1,        // 0..7 during intro
+    introTimerIds: [],
+    beatIndex: 0,          // 0..64
+    startPerfMs: 0,
+    elapsedMs: 0,
+    misses: 0,
+    lastResult: null,
+    resultOpenedAt: 0,
+
+    // Animation state for Cat & Player Paws
+    animTime: 0,
+    blinkTimer: 2.2,
+    blinkProg: 0,          // 0 = open, 1 = closed
+    introSwayDir: 1,
+    introBounce: 0,
+    catWinceTimer: 0,      // >0 => > < wince eyes
+    catHappyTimer: 0,
+    catRecoil: 0,          // recoil spring on hit
+    bellSwing: 0,          // collar bell pendulum angle
+    bellVel: 0,
+
+    // Active player slap animation (matching Panel 5!)
+    slap: {
+      act: null,           // 'LEFT' | 'RIGHT' | 'BOTH' | 'CLAP'
+      age: 99,             // seconds since hit
+      dur: 0.24,           // visible slap duration
+    },
+
+    // Hit bursts / sparkles
+    bursts: [],
+  };
+
+  // =========================================================================
+  // 6. HIGH-FIDELITY CANVAS RENDERING (ALPS + CALICO CAT + STRIPED TABBY PAW)
+  // =========================================================================
+  function fitCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: rect.width, h: rect.height };
+  }
+
+  // Shared Alps Sky + Snow-Capped Mountains + Lush Green Rolling Hills (Matches Panels 2, 3, 4, 5!)
+  function drawAlpsBackground(ctx, w, h, t, horizonRatio = 0.68) {
+    // 1. Vivid Sky-Blue Gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, h * (horizonRatio + 0.08));
+    sky.addColorStop(0, '#5a9cff');
+    sky.addColorStop(0.55, '#8ec3ff');
+    sky.addColorStop(1, '#cbe7ff');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle soft drifting alpine wisps
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+    const drift1 = ((t * 5) % (w + 140)) - 70;
+    const drift2 = ((t * 3.5 + w * 0.55) % (w + 160)) - 80;
+    drawSoftCloud(ctx, drift1, h * 0.14, w * 0.16);
+    drawSoftCloud(ctx, drift2, h * 0.23, w * 0.12);
+    ctx.restore();
+
+    const baseLine = h * (horizonRatio + 0.12);
+
+    // 2. Snow-Capped Alps Mountains (broader, gentler alpine peaks matching 2014 Panels 2-5!)
+    // Center tall peak behind cat
+    drawAlpsMountain(ctx, w * 0.56, h * (horizonRatio - 0.34), w * 0.72, baseLine, '#83bed6', '#4f96b3', 0.42);
+    // Left mountain peak
+    drawAlpsMountain(ctx, w * 0.04, h * (horizonRatio - 0.25), w * 0.54, baseLine, '#74b4ce', '#458ba8', 0.38);
+    // Right mountain peak
+    drawAlpsMountain(ctx, w * 0.96, h * (horizonRatio - 0.22), w * 0.52, baseLine, '#74b4ce', '#468da9', 0.36);
+
+    // 3. Back Right Green Hill
+    const backHillGrad = ctx.createLinearGradient(0, h * (horizonRatio - 0.06), 0, h);
+    backHillGrad.addColorStop(0, '#62be44');
+    backHillGrad.addColorStop(1, '#44982c');
+    ctx.fillStyle = backHillGrad;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.34, h);
+    ctx.quadraticCurveTo(w * 0.82, h * (horizonRatio - 0.12), w * 1.15, h * (horizonRatio + 0.06));
+    ctx.lineTo(w * 1.15, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // 4. Foreground Sweeping Bright Meadow Hill
+    const frontHillGrad = ctx.createLinearGradient(0, h * (horizonRatio - 0.02), 0, h);
+    frontHillGrad.addColorStop(0, '#82df50');
+    frontHillGrad.addColorStop(0.55, '#64c63c');
+    frontHillGrad.addColorStop(1, '#4cab2d');
+    ctx.fillStyle = frontHillGrad;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.1, h * (horizonRatio + 0.08));
+    ctx.quadraticCurveTo(w * 0.35, h * (horizonRatio - 0.10), w * 1.12, h * (horizonRatio + 0.16));
+    ctx.lineTo(w * 1.12, h + 4);
+    ctx.lineTo(-w * 0.1, h + 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawSoftCloud(ctx, x, y, r) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.34, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - r * 0.38, y + r * 0.07, r * 0.56, r * 0.25, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + r * 0.42, y + r * 0.08, r * 0.52, r * 0.24, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawAlpsMountain(ctx, peakX, peakY, halfW, baseY, midCol, botCol, snowFrac) {
+    // 2. Snow-Capped Alps Mountains
+    const mtnH = baseY - peakY;
+    const grad = ctx.createLinearGradient(peakX, peakY, peakX, baseY);
+    grad.addColorStop(0, '#eef7ff');
+    grad.addColorStop(snowFrac * 0.6, '#d9eefc');
+    grad.addColorStop(snowFrac, midCol);
+    grad.addColorStop(1, botCol);
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(peakX - halfW, baseY);
+    ctx.quadraticCurveTo(peakX - halfW * 0.32, peakY + mtnH * 0.36, peakX - halfW * 0.065, peakY + mtnH * 0.04);
+    ctx.quadraticCurveTo(peakX, peakY - mtnH * 0.015, peakX + halfW * 0.065, peakY + mtnH * 0.04);
+    ctx.quadraticCurveTo(peakX + halfW * 0.32, peakY + mtnH * 0.36, peakX + halfW, baseY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Soft bright snow cap shimmer at very peak
+    ctx.save();
+    ctx.clip();
+    const snowY = peakY + mtnH * (snowFrac * 0.85);
+    const snowGrad = ctx.createLinearGradient(peakX, peakY, peakX, snowY + 18);
+    snowGrad.addColorStop(0, 'rgba(255,255,255,0.92)');
+    snowGrad.addColorStop(0.65, 'rgba(244,250,255,0.68)');
+    snowGrad.addColorStop(1, 'rgba(235,247,255,0)');
+    ctx.fillStyle = snowGrad;
+    ctx.beginPath();
+    ctx.moveTo(peakX - halfW * 0.45, snowY);
+    ctx.quadraticCurveTo(peakX - halfW * 0.14, snowY + 16, peakX, snowY + 4);
+    ctx.quadraticCurveTo(peakX + halfW * 0.16, snowY + 18, peakX + halfW * 0.45, snowY);
+    ctx.lineTo(peakX + halfW * 0.45, peakY - 10);
+    ctx.lineTo(peakX - halfW * 0.45, peakY - 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Adorable 2014 Standing Calico Cat (三毛ねこ) matching Panels 1, 3, 4, 5!
+  function drawCalicoCat(ctx, cx, bottomY, scale, opts = {}) {
+    const {
+      pose = 'CLAP',      // 'CLAP' | 'LEFT' | 'RIGHT' | 'BOTH' | 'CELEBRATE' | 'IDLE_WAVE'
+      swayX = 0,
+      bobY = 0,
+      blink = 0,
+      wince = false,
+      happy = false,
+      bellAngle = 0,
+      recoil = 0,
+    } = opts;
+
+    ctx.save();
+    ctx.translate(cx + swayX, bottomY + bobY);
+    ctx.scale(scale, scale);
+
+    // Subtle ground/body scale squash on recoil
+    const sx = 1 + recoil * 0.045;
+    const sy = 1 - recoil * 0.04;
+    ctx.scale(sx, sy);
+
+    // ---------------------------------------------------
+    // 1. WHITE BODY (Plump upright rounded torso)
+    // ---------------------------------------------------
+    const bodyGrad = ctx.createLinearGradient(0, -118, 0, 14);
+    bodyGrad.addColorStop(0, '#ffffff');
+    bodyGrad.addColorStop(0.75, '#f8fafc');
+    bodyGrad.addColorStop(1, '#e7edf4');
+
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(-64, 14);
+    ctx.quadraticCurveTo(-68, -68, -46, -104);
+    ctx.lineTo(46, -104);
+    ctx.quadraticCurveTo(68, -68, 64, 14);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle soft torso shading at collar neck
+    ctx.fillStyle = 'rgba(182, 198, 214, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(0, -96, 46, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // ---------------------------------------------------
+    // 2. RED COLLAR + GOLDEN BELL (Matches Panels 1, 3, 4, 5!)
+    // ---------------------------------------------------
+    // Red collar band
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-47, -105);
+    ctx.quadraticCurveTo(0, -86, 47, -105);
+    ctx.lineTo(49, -95);
+    ctx.quadraticCurveTo(0, -76, -49, -95);
+    ctx.closePath();
+    const collarGrad = ctx.createLinearGradient(0, -105, 0, -80);
+    collarGrad.addColorStop(0, '#f22929');
+    collarGrad.addColorStop(1, '#c41414');
+    ctx.fillStyle = collarGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // Golden bell hanging from collar center
+    ctx.save();
+    ctx.translate(0, -88);
+    ctx.rotate(bellAngle);
+    const bellGrad = ctx.createRadialGradient(-3, 5, 1, 0, 9, 13);
+    bellGrad.addColorStop(0, '#fff4a3');
+    bellGrad.addColorStop(0.45, '#ffd736');
+    bellGrad.addColorStop(1, '#d49514');
+    ctx.fillStyle = bellGrad;
+    ctx.strokeStyle = '#9e6b0b';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(0, 9, 10.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bell rim crease + keyhole
+    ctx.beginPath();
+    ctx.moveTo(-9.5, 10.5);
+    ctx.quadraticCurveTo(0, 13.5, 9.5, 10.5);
+    ctx.strokeStyle = '#b57b0e';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.fillStyle = '#4a3204';
+    ctx.beginPath();
+    ctx.arc(0, 12.2, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-0.9, 12.5, 1.8, 5.5);
+
+    // Tiny white specular dot on bell
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath();
+    ctx.ellipse(-3.5, 5.2, 2.8, 1.8, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // ---------------------------------------------------
+    // 3. HEAD + EARS + CALICO PATCHES (EXACT 2014 LOOK!)
+    // ---------------------------------------------------
+    ctx.save();
+    ctx.translate(0, -158);
+    const headTilt = swayX * 0.004;
+    ctx.rotate(headTilt);
+
+    // LEFT EAR (Dark charcoal-grey + pink inner triangle)
+    ctx.save();
+    ctx.fillStyle = '#4c4c50';
+    ctx.beginPath();
+    ctx.moveTo(-58, -14);
+    ctx.quadraticCurveTo(-66, -62, -62, -74);
+    ctx.quadraticCurveTo(-58, -81, -48, -74);
+    ctx.quadraticCurveTo(-24, -58, -12, -44);
+    ctx.closePath();
+    ctx.fill();
+
+    // Left inner pink ear
+    ctx.fillStyle = '#f59bb5';
+    ctx.beginPath();
+    ctx.moveTo(-52, -26);
+    ctx.quadraticCurveTo(-56, -54, -54, -63);
+    ctx.quadraticCurveTo(-40, -54, -27, -42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // RIGHT EAR (Warm orange-brown + pink inner triangle)
+    ctx.save();
+    ctx.fillStyle = '#d4742a';
+    ctx.beginPath();
+    ctx.moveTo(58, -14);
+    ctx.quadraticCurveTo(66, -62, 62, -74);
+    ctx.quadraticCurveTo(58, -81, 48, -74);
+    ctx.quadraticCurveTo(24, -58, 12, -44);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right inner pink ear
+    ctx.fillStyle = '#f59bb5';
+    ctx.beginPath();
+    ctx.moveTo(52, -26);
+    ctx.quadraticCurveTo(56, -54, 54, -63);
+    ctx.quadraticCurveTo(40, -54, 27, -42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // HEAD SHAPE (Wide soft rounded cute oval/squircle)
+    const headPath = new Path2D();
+    headPath.moveTo(0, -56);
+    headPath.bezierCurveTo(48, -56, 72, -32, 72, 6);
+    headPath.bezierCurveTo(72, 42, 46, 58, 0, 58);
+    headPath.bezierCurveTo(-46, 58, -72, 42, -72, 6);
+    headPath.bezierCurveTo(-72, -32, -48, -56, 0, -56);
+    headPath.closePath();
+
+    const headGrad = ctx.createLinearGradient(0, -56, 0, 58);
+    headGrad.addColorStop(0, '#ffffff');
+    headGrad.addColorStop(0.82, '#fcfdff');
+    headGrad.addColorStop(1, '#ebeff5');
+    ctx.fillStyle = headGrad;
+    ctx.fill(headPath);
+
+    // Clip to head for authentic 2014 Calico Patches!
+    ctx.save();
+    ctx.clip(headPath);
+
+    // Left charcoal-grey forehead patch (sweeps down from left ear above left eye)
+    ctx.fillStyle = '#4c4c50';
+    ctx.beginPath();
+    ctx.moveTo(-78, -62);
+    ctx.lineTo(-10, -62);
+    ctx.quadraticCurveTo(-12, -30, -35, -18);
+    ctx.quadraticCurveTo(-58, -8, -78, -4);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right warm orange-brown forehead & outer-cheek patch (exact Panels 1, 3, 4, 5!)
+    ctx.fillStyle = '#d4742a';
+    ctx.beginPath();
+    ctx.moveTo(0, -62);
+    ctx.lineTo(80, -62);
+    ctx.lineTo(80, 34);
+    ctx.quadraticCurveTo(48, 36, 32, 20);
+    ctx.quadraticCurveTo(10, 4, 4, -26);
+    ctx.quadraticCurveTo(0, -45, 0, -62);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+
+    // Subtle gentle chin/face contour
+    ctx.strokeStyle = 'rgba(155, 168, 184, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke(headPath);
+
+    // ---------------------------------------------------
+    // 4. FACE FEATURES (Eyes, Nose, Smile, Whiskers)
+    // ---------------------------------------------------
+    // Eyes
+    if (wince) {
+      // > < comical wince on wrong tap
+      ctx.strokeStyle = '#18181c';
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-30, -10); ctx.lineTo(-18, -3); ctx.lineTo(-30, 4);
+      ctx.moveTo(30, -10);  ctx.lineTo(18, -3);  ctx.lineTo(30, 4);
+      ctx.stroke();
+    } else if (happy) {
+      // Happy ^ ^ celebratory eyes
+      ctx.strokeStyle = '#18181c';
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-24, 0, 10, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(24, 0, 10, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+      // Rosy happy cheeks
+      ctx.fillStyle = 'rgba(255, 128, 158, 0.42)';
+      ctx.beginPath(); ctx.ellipse(-42, 14, 11, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(42, 14, 11, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // Iconic round black eyes with bright white shine dot (Panels 1, 3, 4, 5!)
+      const eyeScaleY = Math.max(0.12, 1 - blink);
+      [-23, 23].forEach((ex) => {
+        ctx.save();
+        ctx.translate(ex, -3);
+        ctx.scale(1, eyeScaleY);
+        ctx.fillStyle = '#151518';
+        ctx.beginPath();
+        ctx.arc(0, 0, 9.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (eyeScaleY > 0.35) {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-2.6, -2.8, 3.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    // Small inverted rounded-triangle black nose
+    ctx.fillStyle = '#18181b';
+    ctx.beginPath();
+    ctx.moveTo(-6.5, 11);
+    ctx.quadraticCurveTo(0, 8.5, 6.5, 11);
+    ctx.quadraticCurveTo(4.5, 18.5, 0, 19.5);
+    ctx.quadraticCurveTo(-4.5, 18.5, -6.5, 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cute pink tongue peeking slightly below the ω smile
+    ctx.fillStyle = '#ff809c';
+    ctx.beginPath();
+    ctx.arc(0, 27.5, 5.2, 0, Math.PI);
+    ctx.fill();
+
+    // Classic cat ω smile
+    ctx.strokeStyle = '#18181b';
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 19);
+    ctx.lineTo(0, 24);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-19, 25);
+    ctx.quadraticCurveTo(-10, 32, 0, 24);
+    ctx.quadraticCurveTo(10, 32, 19, 25);
+    ctx.stroke();
+
+    // 3 Crisp Whiskers per side (exact Panels 1, 3, 4, 5!)
+    ctx.strokeStyle = '#3d2c20';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    const whiskerPairs = [
+      [[-50, 8, -84, 2],   [50, 8, 84, 2]],
+      [[-51, 17, -86, 17], [51, 17, 86, 17]],
+      [[-49, 26, -82, 32], [49, 26, 82, 32]],
+    ];
+    whiskerPairs.forEach(([lw, rw]) => {
+      ctx.beginPath(); ctx.moveTo(lw[0], lw[1]); ctx.lineTo(lw[2], lw[3]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rw[0], rw[1]); ctx.lineTo(rw[2], rw[3]); ctx.stroke();
+    });
+
+    ctx.restore(); // end head
+
+    // ---------------------------------------------------
+    // 5. CALICO CAT'S WHITE PAWS (DYNAMIC BY POSE!)
+    // ---------------------------------------------------
+    if (pose === 'CLAP') {
+      // Both white paws pressed neatly together at chest (Panels 3 & 4!)
+      drawCatWhitePawResting(ctx, -36, -62, -1);
+      drawCatWhitePawResting(ctx, 36, -62, 1);
+    } else if (pose === 'LEFT') {
+      // Viewer's LEFT paw raised forward showing cute pink paw-pad; right paw resting!
+      drawCatWhitePawResting(ctx, 36, -58, 1);
+      drawCatWhitePawForward(ctx, -38, -76, 1.08);
+    } else if (pose === 'RIGHT') {
+      // Viewer's RIGHT paw raised forward showing cute pink paw-pad (Panel 5!); left paw resting!
+      drawCatWhitePawResting(ctx, -36, -58, -1);
+      drawCatWhitePawForward(ctx, 38, -76, 1.08);
+    } else if (pose === 'BOTH') {
+      // BOTH white paws raised forward showing pink pads!
+      drawCatWhitePawForward(ctx, -44, -74, 1.05);
+      drawCatWhitePawForward(ctx, 44, -74, 1.05);
+    } else if (pose === 'CELEBRATE') {
+      // Raised joyous paws!
+      drawCatWhitePawForward(ctx, -56, -98, 0.98);
+      drawCatWhitePawForward(ctx, 56, -98, 0.98);
+    } else if (pose === 'IDLE_WAVE') {
+      // Cute subtle waving pose on title screen!
+      const wave = Math.sin(state.animTime * 4.5) * 6;
+      drawCatWhitePawResting(ctx, -36, -60, -1);
+      drawCatWhitePawForward(ctx, 46, -74 + wave, 0.95);
+    }
+
+    ctx.restore();
+  }
+
+  function drawCatWhitePawResting(ctx, x, y, side) {
+    // side: -1 = viewer left paw reaching right toward center; +1 = viewer right paw reaching left
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(side, 1);
+
+    const g = ctx.createLinearGradient(0, -18, 0, 24);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(1, '#e8eef5');
+
+    ctx.fillStyle = g;
+    ctx.strokeStyle = '#c5d0dc';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(26, 22);
+    ctx.quadraticCurveTo(32, -8, 16, -22);
+    ctx.quadraticCurveTo(-8, -26, -32, -14);
+    ctx.quadraticCurveTo(-40, -4, -34, 14);
+    ctx.quadraticCurveTo(-24, 26, 4, 24);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Subtle paw finger crease at center meeting line
+    ctx.strokeStyle = '#d3dce6';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-34, -2);
+    ctx.lineTo(-22, -2);
+    ctx.moveTo(-33, 8);
+    ctx.lineTo(-22, 8);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawCatWhitePawForward(ctx, x, y, sc = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sc, sc);
+
+    // Soft arm stem connecting down to body
+    ctx.fillStyle = '#f5f8fb';
+    ctx.strokeStyle = '#c5d0dc';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(-18, 8, 36, 44, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // Rounded white paw palm facing player (matching Panel 5!)
+    const g = ctx.createRadialGradient(-4, -8, 4, 0, 0, 28);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(1, '#e8eef5');
+    ctx.fillStyle = g;
+    ctx.strokeStyle = '#bcc8d6';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(0, -2, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cute pastel pink paw pads (肉球!)
+    ctx.fillStyle = '#f8a6be';
+    // Main central pad
+    ctx.beginPath();
+    ctx.ellipse(0, 5, 10.5, 8.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 3 cute toe beans
+    ctx.beginPath(); ctx.ellipse(-11, -7, 4.4, 5.4, -0.25, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -12, 4.6, 5.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(11, -7, 4.4, 5.4, 0.25, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Player's Orange-Striped Tabby Cat Paw slapping up from bottom of canvas (EXACT Panel 5!)
+  function drawPlayerTabbyPaw(ctx, x, y, scale, rot = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(scale, scale);
+
+    const path = new Path2D();
+    path.moveTo(-26, 130);
+    path.lineTo(-22, 34);
+    path.bezierCurveTo(-28, 22, -31, 6, -27, -10);
+    path.bezierCurveTo(-24, -22, -14, -28, -7, -25);
+    path.bezierCurveTo(-2, -34, 14, -34, 19, -25);
+    path.bezierCurveTo(26, -28, 34, -22, 36, -10);
+    path.bezierCurveTo(39, 6, 35, 22, 29, 34);
+    path.lineTo(34, 130);
+    path.closePath();
+
+    // Shift left slightly so center is at x=0
+    ctx.translate(-4, 0);
+
+    const grad = ctx.createLinearGradient(0, -32, 0, 125);
+    grad.addColorStop(0, '#fdf1d6');
+    grad.addColorStop(0.34, '#f7ddb0');
+    grad.addColorStop(0.48, '#efa847');
+    grad.addColorStop(1, '#dd8927');
+
+    ctx.fillStyle = grad;
+    ctx.fill(path);
+
+    // Tabby stripes clipped cleanly inside forearm
+    ctx.save();
+    ctx.clip(path);
+    ctx.fillStyle = '#c5721f';
+    [42, 68, 94].forEach((sy) => {
+      ctx.beginPath();
+      ctx.moveTo(-36, sy);
+      ctx.quadraticCurveTo(4, sy - 7, 42, sy);
+      ctx.lineTo(42, sy + 11);
+      ctx.quadraticCurveTo(4, sy + 4, -36, sy + 11);
+      ctx.closePath();
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // Crisp warm brown outline + toe creases
+    ctx.strokeStyle = '#5e3d1e';
+    ctx.lineWidth = 2.8;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke(path);
+
+    ctx.strokeStyle = '#704b27';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-7, -25); ctx.quadraticCurveTo(-6, -16, -5, -10);
+    ctx.moveTo(19, -25); ctx.quadraticCurveTo(18, -16, 17, -10);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // Crisp comic white hit puff / burst between calico paw and player tabby paw (Matches Panel 5!)
+  function drawHitBurst(ctx, b) {
+    const p = b.age / b.dur;
+    if (p >= 1) return;
+    const ease = 1 - Math.pow(1 - p, 3);
+    const alpha = 1 - Math.pow(p, 1.8);
+    const radius = b.baseR * (0.65 + ease * 0.65);
+
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.globalAlpha = Math.max(0, alpha);
+
+    // Puffy white starburst cloud (like Panel 5!)
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = 'rgba(255, 224, 130, 0.85)';
+    ctx.lineWidth = 2;
+    const spikes = 10;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const ang = (i * Math.PI) / spikes - Math.PI / 2;
+      const r = i % 2 === 0 ? radius : radius * 0.62;
+      const px = Math.cos(ang) * r;
+      const py = Math.sin(ang) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Tiny golden impact rays
+    ctx.strokeStyle = '#ffd54a';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      const ang = (i * Math.PI) / 3 + 0.25;
+      const r1 = radius * 0.92;
+      const r2 = radius * (1.15 + ease * 0.35);
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function renderTitleCanvas() {
+    const { ctx, w, h } = fitCanvas(el.titleCanvas);
+    // Sky + Alps mountains + back hill first
+    drawAlpsBackground(ctx, w, h, state.animTime, 0.56);
+
+    // Adorable standing calico cat nestled cleanly behind a lush front meadow crest!
+    const catScale = Math.min(w / 370, h / 650) * 0.94;
+    const catBottomY = h * 0.72;
+    const bob = Math.sin(state.animTime * 2.8) * 3.0;
+    drawCalicoCat(ctx, w * 0.5, catBottomY, catScale, {
+      pose: 'IDLE_WAVE',
+      swayX: Math.sin(state.animTime * 1.9) * 3,
+      bobY: bob,
+      blink: state.blinkProg,
+      happy: false,
+      bellAngle: Math.sin(state.animTime * 2.8) * 0.08,
+    });
+
+    // Foreground meadow hill crest smoothly framing the cat above the 2x2 glossy buttons
+    const crestGrad = ctx.createLinearGradient(0, h * 0.65, 0, h);
+    crestGrad.addColorStop(0, '#78db49');
+    crestGrad.addColorStop(0.45, '#5cc137');
+    crestGrad.addColorStop(1, '#46a429');
+    ctx.fillStyle = crestGrad;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.08, h * 0.70);
+    ctx.quadraticCurveTo(w * 0.5, h * 0.635, w * 1.08, h * 0.70);
+    ctx.lineTo(w * 1.08, h + 4);
+    ctx.lineTo(-w * 0.08, h + 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function renderGameCanvas() {
+    const { ctx, w, h } = fitCanvas(el.gameCanvas);
+    drawAlpsBackground(ctx, w, h, state.animTime, 0.72);
+
+    const catScale = Math.min(w / 320, h / 375) * 1.12;
+    const catCx = w * 0.5;
+    const catBottomY = h + 6;
+
+    // Determine calico cat pose
+    let pose = 'CLAP';
+    let swayX = 0;
+    let bobY = 0;
+
+    if (state.phase === 'INTRO') {
+      pose = 'CLAP';
+      swayX = state.introSwayDir * state.introBounce * 9;
+      bobY = -Math.abs(state.introBounce) * 6;
+    } else if (state.phase === 'PLAYING') {
+      const curBeat = BEATS[state.beatIndex];
+      pose = curBeat ? curBeat.act : 'CLAP';
+      // If a slap JUST occurred, briefly keep showing the slapped paw pose so the slap connects visually!
+      if (state.slap.act && state.slap.age < 0.14) {
+        pose = state.slap.act;
+      }
+      bobY = -state.catRecoil * 5;
+    } else if (state.phase === 'FINISHED') {
+      pose = 'CELEBRATE';
+      bobY = -Math.abs(Math.sin(state.animTime * 6.5)) * 7;
+    } else if (state.phase === 'FAILED') {
+      pose = 'CLAP';
+    }
+
+    drawCalicoCat(ctx, catCx, catBottomY, catScale, {
+      pose,
+      swayX,
+      bobY,
+      blink: state.blinkProg,
+      wince: state.catWinceTimer > 0 || state.phase === 'FAILED',
+      happy: state.phase === 'FINISHED' || state.catHappyTimer > 0,
+      bellAngle: state.bellSwing,
+      recoil: state.catRecoil,
+    });
+
+    // Draw Hit Bursts behind/around the slapping paw (matching Panel 5!)
+    for (const b of state.bursts) {
+      drawHitBurst(ctx, b);
+    }
+
+    // Draw Player's Orange-Striped Tabby Paw(s) slapping up from bottom edge!
+    if (state.slap.act && state.slap.age < state.slap.dur) {
+      const p = state.slap.age / state.slap.dur;
+      // Snappy strike-in (0..0.22), brief contact hold (0.22..0.55), fast retract (0.55..1)
+      let lift;
+      if (p < 0.22) {
+        const u = p / 0.22;
+        lift = 1 - Math.pow(1 - u, 3);
+      } else if (p < 0.56) {
+        lift = 1;
+      } else {
+        const u = (p - 0.56) / 0.44;
+        lift = 1 - u * u;
+      }
+
+      const pawScale = catScale * 0.96;
+      const startY = h + 85 * pawScale;
+      const targetY = catBottomY - 62 * catScale;
+      const curY = startY + (targetY - startY) * lift;
+
+      if (state.slap.act === 'LEFT') {
+        drawPlayerTabbyPaw(ctx, catCx - 40 * catScale, curY, pawScale, -0.05);
+      } else if (state.slap.act === 'RIGHT') {
+        // EXACT Panel 5 slap!
+        drawPlayerTabbyPaw(ctx, catCx + 40 * catScale, curY, pawScale, 0.05);
+      } else if (state.slap.act === 'BOTH') {
+        drawPlayerTabbyPaw(ctx, catCx - 44 * catScale, curY, pawScale * 0.94, -0.06);
+        drawPlayerTabbyPaw(ctx, catCx + 44 * catScale, curY, pawScale * 0.94, 0.06);
+      } else if (state.slap.act === 'CLAP') {
+        const clapY = startY + ((catBottomY - 38 * catScale) - startY) * lift;
+        const spread = (1 - lift) * 26 * catScale;
+        drawPlayerTabbyPaw(ctx, catCx - 24 * catScale - spread, clapY, pawScale * 0.88, 0.38);
+        drawPlayerTabbyPaw(ctx, catCx + 24 * catScale + spread, clapY, pawScale * 0.88, -0.38);
+      }
+    }
+  }
+
+  function spawnSlapVisual(act) {
+    state.slap.act = act;
+    state.slap.age = 0;
+    state.catRecoil = 1.0;
+    state.bellVel += (act === 'LEFT' ? -9 : act === 'RIGHT' ? 9 : 11);
+
+    const rect = el.gameCanvas.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const catScale = Math.min(w / 320, h / 375) * 1.12;
+    const cx = w * 0.5;
+    const hitY = h + 6 - 72 * catScale;
+
+    if (act === 'LEFT') {
+      state.bursts.push({ x: cx - 40 * catScale, y: hitY, baseR: 30 * catScale, age: 0, dur: 0.22 });
+    } else if (act === 'RIGHT') {
+      state.bursts.push({ x: cx + 40 * catScale, y: hitY, baseR: 30 * catScale, age: 0, dur: 0.22 });
+    } else if (act === 'BOTH') {
+      state.bursts.push({ x: cx - 44 * catScale, y: hitY, baseR: 28 * catScale, age: 0, dur: 0.22 });
+      state.bursts.push({ x: cx + 44 * catScale, y: hitY, baseR: 28 * catScale, age: 0, dur: 0.22 });
+    } else if (act === 'CLAP') {
+      state.bursts.push({ x: cx, y: h + 6 - 58 * catScale, baseR: 32 * catScale, age: 0, dur: 0.22 });
+    }
+  }
+
+  // =========================================================================
+  // 7. UI SYNC HELPERS
+  // =========================================================================
+  const ICON_SOUND_ON = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  const ICON_SOUND_OFF = '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+
+  function syncMuteUI() {
+    const svg = saveData.muted ? ICON_SOUND_OFF : ICON_SOUND_ON;
+    el.btnTitleMute.innerHTML = svg;
+    el.btnGameMute.innerHTML = svg;
+  }
+
+  function syncTitleBestStrip() {
+    if (saveData.bestMs != null) {
+      const rank = getRankForMs(saveData.bestMs);
+      el.titleBestStrip.textContent = `BEST ${(saveData.bestMs / 1000).toFixed(3)}秒（${rank.name}）`;
+    } else {
+      el.titleBestStrip.textContent = 'アルプス一万尺 最速タイムアタック！';
+    }
+  }
+
+  function renderLyricsBar(tokens, litCount, justHitSlot = -1) {
+    const slots = el.lyricsBar.children;
+    for (let i = 0; i < 8; i++) {
+      const span = slots[i];
+      span.textContent = tokens[i] || '';
+      const isLit = i < litCount;
+      span.classList.toggle('lit', isLit);
+      span.classList.remove('just-hit');
+      if (i === justHitSlot) {
+        void span.offsetWidth;
+        span.classList.add('just-hit');
+      }
+    }
+  }
+
+  function updateTouchMarker() {
+    const targetAct = (state.phase === 'PLAYING' && state.beatIndex < TOTAL_BEATS)
+      ? BEATS[state.beatIndex].act
+      : null;
+
+    Object.entries(el.pawBtns).forEach(([act, btn]) => {
+      const shouldBeTarget = act === targetAct;
+      if (shouldBeTarget) {
+        btn.classList.remove('is-target');
+        void btn.offsetWidth; // trigger crisp pop animation on repeat targets
+        btn.classList.add('is-target');
+      } else {
+        btn.classList.remove('is-target');
+      }
+    });
+  }
+
+  function clearIntroTimers() {
+    while (state.introTimerIds.length) {
+      clearTimeout(state.introTimerIds.pop());
+    }
+  }
+
+  function closeAllModals() {
+    el.modalResult.classList.remove('open');
+    el.modalScore.classList.remove('open');
+    el.modalTitles.classList.remove('open');
+    el.modalHowTo.classList.remove('open');
+  }
+
+  function showScreen(name) {
+    state.screen = name;
+    el.screenTitle.classList.toggle('active', name === 'title');
+    el.screenGame.classList.toggle('active', name === 'game');
+    if (name === 'title') {
+      clearIntroTimers();
+      state.phase = 'IDLE';
+      syncTitleBestStrip();
+    }
+  }
+
+  // =========================================================================
+  // 8. CORE GAME FLOW (INTRO -> 64-BEAT ALPS -> RESULT POPUP)
+  // =========================================================================
+  function startNewRun() {
+    AudioEngine.ensure();
+    closeAllModals();
+    clearIntroTimers();
+    showScreen('game');
+
+    state.phase = 'INTRO';
+    state.introIndex = -1;
+    state.beatIndex = 0;
+    state.startPerfMs = 0;
+    state.elapsedMs = 0;
+    state.misses = 0;
+    state.lastResult = null;
+    state.slap.act = null;
+    state.slap.age = 99;
+    state.bursts.length = 0;
+    state.catWinceTimer = 0;
+    state.catHappyTimer = 0;
+    state.catRecoil = 0;
+
+    el.liveTimer.textContent = '0.000';
+    el.oniBadge.classList.toggle('show', !!saveData.oniMode);
+    el.pawDeck.classList.add('deck-dimmed');
+    Object.values(el.pawBtns).forEach((b) => {
+      b.classList.remove('is-target', 'wrong-flash', 'hit-flash', 'pressed');
+    });
+
+    // Display intro lyrics all white first
+    renderLyricsBar(INTRO_SLOTS, 0);
+
+    // Schedule 8 crisp intro beats matching authentic ocharaka.pdf phrasing: せっ(ラ) せっ(ソ) せ〜(ラー) の(ソ) よい(ミ) よい(ソ) よい(ラ) ！
+    for (let i = 0; i < 8; i++) {
+      const tid = setTimeout(() => {
+        if (state.phase !== 'INTRO') return;
+        state.introIndex = i;
+        state.introSwayDir = (i % 2 === 0) ? -1 : 1;
+        state.introBounce = 1.0;
+        state.bellVel += state.introSwayDir * 6;
+        renderLyricsBar(INTRO_SLOTS, i + 1, i);
+        AudioEngine.playIntroBeat(i);
+      }, INTRO_OFFSETS[i]);
+      state.introTimerIds.push(tid);
+    }
+
+    // Begin live gameplay immediately after the 8th intro beat!
+    const startTid = setTimeout(() => {
+      if (state.phase !== 'INTRO') return;
+      beginPlaying();
+    }, INTRO_OFFSETS[7] + 240);
+    state.introTimerIds.push(startTid);
+  }
+
+  function beginPlaying() {
+    state.phase = 'PLAYING';
+    state.beatIndex = 0;
+    state.startPerfMs = performance.now();
+    state.elapsedMs = 0;
+
+    saveData.playCount += 1;
+    persistSave();
+
+    // Brighten buttons & show first phrase (all white) + red TOUCH stamp!
+    el.pawDeck.classList.remove('deck-dimmed');
+    renderLyricsBar(PHRASES[0].lyrics, 0);
+    updateTouchMarker();
+  }
+
+  function handlePawInput(act) {
+    if (state.screen !== 'game' || state.phase !== 'PLAYING') return;
+    AudioEngine.ensure();
+
+    const beat = BEATS[state.beatIndex];
+    if (!beat) return;
+
+    const btn = el.pawBtns[act];
+
+    if (act === beat.act) {
+      // CORRECT TAP!
+      AudioEngine.playHit(beat);
+      spawnSlapVisual(act);
+
+      if (btn) {
+        btn.classList.remove('hit-flash');
+        void btn.offsetWidth;
+        btn.classList.add('hit-flash');
+        setTimeout(() => btn.classList.remove('hit-flash'), 120);
+      }
+
+      const prevLine = beat.lineIdx;
+      const litInLine = beat.slot + 1;
+      state.beatIndex += 1;
+
+      if (state.beatIndex >= TOTAL_BEATS) {
+        // Finished all 64 beats! Keep final line fully lit green!
+        renderLyricsBar(PHRASES[prevLine].lyrics, 8, 7);
+        finishRun();
+      } else {
+        const nextBeat = BEATS[state.beatIndex];
+        if (nextBeat.lineIdx !== prevLine) {
+          // Immediately flip to the next 8-beat phrase (clean white, matching Panel 4!)
+          renderLyricsBar(PHRASES[nextBeat.lineIdx].lyrics, 0);
+        } else {
+          renderLyricsBar(PHRASES[prevLine].lyrics, litInLine, beat.slot);
+        }
+        updateTouchMarker();
+      }
+    } else {
+      // WRONG BUTTON!
+      state.misses += 1;
+      state.catWinceTimer = 0.28;
+      AudioEngine.playWrong();
+
+      if (btn) {
+        btn.classList.remove('wrong-flash');
+        void btn.offsetWidth;
+        btn.classList.add('wrong-flash');
+        setTimeout(() => btn.classList.remove('wrong-flash'), 220);
+      }
+
+      if (saveData.oniMode) {
+        failOniRun();
+      }
+    }
+  }
+
+  function finishRun() {
+    const rawMs = performance.now() - state.startPerfMs;
+    const finalMs = Math.max(1, Math.round(rawMs));
+    state.elapsedMs = finalMs;
+    state.phase = 'FINISHED';
+    state.catHappyTimer = 3.0;
+    el.liveTimer.textContent = (finalMs / 1000).toFixed(3);
+
+    // Clear TOUCH marker cleanly (matching Panels 6, 7, 8!)
+    Object.values(el.pawBtns).forEach((b) => b.classList.remove('is-target'));
+
+    const rank = getRankForMs(finalMs);
+    const isNewBest = saveData.bestMs == null || finalMs < saveData.bestMs;
+
+    if (isNewBest) {
+      saveData.bestMs = finalMs;
+      saveData.bestRankId = rank.id;
+    }
+    saveData.clearCount += 1;
+    if (!saveData.unlockedRanks.includes(rank.id)) {
+      saveData.unlockedRanks.push(rank.id);
+    }
+    saveData.recentRuns.unshift({
+      ms: finalMs,
+      rankId: rank.id,
+      rankName: rank.name,
+      misses: state.misses,
+      oni: !!saveData.oniMode,
+    });
+    if (saveData.recentRuns.length > 5) saveData.recentRuns.length = 5;
+    persistSave();
+
+    state.lastResult = {
+      cleared: true,
+      ms: finalMs,
+      timeStr: (finalMs / 1000).toFixed(3),
+      rankId: rank.id,
+      rankName: rank.name,
+      isNewBest,
+      misses: state.misses,
+    };
+
+    AudioEngine.playVictory();
+
+    // Populate Classic 2014 Result Modal (Panels 6, 7, 8!)
+    el.resTitle.textContent = '結果発表';
+    el.resTimeVal.textContent = state.lastResult.timeStr;
+    el.resTimeUnit.textContent = '秒';
+    el.resNewRecord.classList.toggle('show', isNewBest);
+    el.resShogoTab.textContent = '称号';
+    el.resRankName.textContent = rank.name;
+
+    // Brief 240ms breath so final slap burst lands, then pop classic Result card!
+    setTimeout(() => {
+      if (state.phase !== 'FINISHED') return;
+      state.resultOpenedAt = performance.now();
+      el.modalResult.classList.add('open');
+    }, 240);
+  }
+
+  function failOniRun() {
+    state.elapsedMs = Math.max(1, Math.round(performance.now() - state.startPerfMs));
+    state.phase = 'FAILED';
+    Object.values(el.pawBtns).forEach((b) => b.classList.remove('is-target'));
+
+    state.lastResult = {
+      cleared: false,
+      ms: state.elapsedMs,
+      beatIndex: state.beatIndex,
+    };
+
+    el.resTitle.textContent = '鬼モード失敗';
+    el.resTimeVal.textContent = `${state.beatIndex} / ${TOTAL_BEATS}`;
+    el.resTimeUnit.textContent = '拍';
+    el.resNewRecord.classList.remove('show');
+    el.resShogoTab.textContent = '記録';
+    el.resRankName.textContent = `ミスで終了（${(state.elapsedMs / 1000).toFixed(3)}秒）`;
+
+    state.resultOpenedAt = performance.now();
+    el.modalResult.classList.add('open');
+  }
+
+  // =========================================================================
+  // 9. SCORE / TITLES / HOW-TO MODALS
+  // =========================================================================
+  function openScoreModal() {
+    AudioEngine.playUiClick();
+    el.statBestTime.textContent = saveData.bestMs != null
+      ? `${(saveData.bestMs / 1000).toFixed(3)} 秒`
+      : '--.--- 秒';
+    const bestRank = saveData.bestMs != null ? getRankForMs(saveData.bestMs).name : '未獲得';
+    el.statBestRank.textContent = bestRank;
+    el.statPlays.textContent = `${saveData.playCount}回 / ${saveData.clearCount}回`;
+
+    if (saveData.recentRuns.length === 0) {
+      el.recentRunsList.innerHTML = '<div class="recent-row" style="color:#8c8060;">まだ記録がありません</div>';
+    } else {
+      el.recentRunsList.innerHTML = saveData.recentRuns.map((r, idx) => (
+        `<div class="recent-row">` +
+        `<span>#${idx + 1} ${r.rankName}${r.oni ? '（鬼）' : ''}</span>` +
+        `<span>${(r.ms / 1000).toFixed(3)} 秒</span>` +
+        `</div>`
+      )).join('');
+    }
+
+    syncOniToggleUI();
+    el.modalScore.classList.add('open');
+  }
+
+  function syncOniToggleUI() {
+    const on = !!saveData.oniMode;
+    el.btnOniToggle.classList.toggle('on', on);
+    el.btnOniToggle.setAttribute('aria-checked', String(on));
+  }
+
+  function openTitlesModal() {
+    AudioEngine.playUiClick();
+    const unlockedSet = new Set(saveData.unlockedRanks);
+    el.titlesProgress.textContent = `獲得済み：${unlockedSet.size} / ${RANKS.length}`;
+
+    el.titlesList.innerHTML = RANKS.map((r) => {
+      const unlocked = unlockedSet.has(r.id);
+      return (
+        `<div class="title-rank-item ${unlocked ? 'unlocked' : ''}">` +
+        `<div class="rank-item-left">` +
+        `<div class="rank-badge-dot">${unlocked ? '★' : '？'}</div>` +
+        `<span class="rank-item-name">${unlocked ? r.name : '？？？'}</span>` +
+        `</div>` +
+        `<span class="rank-item-cond">${r.condText}</span>` +
+        `</div>`
+      );
+    }).join('');
+
+    el.modalTitles.classList.add('open');
+  }
+
+  function openHowToModal() {
+    AudioEngine.playUiClick();
+    el.modalHowTo.classList.add('open');
+  }
+
+  // =========================================================================
+  // 10. EVENT BINDINGS (ZERO-DELAY POINTERDOWN + KEYBOARD)
+  // =========================================================================
+  el.btnStart.addEventListener('click', () => {
+    AudioEngine.playUiClick();
+    startNewRun();
+  });
+  el.btnScore.addEventListener('click', openScoreModal);
+  el.btnTitles.addEventListener('click', openTitlesModal);
+  el.btnHowTo.addEventListener('click', openHowToModal);
+
+  function toggleMute() {
+    saveData.muted = !saveData.muted;
+    persistSave();
+    syncMuteUI();
+    if (!saveData.muted) AudioEngine.playUiClick();
+  }
+  el.btnTitleMute.addEventListener('click', toggleMute);
+  el.btnGameMute.addEventListener('click', toggleMute);
+
+  el.btnGameHome.addEventListener('click', () => {
+    AudioEngine.playUiClick();
+    closeAllModals();
+    showScreen('title');
+  });
+  el.btnGameRetry.addEventListener('click', () => {
+    AudioEngine.playUiClick();
+    startNewRun();
+  });
+
+  el.btnResultOk.addEventListener('click', () => {
+    AudioEngine.playUiClick();
+    closeAllModals();
+    showScreen('title');
+  });
+  el.btnResultRetry.addEventListener('click', () => {
+    AudioEngine.playUiClick();
+    startNewRun();
+  });
+
+  el.btnScoreOk.addEventListener('click', () => { AudioEngine.playUiClick(); closeAllModals(); });
+  el.btnTitlesOk.addEventListener('click', () => { AudioEngine.playUiClick(); closeAllModals(); });
+  el.btnHowToOk.addEventListener('click', () => { AudioEngine.playUiClick(); closeAllModals(); });
+
+  el.btnOniToggle.addEventListener('click', () => {
+    saveData.oniMode = !saveData.oniMode;
+    persistSave();
+    syncOniToggleUI();
+    AudioEngine.playUiClick();
+  });
+
+  // Zero-latency pointerdown on all 4 striped paw buttons!
+  Object.entries(el.pawBtns).forEach(([act, btn]) => {
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      btn.classList.add('pressed');
+      handlePawInput(act);
+    });
+    const release = () => btn.classList.remove('pressed');
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('pointerleave', release);
+  });
+
+  // Keyboard shortcuts
+  const KEY_TO_ACT = {
+    KeyA: 'LEFT',
+    ArrowLeft: 'LEFT',
+    KeyW: 'BOTH',
+    ArrowUp: 'BOTH',
+    KeyS: 'CLAP',
+    ArrowDown: 'CLAP',
+    Space: 'CLAP',
+    KeyD: 'RIGHT',
+    ArrowRight: 'RIGHT',
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    const code = e.code;
+
+    // Close modals with Escape
+    if (code === 'Escape') {
+      if (el.modalScore.classList.contains('open') ||
+          el.modalTitles.classList.contains('open') ||
+          el.modalHowTo.classList.contains('open')) {
+        closeAllModals();
+        return;
+      }
+      if (el.modalResult.classList.contains('open')) {
+        closeAllModals();
+        showScreen('title');
+        return;
+      }
+      if (state.screen === 'game') {
+        showScreen('title');
+        return;
+      }
+    }
+
+    if (code === 'KeyM') {
+      toggleMute();
+      return;
+    }
+
+    if (code === 'KeyR' && state.screen === 'game') {
+      e.preventDefault();
+      startNewRun();
+      return;
+    }
+
+    // Gameplay paw keys
+    const act = KEY_TO_ACT[code];
+    if (act && state.screen === 'game' && state.phase === 'PLAYING') {
+      e.preventDefault();
+      const btn = el.pawBtns[act];
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 90);
+      handlePawInput(act);
+      return;
+    }
+
+    // Enter on Result Modal (after 500ms guard to prevent accidental mashing)
+    if ((code === 'Enter' || code === 'Space') && el.modalResult.classList.contains('open')) {
+      if (performance.now() - state.resultOpenedAt > 500) {
+        e.preventDefault();
+        startNewRun();
+      }
+    }
+  });
+
+  // =========================================================================
+  // 11. 60FPS ANIMATION LOOP
+  // =========================================================================
+  let lastTs = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+
+    state.animTime += dt;
+
+    // Natural blinking
+    state.blinkTimer -= dt;
+    if (state.blinkTimer <= 0) {
+      state.blinkProg += dt * 11;
+      if (state.blinkProg >= 2) {
+        state.blinkProg = 0;
+        state.blinkTimer = 2.0 + Math.random() * 2.8;
+      }
+    }
+    const visualBlink = state.blinkProg <= 1 ? state.blinkProg : 2 - state.blinkProg;
+
+    // Springs & timers
+    state.introBounce = Math.max(0, state.introBounce - dt * 5.2);
+    state.catRecoil = Math.max(0, state.catRecoil - dt * 7.5);
+    state.catWinceTimer = Math.max(0, state.catWinceTimer - dt);
+    state.catHappyTimer = Math.max(0, state.catHappyTimer - dt);
+
+    // Collar bell damped pendulum
+    const bellAcc = -55 * state.bellSwing - 6.5 * state.bellVel;
+    state.bellVel += bellAcc * dt;
+    state.bellSwing += state.bellVel * dt;
+
+    // Player slap timer
+    if (state.slap.age < state.slap.dur) {
+      state.slap.age += dt;
+    }
+
+    // Hit bursts update
+    for (let i = state.bursts.length - 1; i >= 0; i--) {
+      state.bursts[i].age += dt;
+      if (state.bursts[i].age >= state.bursts[i].dur) {
+        state.bursts.splice(i, 1);
+      }
+    }
+
+    // Update live timer text
+    if (state.phase === 'PLAYING') {
+      const ms = Math.max(0, Math.round(now - state.startPerfMs));
+      state.elapsedMs = ms;
+      el.liveTimer.textContent = (ms / 1000).toFixed(3);
+    }
+
+    // Render active canvas
+    const prevBlink = state.blinkProg;
+    state.blinkProg = visualBlink;
+    if (state.screen === 'title') {
+      renderTitleCanvas();
+    } else {
+      renderGameCanvas();
+    }
+    state.blinkProg = prevBlink;
+
+    requestAnimationFrame(tick);
+  }
+
+  // =========================================================================
+  // 12. PUBLIC INSPECTION HOOK (for automated verification)
+  // =========================================================================
+  window.__SESSESSE__ = {
+    getState() {
+      const curBeat = state.beatIndex < TOTAL_BEATS ? BEATS[state.beatIndex] : null;
+      return {
+        screen: state.screen,
+        phase: state.phase,
+        introIndex: state.introIndex,
+        beatIndex: state.beatIndex,
+        totalBeats: TOTAL_BEATS,
+        expected: state.phase === 'PLAYING' && curBeat ? curBeat.act : null,
+        lineIndex: curBeat ? curBeat.lineIdx : PHRASES.length - 1,
+        lineSlot: curBeat ? curBeat.slot : 7,
+        elapsedMs: state.elapsedMs,
+        misses: state.misses,
+        oniMode: !!saveData.oniMode,
+        resultModalOpen: el.modalResult.classList.contains('open'),
+        scoreModalOpen: el.modalScore.classList.contains('open'),
+        titlesModalOpen: el.modalTitles.classList.contains('open'),
+        howtoModalOpen: el.modalHowTo.classList.contains('open'),
+        lastResult: state.lastResult,
+        save: JSON.parse(JSON.stringify(saveData)),
+      };
+    },
+  };
+
+  // Init
+  syncMuteUI();
+  syncTitleBestStrip();
+  syncOniToggleUI();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

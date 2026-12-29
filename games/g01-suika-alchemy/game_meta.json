@@ -1,0 +1,11 @@
+{
+  "id": "g01-suika-alchemy",
+  "titleJa": "星屑アルケミー",
+  "titleEn": "Starlight Merge",
+  "genreJa": "物理演算の落ちもの合成 × ローグライト",
+  "primaryRailJa": "Webゲームポータル（CrazyGames か Poki のどちらか一方）→ iPhone / Android アプリ、LINEミニアプリ",
+  "monetizationSummaryJa": "動画リワード3種（星くずシェイク、小玉を1個消去、コンティニュー復活。1プレイに無料1回ずつ、そのあとは広告を見て回復）、プレイの合間の全画面広告（3分に1回まで）、スキン2種と広告除去の買い切りパック $2.99 / ¥480。今は広告も購入もデモで、外部との通信や請求はありません。",
+  "controlsJa": "スマホ: なぞってねらい、指をはなして落とす。PC: マウスでねらい、クリックで落とす。キーボード: ← → でねらい、スペースで落とす、1 シェイク、2 小玉消去、M 消音、P 一時停止",
+  "cover": "cover.png",
+  "entry": "index.html"
+}

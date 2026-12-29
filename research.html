@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>YouTube工場＋ゲーム事業 司令室</title>
+<style>
+  :root {
+    --bg:#0f1115; --card:#181b22; --card2:#212530; --border:#2d3240;
+    --text:#f3f5f8; --muted:#9aa3b5; --accent:#ffbe3d; --accent2:#38bdf8; --ok:#22c55e; --jp:#f43f5e;
+    --soft:#d5dbe6; --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d;
+    --hdr:60px; /* height of the sticky page header, measured by the script */
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic UI","Hiragino Sans",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--accent2); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header { position:sticky; top:0; z-index:20; background:rgba(15,17,21,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  header h1 { margin:0; font-size:17px; font-weight:800; letter-spacing:.02em; }
+  header h1 span { color:var(--accent); }
+  .tabs, .controls { display:flex; flex-wrap:wrap; gap:7px; }
+  button { font-family:inherit; border:1px solid var(--border); background:var(--card2); color:var(--text); padding:7px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; transition:.15s; }
+  button:hover { border-color:var(--accent2); }
+  button.active { background:var(--accent); color:#111; border-color:var(--accent); }
+  button.blue.active { background:var(--accent2); color:#09131c; border-color:var(--accent2); }
+  button.jp.active { background:var(--jp); color:#fff; border-color:var(--jp); }
+  main { max-width:1460px; margin:0 auto; padding:18px; line-break:strict; }
+  .banner { background:linear-gradient(135deg,#1d2433,#151923); border:1px solid var(--border); border-radius:16px; padding:15px 18px; margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(395px,1fr)); gap:18px; }
+  .grid.compact { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  .ch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+  .thumb-wrap { position:relative; background:#000; aspect-ratio:16/9; overflow:hidden; cursor:pointer; }
+  .thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+  .dur { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.86); color:#fff; font-size:12px; font-weight:700; padding:2px 6px; border-radius:4px; }
+  .badge { position:absolute; left:8px; top:8px; background:rgba(15,17,21,.9); border:1px solid rgba(255,190,61,.55); color:var(--accent); font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; }
+  .thumb-pills { display:flex; flex-wrap:wrap; gap:5px; padding:8px 12px; background:#14171d; border-bottom:1px solid var(--border); }
+  .thumb-pills button { padding:4px 9px; font-size:11px; border-radius:8px; }
+  .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .title-ja { font-size:16px; font-weight:800; color:#fff; line-height:1.4; }
+  .title-en { font-size:13.5px; font-weight:700; color:#c8d8f0; line-height:1.35; }
+  .lit { font-size:12px; color:var(--muted); background:#13161c; padding:6px 9px; border-radius:8px; border-left:3px solid #4b5563; }
+  .concept { font-size:12.5px; color:#d5dbe6; background:var(--card2); padding:10px 12px; border-radius:10px; }
+  .concept b { color:var(--accent2); }
+  .alts { font-size:12px; color:var(--muted); }
+  .alts div { margin-top:3px; }
+  .actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:6px; }
+  .actions button { font-size:12px; padding:6px 11px; border-radius:10px; }
+  .actions .play-ja { background:#22c55e; color:#071a0e; border-color:#22c55e; }
+  .actions .play-en { background:#38bdf8; color:#071926; border-color:#38bdf8; }
+  .status { font-size:11.5px; color:#b8f3c9; }
+  .hidden { display:none !important; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; border:1px solid var(--border); background:#141821; color:var(--text); }
+  .pill.tier-s { background:rgba(255,190,61,.16); border-color:var(--accent); color:var(--accent); }
+  .pill.tier-a { background:rgba(56,189,248,.14); border-color:var(--accent2); color:var(--accent2); }
+  .pill.tier-b { background:rgba(154,163,181,.12); border-color:#64748b; color:#cbd5e1; }
+  .pill.jp { background:rgba(244,63,94,.18); border-color:var(--jp); color:#fda4af; }
+  .pill.en { background:rgba(56,189,248,.15); border-color:var(--accent2); color:#7dd3fc; }
+  .pill.live { background:rgba(34,197,94,.18); border-color:var(--ok); color:#86efac; }
+  .pill.wave1 { background:rgba(255,190,61,.2); border-color:var(--accent); color:#ffe082; }
+  .pill.midroll { background:rgba(245,158,11,.2); border-color:#f59e0b; color:#fde68a; }
+  .pill.ultra { background:rgba(168,85,247,.25); border-color:#c084fc; color:#e9d5ff; }
+  .pill.carbon { background:rgba(14,165,233,.22); border-color:#38bdf8; color:#bae6fd; }
+  .ch-dir-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .ch-dir-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:transform .14s, border-color .14s, box-shadow .14s; }
+  .ch-dir-card:hover { transform:translateY(-2px); border-color:var(--accent2); box-shadow:0 10px 26px rgba(0,0,0,.35); }
+  .ch-dir-card.is-wave1 { border-color:rgba(255,190,61,.55); }
+  .ch-dir-body { padding:13px 15px 15px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .ch-av-row { display:flex; align-items:center; gap:11px; }
+  .ch-av { width:48px; height:48px; border-radius:50%; object-fit:cover; flex:none; border:2px solid rgba(255,255,255,.22); background:#0f1115; box-shadow:0 3px 10px rgba(0,0,0,.42); cursor:zoom-in; transition:transform .14s, border-color .14s; }
+  .ch-av:hover { transform:scale(1.08); border-color:var(--accent); }
+  .ch-dir-card.is-wave1 .ch-av { border-color:rgba(255,190,61,.75); }
+  .ch-av-lg { width:58px; height:58px; border-radius:50%; object-fit:cover; flex:none; border:2.5px solid rgba(255,190,61,.65); background:#0f1115; box-shadow:0 4px 14px rgba(0,0,0,.48); cursor:zoom-in; transition:transform .14s, border-color .14s; }
+  .ch-av-lg:hover { transform:scale(1.06); border-color:var(--accent2); }
+  .avatar-modal-wrap { display:flex; flex-direction:column; align-items:center; gap:16px; padding:8px 0 4px; }
+  .avatar-modal-previews { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:24px; }
+  .avatar-modal-item { display:flex; flex-direction:column; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .avatar-modal-wrap img.av-sq { width:min(100%, 340px); height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:16px; border:2px solid var(--border); background:#000; }
+  .avatar-modal-wrap img.av-circle { width:min(100%, 300px); height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:50%; border:3px solid rgba(255,190,61,.7); background:#000; box-shadow:0 8px 28px rgba(0,0,0,.55); }
+  .avatar-modal-dl { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#111; font-weight:800; padding:9px 18px; border-radius:999px; font-size:13px; text-decoration:none; }
+  .avatar-modal-dl:hover { filter:brightness(1.08); text-decoration:none; }
+  .ch-dir-title { font-size:16px; font-weight:800; color:#fff; line-height:1.35; }
+  .ch-dir-sub { font-size:12px; color:var(--muted); }
+  .ch-dir-pills { display:flex; flex-wrap:wrap; gap:5px; }
+  .ch-dir-cta { margin-top:auto; padding-top:8px; border-top:1px dashed #262c3a; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:800; color:var(--accent2); }
+  .ch-detail-bar { background:linear-gradient(135deg,#1d2433,#151923); border:1px solid var(--border); border-radius:16px; padding:14px 16px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .ch-detail-bar .back-btn { background:var(--accent); color:#111; border-color:var(--accent); font-weight:800; padding:8px 14px; }
+  .ch-detail-bar select { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:700; font-family:inherit; max-width:260px; }
+  .model-strip { display:flex; flex-wrap:wrap; gap:5px; padding:7px 9px; background:#12161f; border:1px solid #252b38; border-radius:9px; font-size:11px; color:#cbd5e1; }
+  .model-strip span { display:inline-flex; align-items:center; gap:3px; padding:1px 7px; border-radius:6px; background:#1b2130; }
+  .model-strip .m-ultra-on { background:rgba(168,85,247,.3); color:#f3e8ff; font-weight:800; }
+  .model-strip .m-carbon { background:rgba(56,189,248,.22); color:#bae6fd; font-weight:800; }
+  .ep-code-badge { position:absolute; left:8px; top:8px; background:rgba(15,17,21,.92); border:1px solid rgba(56,189,248,.65); color:#7dd3fc; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; }
+  .name-box { background:#131720; border:1px solid var(--border); border-radius:10px; padding:9px 11px; }
+  .name-row { padding:5px 0; border-bottom:1px dashed #252b38; font-size:12.5px; }
+  .name-row:last-child { border-bottom:none; padding-bottom:0; }
+  .name-rec { color:#fff; font-weight:800; }
+  .chk { font-size:11px; color:#86efac; display:block; margin-top:2px; }
+  .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .metric { background:#131720; border:1px solid var(--border); border-radius:9px; padding:7px 9px; font-size:11.5px; }
+  .metric b { display:block; font-size:14px; color:var(--accent); margin-top:2px; }
+  details { background:#131720; border:1px solid var(--border); border-radius:10px; padding:8px 11px; font-size:12.5px; }
+  details summary { cursor:pointer; font-weight:700; color:var(--accent2); }
+  .ep-item { padding:7px 0; border-bottom:1px solid #232836; }
+  .ep-item:last-child { border-bottom:none; }
+  .bm-item { padding:6px 0; border-bottom:1px solid #232836; font-size:12px; }
+  .bm-item:last-child { border-bottom:none; }
+  .board-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:20px; }
+  .board-card header { position:static; background:var(--card2); padding:12px 16px; }
+  .board-card > a img { width:100%; height:auto; display:block; cursor:zoom-in; }
+  .audio-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:14px; margin-bottom:20px; }
+  .audio-item { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; }
+  .audio-item audio { width:100%; margin-top:8px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.86); z-index:50; display:flex; align-items:center; justify-content:center; padding:16px; }
+  .modal-inner { background:var(--card); border:1px solid var(--border); border-radius:16px; max-width:1120px; width:100%; max-height:92vh; overflow:auto; padding:16px; }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+  .modal video, .modal img { width:100%; border-radius:10px; max-height:74vh; background:#000; }
+  pre.md { white-space:pre-wrap; font-family:inherit; font-size:13.5px; line-height:1.7; background:#12151b; padding:16px; border-radius:12px; border:1px solid var(--border); color:#e2e8f0; }
+  :focus-visible { outline:2px solid var(--accent2); outline-offset:2px; }
+  .sm { display:none; }
+  .banner-title { font-weight:800; font-size:15px; }
+  .banner-note { font-size:12.5px; color:var(--muted); }
+
+  /* sections, ranks, lists and tables shared by the research, audio and games tabs */
+  .sec { margin:44px 0 14px; }
+  .sec h2 { margin:0; font-size:21px; line-height:1.35; }
+  .sec p { margin:5px 0 0; font-size:13px; color:var(--muted); max-width:62em; }
+  #tab-games, #audit { text-wrap:pretty; }
+  .sec h2, .lead, .panel h3, .rails-wide thead th { text-wrap:balance; word-break:auto-phrase; }
+  #audit .sec, #audios .sec:first-child { margin-top:0; }
+  .sec, .anchor { scroll-margin-top:calc(var(--hdr) + 14px); }
+  .rank { display:inline-grid; place-items:center; flex:none; width:28px; height:28px; border-radius:8px; background:#64748b; color:#fff; font-size:15px; font-weight:900; line-height:1; }
+  .rank.tier-s { background:var(--accent); color:#1b1303; }
+  .rank.tier-a { background:var(--accent2); color:#06202e; }
+  .ticks { margin:0; padding-left:1.2em; }
+  .ticks li { margin:2px 0; }
+  .ticks li::marker { color:var(--accent); }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; }
+  .sheet { width:100%; border-collapse:separate; border-spacing:0; background:var(--card); border:1px solid var(--border); border-radius:16px; font-size:13px; line-height:1.65; }
+  .sheet th { text-align:left; }
+  .sheet thead > tr > * { position:sticky; top:var(--hdr); z-index:5; background:var(--card2); padding:11px 13px; font-size:12px; color:var(--muted); vertical-align:bottom; }
+  .sheet thead > tr > :first-child { border-top-left-radius:15px; }
+  .sheet thead > tr > :last-child { border-top-right-radius:15px; }
+  .sheet tbody > tr > * { padding:11px 13px; vertical-align:top; border-top:1px solid var(--border); }
+  .sheet small { display:block; font-size:12px; color:var(--muted); }
+
+  /* arcade */
+  .arcade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,395px),1fr)); gap:18px; }
+  .game-card { display:flex; flex-direction:column; overflow:hidden; }
+  .game-cover { display:block; width:100%; padding:0; border:0; border-radius:0; background:#000; aspect-ratio:16/9; overflow:hidden; }
+  .game-cover img { width:100%; height:100%; object-fit:cover; display:block; }
+  .game-cover:focus-visible { outline-offset:-4px; }
+  .game-info { display:flex; flex-direction:column; gap:12px; padding:16px 18px 20px; min-width:0; }
+  .game-rail { display:flex; align-items:center; gap:9px; }
+  .game-rail .pill { padding:4px 12px; font-size:13px; }
+  .game-info h3 { margin:0; font-size:21px; line-height:1.3; }
+  .game-info h3 small { display:block; margin-top:1px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .game-genre { margin:0; font-size:13.5px; color:var(--soft); }
+  .game-actions { display:flex; flex-wrap:wrap; gap:9px; }
+  .go { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:12px; font-size:14px; font-weight:800; }
+  .go.play { background:var(--ok); border-color:var(--ok); color:#06210f; }
+  .go.open { background:transparent; border:1px solid var(--accent2); color:#7dd3fc; }
+  .go:hover { text-decoration:none; filter:brightness(1.1); }
+  .game-facts { margin:0; font-size:13px; line-height:1.7; }
+  .game-facts dt { margin:10px 0 3px; font-size:12px; font-weight:700; color:var(--muted); }
+  .game-facts dt:first-child { margin-top:0; }
+  .game-facts dd { margin:0; }
+  .ctl { display:grid; grid-template-columns:5em 1fr; gap:8px; }
+  .ctl.plain { display:block; }
+  .ctl b { color:#c8d8f0; }
+  .game-card.feature { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,14fr) minmax(0,11fr); align-items:center; padding:18px; gap:8px; border-color:rgba(255,190,61,.55); }
+  .feature .game-cover { border-radius:12px; }
+  .feature .game-info { padding:4px 10px 4px 18px; gap:14px; }
+  .feature h3 { font-size:30px; }
+
+  /* verdict */
+  .verdict { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,8fr); gap:40px; padding:26px 28px; background:linear-gradient(135deg,#1d2433,#151923); }
+  .verdict p { margin:0; font-size:14px; line-height:1.9; color:var(--soft); }
+  .verdict .lead { margin-bottom:12px; font-size:24px; font-weight:800; line-height:1.5; color:var(--text); }
+  .steps { list-style:none; counter-reset:step; margin:0; padding:0; display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows),auto); grid-auto-columns:minmax(0,1fr); column-gap:32px; }
+  .steps li { counter-increment:step; display:grid; grid-template-columns:28px 1fr; gap:13px; align-content:start; padding:11px 0; border-top:1px solid var(--border); font-size:13.5px; line-height:1.65; color:var(--soft); }
+  .steps li::before { content:counter(step); display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#1b1303; font-size:14px; font-weight:900; }
+  .steps li.skip::before { content:'✕'; background:#64748b; color:#fff; }
+  .steps b { display:block; color:var(--text); }
+
+  /* places to sell: side by side on a wide screen, one by one on a narrow one */
+  .rails-wide { table-layout:fixed; font-size:12.5px; }
+  .rails-wide thead > tr > :first-child { width:124px; }
+  .rails-wide thead th { font-size:14px; line-height:1.4; color:var(--text); vertical-align:top; }
+  .rails-wide thead .rank { display:grid; margin-bottom:7px; }
+  .rails-wide tbody th { font-size:12px; color:var(--muted); }
+  .rails-wide td { color:var(--soft); }
+  .rails-wide .r-income > td { font-weight:700; color:var(--text); background:#1d222d; }
+  .rails-narrow { display:none; gap:12px; }
+  .rail { padding:14px 16px; border-radius:16px; background:var(--card); }
+  .rail summary { display:grid; grid-template-columns:28px 1fr; gap:4px 11px; align-items:center; list-style:none; color:var(--text); font-size:15px; }
+  .rail summary::-webkit-details-marker { display:none; }
+  .rail summary::after { content:'くわしく見る ▾'; grid-column:2; font-size:12.5px; color:var(--accent2); }
+  .rail[open] summary::after { content:'閉じる ▴'; }
+  .rail summary small { grid-column:2; font-size:12.5px; font-weight:400; line-height:1.65; color:var(--soft); }
+  .rail dl { margin:12px 0 0; font-size:13.5px; line-height:1.75; color:var(--soft); }
+  .rail dt { margin-top:11px; font-size:12px; font-weight:700; color:var(--muted); }
+  .rail dd { margin:0; }
+
+  /* game plans and case studies */
+  .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr)); gap:18px; }
+  .plan { padding:18px 20px 20px; }
+  .plan.idea { background:transparent; border:1px dashed #4a5468; }
+  .plan-head { display:grid; grid-template-columns:148px minmax(0,1fr); gap:16px; align-items:center; }
+  .plan-art { display:grid; place-items:center; width:100%; padding:0; aspect-ratio:16/9; border-radius:10px; overflow:hidden; font-size:12.5px; font-weight:700; color:var(--muted); }
+  .plan.idea .plan-art { border:1px dashed #4a5468; }
+  .plan-art img { width:100%; height:100%; object-fit:cover; display:block; }
+  .plan-tags { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+  .plan-tags .rank { width:24px; height:24px; font-size:13px; border-radius:7px; }
+  .plan h3 { margin:0; font-size:18px; line-height:1.35; }
+  .plan h3 small { display:block; font-size:12px; font-weight:600; color:var(--muted); }
+  .plan dl { display:grid; grid-template-columns:7.4em minmax(0,1fr); gap:10px 14px; margin:16px 0 0; font-size:13.5px; line-height:1.75; }
+  .plan dt { font-size:12.5px; font-weight:700; line-height:1.9; color:var(--muted); }
+  .plan dd { margin:0; color:var(--soft); }
+  .plan dd.main { font-weight:800; color:var(--text); }
+  .cases td:first-child a { font-size:14px; font-weight:800; }
+
+  /* script audit */
+  .audit .num { text-align:center; font-variant-numeric:tabular-nums; }
+  .audit .c-line { font-size:12.5px; color:var(--soft); }
+  .meter { display:grid; grid-template-columns:1fr 1.7em; gap:9px; align-items:center; font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .meter i { display:block; height:8px; border-radius:4px; background:#2a3040; overflow:hidden; }
+  .meter i::before { content:''; display:block; width:var(--v); height:100%; border-radius:4px; background:var(--c); }
+  .need::before { content:''; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:50%; background:var(--c); }
+  .need-minor { --c:var(--good); }
+  .need-partial { --c:var(--warn); }
+  .need-major { --c:var(--serious); }
+  .need-full { --c:var(--crit); }
+  .bands { display:flex; flex-wrap:wrap; gap:6px 20px; margin:12px 0 14px; font-size:13px; }
+  .watch { padding:3px 9px; margin-right:7px; border-radius:8px; font-size:12px; }
+  .foot { margin:10px 2px 34px; font-size:12px; color:var(--muted); }
+
+  /* reports */
+  .doc { padding:22px 24px 30px; font-size:14px; line-height:1.9; color:#e2e8f0; overflow-wrap:anywhere; }
+  .doc h2 { margin:0 0 12px; font-size:23px; line-height:1.4; }
+  .doc h3 { margin:34px 0 10px; padding-top:20px; border-top:1px solid var(--border); font-size:18.5px; line-height:1.45; }
+  .doc h4 { margin:24px 0 8px; font-size:15.5px; }
+  .doc h5, .doc h6 { margin:18px 0 6px; font-size:14px; }
+  .doc h3, .doc h4 { scroll-margin-top:calc(var(--hdr) + 10px); }
+  .doc p, .doc ul, .doc ol { margin:0 0 12px; max-width:86ch; }
+  .doc ul, .doc ol { padding-left:1.5em; }
+  .doc li > ul, .doc li > ol { margin:4px 0; }
+  .doc li.todo { list-style:none; margin-left:-1.5em; }
+  .doc hr { border:0; border-top:1px solid var(--border); margin:26px 0; }
+  .doc hr + h3 { border-top:0; padding-top:0; margin-top:0; }
+  .doc .scroll { overflow-x:auto; margin:12px 0 16px; border:1px solid var(--border); border-radius:12px; }
+  .doc table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; }
+  .doc th { background:var(--card2); text-align:left; }
+  .doc th, .doc td { padding:8px 11px; vertical-align:top; }
+  .doc tbody td { border-top:1px solid var(--border); }
+  .doc blockquote { margin:12px 0 16px; padding:10px 16px 1px; border-left:3px solid #4b5563; background:#13161c; border-radius:0 10px 10px 0; }
+  .doc img { max-width:100%; height:auto; border-radius:10px; }
+  .doc code { padding:1px 5px; border-radius:5px; background:#232836; font-size:.92em; }
+  .doc pre { overflow-x:auto; padding:14px; border-radius:10px; background:#12151b; line-height:1.6; }
+  .toc { margin:0 0 20px; }
+  .toc button { display:block; width:100%; padding:6px 4px; border:0; border-radius:6px; background:none; font-size:13px; font-weight:400; text-align:left; }
+  .toc button:hover { color:#7dd3fc; }
+  .full { padding:0; border-radius:16px; background:var(--card); }
+  .full > summary { padding:16px 20px; font-size:15px; }
+
+  /* collapsible research groups */
+  details.r-group { margin:0 0 14px; border:1px solid var(--border); border-radius:14px; background:var(--card); overflow:hidden; }
+  details.r-group > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; cursor:pointer; list-style:none; user-select:none; background:var(--card2); font-weight:800; font-size:15px; transition:background .15s; }
+  details.r-group > summary::-webkit-details-marker { display:none; }
+  details.r-group > summary:hover { background:#23293a; }
+  details.r-group > summary .rg-l { display:flex; align-items:center; gap:10px; min-width:0; flex-wrap:wrap; }
+  details.r-group > summary .rg-chev { display:inline-block; width:18px; text-align:center; color:var(--muted); transition:transform .18s; font-size:12px; }
+  details.r-group[open] > summary .rg-chev { transform:rotate(90deg); color:#7dd3fc; }
+  details.r-group > summary .rg-sub { font-size:12px; font-weight:500; color:var(--muted); }
+  details.r-group > summary .rg-cnt { padding:2px 9px; border-radius:999px; background:#252c3f; color:#93c5fd; font-size:12px; font-weight:700; white-space:nowrap; }
+  details.r-group > .rg-body { padding:14px 14px 4px; }
+  details.r-group > .rg-body .board-card { margin-bottom:14px; }
+  .rep-groups { display:grid; gap:8px; width:100%; }
+  .rep-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .rep-row-lbl { font-size:11.5px; font-weight:700; color:var(--muted); min-width:130px; }
+
+  /* game player */
+  .player { position:fixed; inset:0; z-index:60; display:grid; place-items:center; background:#07090d; }
+  .player-frame { width:92vw; }
+  .player-bar { display:flex; align-items:center; gap:8px; padding:0 2px 8px; }
+  .player-bar strong { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px; }
+  .player-bar .go { min-height:38px; padding:0 13px; border-radius:10px; font-size:13px; white-space:nowrap; }
+  .player-stage { position:relative; height:84vh; height:84dvh; border-radius:12px; overflow:hidden; background:#000 center/contain no-repeat; }
+  .player-stage:fullscreen { border-radius:0; }
+  .player-stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .locked { overflow:hidden; }
+
+  @media (min-width:1181px) {
+    .cases td:nth-child(1) { width:21%; }
+    .cases td:nth-child(2) { width:12%; }
+    .cases td:nth-child(3) { width:16%; }
+    .audit tbody td { vertical-align:middle; }
+    .audit tr > .num { width:60px; padding-inline:4px; line-height:1.35; }
+    .audit .c-total { width:150px; }
+    .audit .c-need { width:158px; white-space:nowrap; }
+    .audit .c-line { width:37%; }
+  }
+  @media (max-width:1180px) {
+    .sheet.rails-wide { display:none; }
+    .rails-narrow { display:grid; }
+    .verdict { grid-template-columns:minmax(0,1fr); gap:22px; }
+    .sheet, .sheet tbody { display:block; }
+    .sheet thead { display:none; }
+    .sheet tbody > tr { display:block; padding:14px 16px; border-top:1px solid var(--border); }
+    .sheet tbody > tr:first-child { border-top:0; }
+    .sheet tbody > tr > * { display:block; padding:0; border:0; }
+    .cases tbody td + td { position:relative; margin-top:7px; padding-left:6.2em; }
+    .cases tbody td + td::before { content:attr(data-l); position:absolute; left:0; font-size:12px; font-weight:700; line-height:1.8; color:var(--muted); }
+    .audit tbody > tr { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px 5px; align-items:center; }
+    .audit tbody .c-rank { display:none; }
+    .audit tbody .c-name { grid-column:1/-1; }
+    .audit tbody .c-total { grid-column:1/4; order:1; }
+    .audit tbody .c-need { grid-column:4/-1; order:1; padding-left:6px; font-size:12px; }
+    .audit tbody .num { order:2; padding:3px 0; border-radius:7px; line-height:1.4; }
+    .audit tbody .num::before { content:attr(data-l); display:block; font-size:10.5px; color:var(--soft); }
+    .audit tbody .c-line { grid-column:1/-1; order:3; }
+  }
+  @media (max-width:1000px) {
+    .game-card.feature { display:flex; padding:0; gap:0; align-items:stretch; }
+    .feature .game-cover { border-radius:0; }
+    .feature .game-info { padding:16px 18px 20px; }
+    .feature h3 { font-size:24px; }
+  }
+  @media (max-width:900px) {
+    .lg { display:none; }
+    .sm { display:inline; }
+  }
+  @media (max-width:760px) {
+    header { padding:10px 12px; }
+    header .tabs { width:100%; flex-wrap:nowrap; gap:5px; }
+    header .tabs button { flex:1 1 auto; padding:9px 4px; font-size:12.5px; white-space:nowrap; }
+    main { padding:14px 12px; }
+    .verdict { padding:20px; }
+    .steps { display:block; }
+    .plan { padding:16px; }
+    .plan-head { grid-template-columns:104px minmax(0,1fr); gap:12px; }
+    .plan dl { display:block; }
+    .plan dt { margin-top:11px; }
+    .game-actions .go { flex:1 1 auto; }
+    .doc { padding:16px 14px 24px; }
+    .player-bar .go { padding:0 10px; font-size:12.5px; }
+    #player-full { display:none; }
+  }
+  @media (max-width:640px) { .grid, .ch-grid, .ch-dir-grid { grid-template-columns:1fr; } .metrics { grid-template-columns:1fr 1fr; } header h1 { font-size:15px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 YouTube工場 <span>＋ ゲーム事業 司令室</span></h1>
+  <nav class="tabs" aria-label="表示の切り替え">
+    <button class="active" data-tab="genres"><span class="lg" id="tab-label-genres">実動画パイロット</span><span class="sm">動画</span></button>
+    <button data-tab="channels"><span class="lg" id="tab-label-channels">全チャンネル図鑑</span><span class="sm">図鑑</span></button>
+    <button data-tab="research"><span class="lg">リサーチ＆証拠ボード</span><span class="sm">調査</span></button>
+    <button data-tab="tts"><span class="lg">音声・効果音 聞き比べ</span><span class="sm">音声</span></button>
+    <button data-tab="games"><span class="lg">🎮 ゲーム事業（マネタイズ＆試遊）</span><span class="sm">🎮 ゲーム</span></button>
+  </nav>
+</header>
+<main>
+  <section id="tab-genres">
+    <div id="ch-vid-list-wrap">
+      <div class="banner">
+        <div>
+          <div style="font-weight:800;font-size:15px;" id="pilot-headline">チャンネル一覧（クリックで各チャンネルの動画一覧を開く）</div>
+          <div style="font-size:12.5px;color:var(--muted);">チャンネルを選ぶと、そのチャンネルのEP01〜EP04・9分ミッドロール・制作モデル／ultracodeメモ・再生ボタン一覧が開きます。</div>
+        </div>
+        <div class="controls">
+          <button class="blue active" data-market="all">すべて</button>
+          <button class="blue" data-market="wave1">⭐ Wave-1本命</button>
+          <button class="jp" data-market="jp">🇯🇵 日本語圏専用</button>
+          <button class="blue" data-market="en">🇺🇸 英語圏展開</button>
+          <button class="blue" data-market="multi">📚 2話以上あり</button>
+        </div>
+      </div>
+      <div id="ch-dir-grid" class="ch-dir-grid"></div>
+    </div>
+
+    <div id="ch-vid-detail-wrap" class="hidden">
+      <div class="ch-detail-bar">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+          <button class="back-btn" id="btn-back-ch">← チャンネル一覧へ戻る</button>
+          <img id="ch-detail-avatar" class="ch-av-lg hidden" alt="" title="クリックで800×800アイコンを表示">
+          <div>
+            <div style="font-weight:800;font-size:16px;color:#fff;" id="ch-detail-title"></div>
+            <div style="font-size:12px;color:var(--muted);" id="ch-detail-sub"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btn-ch-avatar" class="hidden">🖼 アイコン(800px)</button>
+          <select id="ch-quick-switch" aria-label="別チャンネルへ移動"></select>
+          <button class="blue active" data-mode="both">日英表示</button>
+          <button class="blue" data-mode="ja">日本語のみ</button>
+          <button class="blue" data-mode="en">English Only</button>
+          <button id="btn-small">📱 168px検証</button>
+        </div>
+      </div>
+      <div id="ch-detail-meta" class="concept" style="margin-bottom:16px;"></div>
+      <div id="grid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="tab-channels" class="hidden">
+    <div class="banner">
+      <div>
+        <div style="font-weight:800;font-size:15px;" id="ch-headline">全18チャンネル構想・同名チェック済チャンネル名＆立ち上げ企画90本</div>
+        <div style="font-size:12.5px;color:var(--muted);">🇯🇵日本専用（出生順位・巨獣ものさし・いくさ場と長屋・むかしの夜番）と🇺🇸英語圏展開（やらかし歴史・確率バグ・ハッタリ帝国・奇妙な国境・間取りなど）を分離整理。</div>
+      </div>
+      <div class="controls" id="ch-filters">
+        <button class="blue active" data-filter="all">すべて</button>
+        <button class="jp" data-filter="jp">🇯🇵 日本語圏専用</button>
+        <button class="blue" data-filter="en">🇺🇸 英語圏展開</button>
+        <button class="blue" data-filter="S">S: 即開設本命</button>
+        <button class="blue" data-filter="A">A: 強力テスト</button>
+        <button class="blue" data-filter="pilot">実動画あり</button>
+      </div>
+    </div>
+    <div id="ch-grid" class="ch-grid"></div>
+  </section>
+
+  <section id="tab-research" class="hidden">
+    <div class="banner">
+      <div>
+        <div class="banner-title">合計220チャンネル超・実地リサーチ＆証拠ボード（JP専用42ch＋Wave-2 86ch＋Wave-1 94ch）</div>
+        <div class="banner-note" id="research-note"></div>
+      </div>
+      <div class="controls">
+        <button data-jump="audit" id="jump-audit">台本の点数表</button>
+        <button data-jump="boards">証拠ボード</button>
+        <button data-jump="report-card">レポート</button>
+        <button id="res-open-all" class="blue">📂 すべて開く</button>
+        <button id="res-close-all">📁 すべて閉じる</button>
+      </div>
+    </div>
+    <div id="audit" class="anchor"></div>
+    <div id="boards" class="anchor"></div>
+    <details class="r-group anchor" id="report-card" open>
+      <summary>
+        <span class="rg-l"><span class="rg-chev">▶</span><span>📄 リサーチ本編レポート＆Neon実機QA</span><span class="rg-sub" id="report-cnt-sub"></span></span>
+        <span class="rg-cnt" id="report-cnt-badge"></span>
+      </summary>
+      <div class="rg-body" style="padding:14px 18px 20px;">
+        <div class="rep-groups" id="report-picker" style="margin-bottom:14px;"></div>
+        <article id="report" class="doc" style="padding:10px 4px 18px;"></article>
+      </div>
+    </details>
+  </section>
+
+  <section id="tab-tts" class="hidden">
+    <div class="banner">
+      <div>
+        <div class="banner-title">音声・効果音 聞き比べ</div>
+        <div class="banner-note" id="audio-note"></div>
+      </div>
+    </div>
+    <div id="audios"></div>
+  </section>
+
+  <section id="tab-games" class="hidden">
+    <div class="banner">
+      <div>
+        <div class="banner-title" id="games-headline">ゲーム事業</div>
+        <div class="banner-note">どれも試作です。ゲーム内の広告や購入は見本で、請求はありません。ランクは、S＝売上の本線、A＝本線を強くするもの、B＝条件がそろった後。<span class="sm">スマホでは「全画面で開く」が遊びやすいです。</span></div>
+      </div>
+      <div class="controls" id="games-jump"></div>
+    </div>
+    <div id="games-play" class="arcade anchor"></div>
+    <div id="games-biz"></div>
+  </section>
+</main>
+
+<div id="player" class="player hidden" role="dialog" aria-modal="true" aria-labelledby="player-title">
+  <div class="player-frame">
+    <div class="player-bar">
+      <strong id="player-title"></strong>
+      <button class="go" id="player-full">⛶ 全画面</button>
+      <a class="go open" id="player-tab" target="_blank" rel="noopener">↗ 別タブで全画面</a>
+      <button class="go" id="player-close">✕ 閉じる</button>
+    </div>
+    <div class="player-stage" id="player-stage"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <strong id="modal-title"></strong>
+      <button onclick="closeModal()">✕ 閉じる</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let MODE = 'both';
+let MARKET = 'all';
+let CH_FILTER = 'all';
+let ACTIVE_CH_ID = null;
+const VIDEO_BY_UID = {};
+
+function esc(s){ return String(s||'').replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+function fmtNum(n){
+  if (n == null || n === '-') return '-';
+  if (typeof n === 'string') return n;
+  if (n >= 10000) return (n/10000).toFixed(n>=100000?0:1) + '万';
+  return Number(n).toLocaleString();
+}
+function openModal(title, html){
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal(){
+  document.getElementById('modal-body').innerHTML = '';
+  document.getElementById('modal').classList.add('hidden');
+}
+function openAvatarModal(title, src, filename){
+  if (!src) return;
+  const cleanFile = filename || 'avatar_800x800.png';
+  openModal(`${title} — チャンネルアイコン (800×800)`, `
+    <div class="avatar-modal-wrap">
+      <div class="avatar-modal-previews">
+        <div class="avatar-modal-item">
+          <img class="av-circle" src="${src}" alt="${esc(title)}">
+          <span>YouTube丸型クロップ表示</span>
+        </div>
+        <div class="avatar-modal-item">
+          <img class="av-sq" src="${src}" alt="${esc(title)}">
+          <span>原本 800×800 PNG</span>
+        </div>
+      </div>
+      <a class="avatar-modal-dl" href="${src}" download="${esc(cleanFile)}">⬇ 800×800 PNGを保存（YouTube Studio用）</a>
+    </div>`);
+}
+
+function modelLabelShort(m){
+  const s = String(m || '');
+  if (s.includes('opus-5-6')) return 'Opus 5.6';
+  if (s.includes('carbon')) return 'Gemini 4 Carbon';
+  if (s.includes('neon')) return 'Gemini 4 Neon';
+  return s || '-';
+}
+
+function openChannelVideos(chId, pushHash = true){
+  const ch = DATA && DATA.episodes.find(x => x.id === chId);
+  if (!ch) return closeChannelVideos(false);
+  ACTIVE_CH_ID = chId;
+  document.getElementById('ch-vid-list-wrap').classList.add('hidden');
+  document.getElementById('ch-vid-detail-wrap').classList.remove('hidden');
+  if (pushHash) history.pushState({chId}, '', '#genres/' + chId);
+  renderChannelDetail(ch);
+  scrollTo(0, 0);
+}
+
+function closeChannelVideos(updateHash = true){
+  ACTIVE_CH_ID = null;
+  document.getElementById('ch-vid-detail-wrap').classList.add('hidden');
+  document.getElementById('ch-vid-list-wrap').classList.remove('hidden');
+  if (updateHash && location.hash.startsWith('#genres/')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+function renderGrid(){
+  if (!DATA) return;
+  const dir = document.getElementById('ch-dir-grid');
+  dir.innerHTML = '';
+  const list = DATA.episodes.filter(ch => {
+    if (MARKET === 'all') return true;
+    if (MARKET === 'wave1') return !!ch.wave1;
+    if (MARKET === 'multi') return (ch.episodeCount || 1) >= 2;
+    return ch.market === MARKET;
+  });
+  list.forEach(ch => {
+    const defIdx = ch.defaultJaThumb || 0;
+    const t0 = (ch.thumbs && (ch.thumbs[defIdx] || ch.thumbs[0])) || {src:''};
+    const epCnt = ch.episodeCount || (ch.videoList ? ch.videoList.length : 1);
+    const playCnt = ch.playableCount || (ch.videos && (ch.videos.ja || ch.videos.en) ? 1 : 0);
+    const card = document.createElement('article');
+    card.className = 'ch-dir-card' + (ch.wave1 ? ' is-wave1' : '');
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.onclick = () => openChannelVideos(ch.id);
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openChannelVideos(ch.id); } };
+    card.innerHTML = `
+      <div class="thumb-wrap">
+        <img loading="lazy" src="${t0.src}" alt="${esc(ch.chJa)}">
+        <div class="badge">${ch.wave1 ? '⭐ Wave-1 本命' : esc(ch.badge)}</div>
+        <div class="dur">🎬 ${epCnt}話 / ▶ ${playCnt}本</div>
+      </div>
+      <div class="ch-dir-body">
+        <div class="ch-dir-pills">
+          <span class="pill ${ch.market==='jp'?'jp':'en'}">${ch.market==='jp'?'🇯🇵 日本専用':'🇺🇸 英語展開'}</span>
+          <span class="pill">${esc(ch.id.toUpperCase())}</span>
+          ${ch.hasMidRoll ? '<span class="pill midroll">💰 8分超ミッドロール</span>' : ''}
+          ${ch.hasUltracode ? '<span class="pill ultra">⚡ ultracodeあり</span>' : '<span class="pill">Opus 5.6 MAX</span>'}
+          ${ch.hasCarbon ? '<span class="pill carbon">🧪 Carbon比較あり</span>' : ''}
+        </div>
+        <div class="ch-av-row">
+          ${ch.avatar ? `<img class="ch-av" loading="lazy" src="${ch.avatar}" alt="${esc(ch.chJa)} アイコン" title="クリックで800×800アイコン拡大" onclick="event.stopPropagation();openAvatarModal('${esc(ch.id.toUpperCase()+' '+ch.chJa)}','${ch.avatar}','${esc(ch.id)}_avatar_800x800.png')">` : ''}
+          <div class="ch-dir-title">${esc(ch.chJa)}${ch.chEn && ch.chEn !== ch.chJa ? ` <span style="font-size:12.5px;color:#93c5fd;font-weight:700;">/ ${esc(ch.chEn)}</span>` : ''}</div>
+        </div>
+        <div class="ch-dir-sub">${esc(ch.conceptJa)}</div>
+        <div style="font-size:11.5px;color:#94a3b8;"><b>画風：</b>${esc(ch.style)}</div>
+        <div class="ch-dir-cta">
+          <span>📂 動画一覧を開く（全${epCnt}話）</span>
+          <span>→</span>
+        </div>
+      </div>`;
+    dir.appendChild(card);
+  });
+
+  if (ACTIVE_CH_ID) {
+    const cur = DATA.episodes.find(x => x.id === ACTIVE_CH_ID);
+    if (cur) renderChannelDetail(cur);
+  }
+}
+
+function renderChannelDetail(ch){
+  const vids = ch.videoList && ch.videoList.length ? ch.videoList : [{
+    uid: ch.id + '__' + ch.ep, ep: ch.ep, code: 'EP01',
+    titleJa: ch.titleJa, titleEn: ch.titleEn, titleVariantsJa: ch.titleVariantsJa, titleVariantsEn: ch.titleVariantsEn,
+    duration: ch.duration, midRoll: false, thumbs: ch.thumbs, defaultJaThumb: ch.defaultJaThumb, defaultEnThumb: ch.defaultEnThumb,
+    qa: ch.qa, videos: ch.videos, voiceStatus: ch.voiceStatus, scriptJaMd: ch.scriptJaMd,
+    modelInfo: {scriptModel:'gemini-4-neon-xhigh', visualModel:'claude-opus-5-6', effort:'max', ultracode:false}
+  }];
+  document.getElementById('ch-detail-title').textContent = `${ch.id.toUpperCase()}｜${ch.chJa}${ch.chEn ? ' / ' + ch.chEn : ''}（全${vids.length}話）`;
+  document.getElementById('ch-detail-sub').textContent = `${ch.market==='jp'?'🇯🇵 日本語圏専用':'🇺🇸 英語圏展開（MLA日英対応）'}${ch.handle ? ' ・ ' + ch.handle : ''}`;
+  const avImg = document.getElementById('ch-detail-avatar');
+  const avBtn = document.getElementById('btn-ch-avatar');
+  if (ch.avatar) {
+    avImg.src = ch.avatar;
+    avImg.alt = `${ch.chJa} アイコン`;
+    avImg.classList.remove('hidden');
+    avImg.onclick = () => openAvatarModal(`${ch.id.toUpperCase()} ${ch.chJa}`, ch.avatar, `${ch.id}_avatar_800x800.png`);
+    avBtn.classList.remove('hidden');
+    avBtn.onclick = () => openAvatarModal(`${ch.id.toUpperCase()} ${ch.chJa}`, ch.avatar, `${ch.id}_avatar_800x800.png`);
+  } else {
+    avImg.classList.add('hidden');
+    avBtn.classList.add('hidden');
+  }
+
+  const sel = document.getElementById('ch-quick-switch');
+  sel.innerHTML = DATA.episodes.map(c => `<option value="${esc(c.id)}"${c.id===ch.id?' selected':''}>${c.wave1?'⭐ ':''}${esc(c.id.toUpperCase())} ${esc(c.chJa)} (${c.episodeCount||1}話)</option>`).join('');
+  sel.onchange = () => openChannelVideos(sel.value);
+
+  const altNames = (ch.nameCandidates || []).filter(n=>!n.recommended).map(n=>`${n.nameJa}${n.nameEn && n.nameEn!=='(日本専用チャンネル)'?' / '+n.nameEn:''}`).join(' ｜ ');
+  document.getElementById('ch-detail-meta').innerHTML = `
+    <div><b>画風：</b>${esc(ch.style)}</div>
+    <div style="margin-top:4px;"><b>コンセプト：</b>${esc(MODE==='en'?ch.conceptEn:ch.conceptJa)}</div>
+    ${altNames ? `<div style="margin-top:4px;font-size:11.5px;color:var(--muted);"><b>名前別案：</b>${esc(altNames)}</div>` : ''}`;
+
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  vids.forEach(ep => {
+    VIDEO_BY_UID[ep.uid] = {ch, ep};
+    const defIdx = MODE === 'en' ? (ep.defaultEnThumb || 0) : (ep.defaultJaThumb || 0);
+    const t0 = (ep.thumbs && (ep.thumbs[defIdx] || ep.thumbs[0])) || {src:'', label:''};
+    const mi = ep.modelInfo || {};
+    const ultraText = mi.ultracode === true ? '⚡ ultracode: ON' : (mi.ultracode === false ? '⚡ ultracode: OFF' : '⚡ ultracode: —');
+    const ultraCls = mi.ultracode === true ? 'm-ultra-on' : '';
+    const isCarbon = String(mi.visualModel || '').toLowerCase().includes('carbon');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="thumb-wrap" onclick="openModal('${esc(ch.id.toUpperCase()+' '+ep.code)} サムネ拡大','<img src=\\'${t0.src}\\'>')">
+        <img loading="lazy" id="img-${esc(ep.uid)}" src="${t0.src}" alt="${esc(ep.titleJa || ep.titleEn)}">
+        <div class="ep-code-badge">${esc(ep.code)}${ep.midRoll ? ' 💰8分超' : ''}${isCarbon ? ' 🧪Carbon' : ''}</div>
+        <div class="dur">${esc(ep.duration)}</div>
+      </div>
+      ${(ep.thumbs && ep.thumbs.length > 1) ? `<div class="thumb-pills">${ep.thumbs.map((t,i)=>`<button class="${i===defIdx?'active':''}" onclick="pickThumb('${esc(ep.uid)}',${i},this)">${esc(t.label)}</button>`).join('')}</div>` : ''}
+      <div class="body">
+        <div style="font-size:12px;color:var(--accent);font-weight:700;">${esc(ch.id.toUpperCase())} ${esc(ep.code)} ・ ${esc(ep.ep)}</div>
+        ${MODE!=='en' && ep.titleJa ? `<div class="title-ja">${esc(ep.titleJa)}</div>` : ''}
+        ${MODE!=='ja' && ep.titleEn ? `<div class="title-en">${esc(ep.titleEn)}</div>` : ''}
+        <div class="model-strip">
+          <span>📝 台本: ${esc(modelLabelShort(mi.scriptModel))}</span>
+          <span class="${isCarbon?'m-carbon':''}">🎨 映像: ${esc(modelLabelShort(mi.visualModel))} (${esc(mi.effort || '-')})</span>
+          <span class="${ultraCls}">${ultraText}</span>
+        </div>
+        <div class="alts">
+          ${MODE!=='en' && ep.titleVariantsJa && ep.titleVariantsJa.length ? `<div><b>日本語別案：</b>${ep.titleVariantsJa.map(esc).join(' ／ ')}</div>` : ''}
+          ${MODE!=='ja' && ep.titleVariantsEn && ep.titleVariantsEn.length ? `<div><b>EN別案：</b>${ep.titleVariantsEn.map(esc).join(' / ')}</div>` : ''}
+        </div>
+        <div class="status">🔊 ${esc(ep.voiceStatus)}</div>
+        <div class="actions">
+          ${ep.videos && ep.videos.ja ? `<button class="play-ja" onclick="playVid('${esc(ch.chJa+' '+ep.code)} 日本語版','${ep.videos.ja}')">▶ 日本語版を再生</button>` : ''}
+          ${ep.videos && ep.videos.en ? `<button class="play-en" onclick="playVid('${esc(ch.chJa+' '+ep.code)} 英語版','${ep.videos.en}')">▶ 英語版を再生</button>` : ''}
+          ${ep.qa ? `<button onclick="openModal('${esc(ch.chJa+' '+ep.code)} QAコマ一覧','<img src=\\'${ep.qa}\\'>')">🎞 QAコマ一覧</button>` : ''}
+          ${ep.scriptJaMd ? `<button onclick="showScript('${esc(ep.uid)}')">📝 日本語台本</button>` : ''}
+        </div>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+
+function renderChannels(){
+  const g = document.getElementById('ch-grid');
+  g.innerHTML = '';
+  const list = (DATA.channels || []).filter(c => {
+    if (CH_FILTER === 'all') return true;
+    if (CH_FILTER === 'jp') return c.market === 'jp';
+    if (CH_FILTER === 'en') return c.market === 'en';
+    if (CH_FILTER === 'S') return c.tier.startsWith('S');
+    if (CH_FILTER === 'A') return c.tier.startsWith('A');
+    if (CH_FILTER === 'pilot') return c.hasRenderedPilot;
+    return true;
+  });
+  list.forEach(c => {
+    const tierCls = c.tier.startsWith('S') ? 'tier-s' : (c.tier.startsWith('A') ? 'tier-a' : 'tier-b');
+    const m = c.monetization || {};
+    const namesHtml = (c.nameCandidates || []).map(nc => `
+      <div class="name-row">
+        <div>${nc.recommended ? '⭐ ' : '・'}<span class="${nc.recommended?'name-rec':''}">${esc(nc.nameJa)}</span> ${nc.nameEn && nc.nameEn!=='(日本専用チャンネル)' ? `/ <span class="${nc.recommended?'name-rec':''}">${esc(nc.nameEn)}</span>` : ''} <span style="color:var(--muted);font-size:11px;">${esc(nc.handle)}</span></div>
+        <span class="chk">✓ ${esc(nc.collisionCheck?.summaryJa || '確認済')}</span>
+      </div>`).join('');
+    const epsHtml = (c.launch5Episodes || []).map((ep, i) => `
+      <div class="ep-item">
+        <div style="font-weight:700;color:#fff;">#${i+1} ${esc(ep.titleJa)} ${ep.status==='pilot'?'<span class="pill live">制作/試作対象</span>':''}</div>
+        ${ep.titleEn ? `<div style="color:#c8d8f0;font-size:11.5px;">EN: ${esc(ep.titleEn)}</div>` : ''}
+        ${ep.literalJa ? `<div style="color:var(--muted);font-size:11.5px;">要点: ${esc(ep.literalJa)}</div>` : ''}
+        <div style="margin-top:2px;font-size:11.5px;">サムネ案: <b style="color:var(--accent);">JA「${esc(ep.thumbJa)}」</b> ${ep.thumbEn && ep.thumbEn!=='-' ? `/ EN「${esc(ep.thumbEn)}」` : ''} ${ep.factSourceUrl?`<a href="${esc(ep.factSourceUrl)}" target="_blank" rel="noopener">🔗出典</a>`:''}</div>
+      </div>`).join('');
+    const bmHtml = (c.benchmarks || []).map(b => `
+      <div class="bm-item">
+        <a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(b.name)}</b></a>
+        （登録 ${fmtNum(b.subs)} ／ 最高 ${fmtNum(b.topVideoViews)}回${b.videosListed?` ／ 10万超 ${b.videosGe100k}/${b.videosListed}本`:''}）
+        <div style="color:var(--muted);">${esc(b.noteJa)}</div>
+      </div>`).join('');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="body">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span class="pill ${c.market==='jp'?'jp':'en'}">${c.market==='jp'?'🇯🇵 日本語圏専用':'🇺🇸 英語圏展開'}</span>
+          <span class="pill ${tierCls}">${esc(c.tier)}</span>
+          <span class="pill">${esc(c.dualLangMode)}</span>
+          ${c.hasRenderedPilot ? `<span class="pill live">🎬 実動画あり (${esc(c.linkedPilotId.toUpperCase())})</span>` : ''}
+        </div>
+        <div class="ch-av-row">
+          ${c.avatar ? `<img class="ch-av" loading="lazy" src="${c.avatar}" alt="${esc(c.genreJa)} アイコン" title="クリックで800×800アイコン拡大" onclick="openAvatarModal('${esc((c.linkedPilotId||c.id).toUpperCase()+' '+c.genreJa)}','${c.avatar}','${esc(c.linkedPilotId||c.id)}_avatar_800x800.png')">` : ''}
+          <div style="font-size:15px;font-weight:800;color:var(--accent);">${esc(c.genreJa)}</div>
+        </div>
+        <div class="name-box">
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:4px;">チャンネル名候補3案（YouTube同名衝突チェック済）</div>
+          ${namesHtml}
+        </div>
+        <div class="concept">
+          <div><b>コンセプト：</b>${esc(c.conceptOneLinerJa)}</div>
+          <div style="margin-top:4px;color:var(--muted);font-size:12px;">${esc(c.conceptDetailJa)}</div>
+          <div style="margin-top:5px;"><b>画風：</b>${esc(c.visualStyleJa)}</div>
+          <div style="margin-top:3px;"><b>ターゲット：</b>${esc(c.targetAudienceJa)}</div>
+          <div style="margin-top:3px;"><b>声の方向：</b>${esc(c.voiceDirectionJa)}</div>
+        </div>
+        <div class="metrics">
+          <div class="metric">英語RPM目安<b>${m.rpmEnUsd==='-'?'-':'$'+esc(m.rpmEnUsd)}</b></div>
+          <div class="metric">日本語RPM目安<b>¥${esc(m.rpmJaJpy)}</b></div>
+          <div class="metric">収益化目安再生<b>${fmtNum(m.ypp8000hViewsEst)}回</b></div>
+        </div>
+        <div style="font-size:11.5px;color:#fcd34d;">🛡 収益化・差別化メモ：${esc(m.safetyNotesJa)}</div>
+        <details>
+          <summary>📋 立ち上げ企画5本（タイトル・サムネ案・出典）を開く</summary>
+          <div style="margin-top:6px;">${epsHtml}</div>
+        </details>
+        <details>
+          <summary>📊 実在ベンチマークch（${(c.benchmarks||[]).length}件）を見る</summary>
+          <div style="margin-top:6px;">${bmHtml}</div>
+        </details>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+
+/* ---------- Markdown to HTML: headings, tables, nested lists, checkboxes, quotes, code, pictures ---------- */
+const MD_ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+const MD_RULE = /^\s*([-*_])(\s*\1){2,}\s*$/;
+const MD_COLS = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+
+function mdLink(words, url){
+  if (/^(https?:\/\/|media\/)/.test(url)) return `<a href="${url}" target="_blank" rel="noopener">${words}</a>`;
+  if (url.startsWith('#report:')) return `<a href="#" data-report="${url.slice(8)}">${words}</a>`;
+  return words;
+}
+function mdInline(s){
+  const kept = [], keep = h => `\u0001${kept.push(h) - 1}\u0002`;
+  return esc(String(s).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`)))
+    .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => keep(`<img loading="lazy" src="${url}" alt="${alt}">`))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, words, url) => mdLink(words, url))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\u0001(\d+)\u0002/g, (_, i) => kept[i]);
+}
+function mdTable(lines, i){
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const head = cells(lines[i]), rule = cells(lines[i + 1]), rows = [];
+  for (i += 2; i < lines.length && /^\s*\|/.test(lines[i]); i++) rows.push(cells(lines[i]));
+  // Japanese wraps after any character, so without a floor a wide table on a phone shrinks to one letter per line
+  const len = t => [...String(t || '').replace(/\]\([^)]*\)|\*\*|`|\[/g, '')].reduce((n, c) => n + (c > '⹿' ? 1 : .55), 0);
+  const floor = head.map((h, c) => Math.min(13, Math.max(len(h), ...rows.map(r => len(r[c])))).toFixed(1));
+  const side = rule.map(r => /^:-+:$/.test(r) ? 'center' : /-:$/.test(r) ? 'right' : 'left');
+  const cell = (tag, t, c) => `<${tag} style="text-align:${side[c] || 'left'}${tag === 'th' ? `;min-width:${floor[c]}em` : ''}">${mdInline(t || '')}</${tag}>`;
+  return [`<div class="scroll"><table><thead><tr>${head.map((h, c) => cell('th', h, c)).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${head.map((_, c) => cell('td', r[c], c)).join('')}</tr>`).join('')}</tbody></table></div>`, i];
+}
+function mdList(lines, i){
+  const [, pad, mark] = lines[i].match(MD_ITEM), numbered = /\d/.test(mark), indent = l => l.match(/^\s*/)[0].length;
+  const past = k => { while (k < lines.length && !lines[k].trim()) k++; return k; };
+  let items = '';
+  for (;;) {
+    const m = (lines[i] || '').match(MD_ITEM);
+    if (!m || m[1].length !== pad.length || /\d/.test(m[2]) !== numbered) break;
+    const todo = m[3].match(/^\[([ xX])\]\s+(.*)$/), under = [];
+    for (i++; i < lines.length; i++) {
+      const next = past(i);
+      if (next >= lines.length || indent(lines[next]) <= pad.length) break;
+      under.push(lines[i].slice(Math.min(indent(lines[i]), pad.length + 2)));
+    }
+    const box = todo ? `<input type="checkbox" disabled${todo[1] === ' ' ? '' : ' checked'}> ` : '';
+    items += `<li${todo ? ' class="todo"' : ''}>${box}${mdInline(todo ? todo[2] : m[3])}${under.length ? mdToHtml(under.join('\n')) : ''}</li>`;
+    const next = past(i), again = (lines[next] || '').match(MD_ITEM);
+    if (again && again[1].length === pad.length && /\d/.test(again[2]) === numbered) i = next;
+  }
+  return [numbered ? `<ol start="${parseInt(mark, 10)}">${items}</ol>` : `<ul>${items}</ul>`, i];
+}
+function mdToHtml(src){
+  const lines = String(src || '').replace(/\r\n?/g, '\n').split('\n');
+  const special = l => /^\s*(#{1,6}\s|>|\||```|~~~)/.test(l) || MD_ITEM.test(l) || MD_RULE.test(l);
+  let out = '', i = 0, part;
+  while (i < lines.length) {
+    const l = lines[i], body = [];
+    let m;
+    if (!l.trim()) i++;
+    else if ((m = l.match(/^\s*(```|~~~)/))) {
+      for (i++; i < lines.length && !lines[i].trim().startsWith(m[1]); i++) body.push(lines[i]);
+      i++;
+      out += `<pre>${esc(body.join('\n'))}</pre>`;
+    }
+    else if ((m = l.match(/^\s*(#{1,6})\s+(.*?)[\s#]*$/))) { const n = Math.min(m[1].length + 1, 6); out += `<h${n}>${mdInline(m[2])}</h${n}>`; i++; }
+    else if (MD_RULE.test(l)) { out += '<hr>'; i++; }
+    else if (/^\s*\|/.test(l) && MD_COLS.test(lines[i + 1] || '')) { [part, i] = mdTable(lines, i); out += part; }
+    else if (/^\s*>/.test(l)) {
+      for (; i < lines.length && /^\s*>/.test(lines[i]); i++) body.push(lines[i].replace(/^\s*>\s?/, ''));
+      out += `<blockquote>${mdToHtml(body.join('\n'))}</blockquote>`;
+    }
+    else if (MD_ITEM.test(l)) { [part, i] = mdList(lines, i); out += part; }
+    else {
+      for (body.push(l), i++; i < lines.length && lines[i].trim() && !special(lines[i]); i++) body.push(lines[i]);
+      out += `<p>${mdInline(body.join('\n'))}</p>`;
+    }
+  }
+  return out;
+}
+
+/* ---------- reports: fetched when opened ---------- */
+const REPORT_HTML = {};
+async function loadReport(key, box){
+  const r = DATA.reports.find(x => x.key === key);
+  if (!r) return;
+  box.dataset.key = key;
+  if (!REPORT_HTML[key]) {
+    box.innerHTML = '<p>読み込み中…</p>';
+    try {
+      const res = await fetch(r.file);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      REPORT_HTML[key] = mdToHtml((await res.json()).md);
+    } catch (e) {
+      if (box.dataset.key === key) box.innerHTML = '<p>レポートを読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
+      return;
+    }
+  }
+  if (box.dataset.key !== key) return; // another report was opened in the meantime
+  box.innerHTML = REPORT_HTML[key];
+  const heads = [...box.querySelectorAll('h3')];
+  if (heads.length > 3) {
+    const toc = document.createElement('details');
+    toc.className = 'toc';
+    toc.innerHTML = '<summary>目次</summary>' + heads.map(h => `<button>${esc(h.textContent)}</button>`).join('');
+    toc.querySelectorAll('button').forEach((b, i) => { b.onclick = () => heads[i].scrollIntoView(); });
+    const title = box.querySelector('h2');
+    title ? title.after(toc) : box.prepend(toc);
+  }
+}
+function showReport(key){
+  document.querySelectorAll('#report-picker button').forEach(b => b.classList.toggle('active', b.dataset.report === key));
+  return loadReport(key, document.getElementById('report'));
+}
+const researchReports = () => DATA.reports.filter(r => r.key !== 'games');
+
+/* ---------- research tab ---------- */
+const AXES = ['用語', 'つながり', '言いかえ', '面白さ', '絵'];
+const NEEDS = [['full', '最初から書き直す'], ['major', '半分ほど書き直す'], ['partial', '一部を書き直す'], ['minor', '小さな直しで出せる']];
+function auditHtml(a){
+  const shade = (s, i) => (Math.max(0, 1 - s / a.max[i]) ** 1.3 * .75).toFixed(2);
+  return `
+    <div class="sec"><h2>全${a.rows.length}本 台本の分かりやすさ監査</h2>
+      <p>${esc(a.date)}に日本語台本を採点。100点満点で平均${esc(a.mean)}点。直す必要が大きい順です。マスの色が濃いほど、満点から離れています。</p></div>
+    <div class="bands">${NEEDS.map(([k, label]) => `<span class="need need-${k}">${label} <b>${a.rows.filter(r => r.need === k).length}本</b></span>`).join('')}</div>
+    <table class="sheet audit">
+      <thead><tr><th class="num">順</th><th>動画</th><th>合計</th>${AXES.map((x, i) => `<th class="num">${x}<br>/${a.max[i]}</th>`).join('')}<th>判定</th><th>ひと言</th></tr></thead>
+      <tbody>${a.rows.map((r, n) => {
+        const ep = DATA.episodes.find(e => e.id === r.id), film = ep && (ep.videos.ja || ep.videos.en);
+        return `<tr>
+          <td class="num c-rank">${n + 1}</td>
+          <td class="c-name">${film ? `<button class="watch" data-watch="${esc(r.id)}">▶ ${esc(r.gid)}</button>` : `<b>${esc(r.gid)}</b> `}<b>${esc(r.name)}</b>${r.changed ? ' <span class="pill live">監査後に台本を更新</span>' : ''}</td>
+          <td class="c-total need-${esc(r.need)}"><div class="meter"><i style="--v:${Number(r.total)}%"></i>${Number(r.total)}</div></td>
+          ${r.scores.map((s, i) => `<td class="num" data-l="${AXES[i]}" style="background:rgba(220,60,61,${shade(s, i)})">${Number(s)}</td>`).join('')}
+          <td class="c-need"><span class="need need-${esc(r.need)}">${esc(r.needJa)}</span></td>
+          <td class="c-line">${esc(r.line)}</td></tr>`;
+      }).join('')}</tbody>
+    </table>
+    <p class="foot">${a.limits.map(x => esc(x) + '。').join('')}</p>`;
+}
+function renderResearch(){
+  const reps = researchReports();
+  document.getElementById('research-note').textContent = `証拠ボード${DATA.boards.length}枚（テーマ別折りたたみ可）、レポート${reps.length}本。画像を押すと原寸で開きます。`;
+  document.getElementById('jump-audit').classList.toggle('hidden', !DATA.audit);
+  document.getElementById('audit').innerHTML = DATA.audit
+    ? `<details class="r-group" id="audit-details">
+        <summary>
+          <span class="rg-l"><span class="rg-chev">▶</span><span>🧠 全${DATA.audit.rows.length}本 台本＆演出の分かりやすさ監査表</span><span class="rg-sub">平均 ${DATA.audit.average}点・全件詳細採点</span></span>
+          <span class="rg-cnt">${DATA.audit.rows.length}本</span>
+        </summary>
+        <div class="rg-body">${auditHtml(DATA.audit)}</div>
+      </details>`
+    : '';
+
+  const bGroups = (DATA.boardGroups && DATA.boardGroups.length)
+    ? DATA.boardGroups
+    : [{id:'all', title:'証拠ボード', note:'', open:true}];
+  const groupedHtml = bGroups.map(g => {
+    const items = g.id === 'all' ? DATA.boards : DATA.boards.filter(b => (b.group || 'bench') === g.id);
+    if (!items.length) return '';
+    return `<details class="r-group" data-board-group="${esc(g.id)}"${g.open ? ' open' : ''}>
+      <summary>
+        <span class="rg-l"><span class="rg-chev">▶</span><span>${esc(g.title)}</span><span class="rg-sub">${esc(g.note)}</span></span>
+        <span class="rg-cnt">${items.length}枚</span>
+      </summary>
+      <div class="rg-body">${items.map(b=>`
+        <div class="board-card">
+          <header><strong>${esc(b.title)}</strong><span style="font-size:12px;color:var(--muted);">${esc(b.note)}</span></header>
+          <a href="${b.src}" target="_blank" rel="noopener"><img loading="lazy" src="${b.src}" width="${b.w}" height="${b.h}" alt="${esc(b.title)}"></a>
+        </div>`).join('')}
+      </div>
+    </details>`;
+  }).join('');
+  document.getElementById('boards').innerHTML = groupedHtml;
+
+  const repCats = [
+    ['🎧 Neon実機QA・仕様', k => /^(qa_|pt_|steam_)/.test(k)],
+    ['💬 視聴者・プレイヤーVoC', k => /^voc_/.test(k)],
+    ['🌍 企画・台本・音・写真', k => /^(bgm_|ideas|audit|script|sfx|photo)/.test(k)],
+    ['📊 ジャンル＆視覚調査', k => /^(jp3|af|w1|w2)/.test(k)],
+  ];
+  const usedKeys = new Set();
+  const repRows = repCats.map(([lbl, fn]) => {
+    const xs = reps.filter(r => !usedKeys.has(r.key) && fn(r.key));
+    xs.forEach(r => usedKeys.add(r.key));
+    return xs.length ? `<div class="rep-row"><span class="rep-row-lbl">${esc(lbl)}</span>${xs.map(r => `<button class="blue" data-report="${r.key}">${esc(r.label)}</button>`).join('')}</div>` : '';
+  });
+  const restReps = reps.filter(r => !usedKeys.has(r.key));
+  if (restReps.length) repRows.push(`<div class="rep-row"><span class="rep-row-lbl">📄 その他</span>${restReps.map(r => `<button class="blue" data-report="${r.key}">${esc(r.label)}</button>`).join('')}</div>`);
+  document.getElementById('report-picker').innerHTML = repRows.join('');
+  document.getElementById('report-cnt-badge').textContent = `${reps.length}本`;
+  document.getElementById('report-cnt-sub').textContent = 'ジャンル別ボタンで切替';
+
+  document.getElementById('res-open-all').onclick = () => document.querySelectorAll('#tab-research details.r-group').forEach(d => { d.open = true; });
+  document.getElementById('res-close-all').onclick = () => document.querySelectorAll('#tab-research details.r-group').forEach(d => { d.open = false; });
+}
+
+/* ---------- audio tab ---------- */
+function renderAudio(){
+  const groups = [
+    ['bgm_audition_en_g03', '🇺🇸 G03（歴史マップ英語）BGM聞き比べ（現行 vs 欧米向け新候補）'],
+    ['bgm_audition_en_g01', '🇺🇸 G01（お金の解剖英語）BGM聞き比べ（現行 vs 欧米向け新候補）'],
+    ['bgm_audition_en_bonus', '🇺🇸 G07 / G09 英語圏BGM候補（台所科学＆コメディ歴史）'],
+    ['bgm_audition', '🎵 採用BGM 聞き比べ（現行疑似シンセ vs 実楽曲採用ラインナップ）'],
+    ['sfx', '効果音'],
+    ['episode', '本編で使っている声'],
+    ['audition', '声の試聴'],
+  ].map(([k, name]) => [name, DATA.audios.filter(a => a.group === k)]).filter(([, xs]) => xs.length);
+  document.getElementById('audio-note').textContent = groups.map(([name, xs]) => `${name} ${xs.length}本`).join('、') + '。1つ再生すると、ほかは止まります。';
+  document.getElementById('audios').innerHTML = groups.map(([name, xs]) => `
+    <div class="sec"><h2>${name}</h2></div>
+    <div class="audio-list">${xs.map(a=>`
+      <div class="audio-item">
+        <div style="font-weight:700;font-size:13.5px;">🔊 ${esc(a.label)}</div>
+        <audio controls preload="none" src="${a.src}"></audio>
+      </div>`).join('')}</div>`).join('');
+}
+const pauseAudio = except => document.querySelectorAll('audio').forEach(a => { if (a !== except) a.pause(); });
+document.addEventListener('play', e => { if (e.target.tagName === 'AUDIO') pauseAudio(e.target); }, true);
+
+/* ---------- games tab ---------- */
+const rankBadge = t => `<span class="rank ${{S:'tier-s', A:'tier-a'}[t] || ''}" role="img" aria-label="ランク${esc(t || '未定')}">${esc(t || '?')}</span>`;
+const ticks = xs => `<ul class="ticks">${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const either = v => Array.isArray(v) ? ticks(v) : esc(v || '－');
+
+function controlsHtml(text){ // "PC: … スマホ: …" becomes one line per device
+  return String(text || '').split(/(?=(?:PC|スマホ|キーボード)\s*[:：])/).map(s => s.trim()).filter(Boolean).map(s => {
+    const m = s.match(/^(PC|スマホ|キーボード)\s*[:：]\s*([\s\S]*)$/);
+    return m ? `<div class="ctl"><b>${m[1]}</b><span>${esc(m[2])}</span></div>` : `<div class="ctl plain">${esc(s)}</div>`;
+  }).join('');
+}
+function gameCard(g){
+  const facts = [['操作', controlsHtml(g.controlsJa)], ['収益の仕掛け', g.hooks.length ? ticks(g.hooks) : esc(g.summaryJa)]].filter(([, html]) => html);
+  return `<article class="panel game-card${g.tier === 'S' ? ' feature' : ''}">
+    <button class="game-cover" data-play="${esc(g.id)}" aria-label="${esc(g.titleJa)}をこの画面で遊ぶ">${g.cover ? `<img loading="lazy" src="${g.cover}" width="1280" height="720" alt="">` : esc(g.titleJa)}</button>
+    <div class="game-info">
+      <div class="game-rail">${rankBadge(g.tier)}<span class="pill">${esc(g.rail)}</span></div>
+      <h3>${esc(g.titleJa)}<small>${esc(g.titleEn)}</small></h3>
+      ${g.genreJa ? `<p class="game-genre">${esc(g.genreJa)}</p>` : ''}
+      <div class="game-actions">
+        <button class="go play" data-play="${esc(g.id)}">🎮 この画面で遊ぶ</button>
+        <a class="go open" href="${esc(g.url)}" target="_blank" rel="noopener">↗ 全画面で開く</a>
+      </div>
+      <dl class="game-facts">${facts.map(([name, html]) => `<dt>${name}</dt><dd>${html}</dd>`).join('')}</dl>
+    </div></article>`;
+}
+function withNames(text){ // the plan talks about "g02"; say which game that is
+  return esc(text).replace(/\bg\d\d\b/g, id => {
+    const b = (DATA.biz.gameBlueprints || []).find(x => x.id.startsWith(id + '-'));
+    return b ? `<a href="#" data-jump="plan-${esc(b.id)}">${id}「${esc(b.titleJa.replace(/（[^）]*）/g, ''))}」</a>` : id;
+  });
+}
+function verdictHtml(biz){
+  const [, lead, rest] = String(biz.executiveSummaryJa || '').match(/^([^。]*。?)([\s\S]*)$/);
+  const steps = (biz.recommendedOrderJa || []).map(s => {
+    const m = s.match(/^([^：]{1,24})：([\s\S]*)$/);
+    return `<li${/^いまはやらない/.test(s) ? ' class="skip"' : ''}><div>${m ? `<b>${withNames(m[1])}</b>${withNames(m[2])}` : withNames(s)}</div></li>`;
+  });
+  return `<div class="panel verdict"><div><p class="lead">${withNames(lead)}</p><p>${withNames(rest)}</p></div><ol class="steps" style="--rows:${Math.ceil(steps.length / 2)}">${steps.join('')}</ol></div>`;
+}
+const RAIL_ROWS = [
+  ['realisticMonthlyJa', '現実的な収入'], ['revenueModelJa', '稼ぎ方'], ['feeAndSplitJa', '取り分と手数料'], ['upfrontCostJa', '始める費用'],
+  ['ecpmOrPriceJa', '単価と価格'], ['discoveryJa', '集客のしかた'], ['aiPolicyJa', 'AIの決まり'], ['japanPayoutJa', '日本での受け取り'],
+  ['prosJa', '良い点'], ['consJa', '弱い点'],
+];
+function railsHtml(rails){
+  return `
+    <table class="sheet rails-wide">
+      <thead><tr><td></td>${rails.map(r => `<th scope="col">${rankBadge(r.tier)}${esc(r.nameJa)}</th>`).join('')}</tr></thead>
+      <tbody>${RAIL_ROWS.map(([k, name], n) => `<tr class="${n ? '' : 'r-income'}"><th scope="row">${name}</th>${rails.map(r => `<td>${either(r[k])}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <div class="rails-narrow">${rails.map(r => `
+      <details class="rail">
+        <summary>${rankBadge(r.tier)}<span>${esc(r.nameJa)}</span><small>${esc(r.realisticMonthlyJa)}</small></summary>
+        <dl>${RAIL_ROWS.slice(1).map(([k, name]) => `<dt>${name}</dt><dd>${either(r[k])}</dd>`).join('')}</dl>
+      </details>`).join('')}</div>`;
+}
+function planCard(b){
+  const live = DATA.games.find(g => g.plan === b.id);
+  const rows = [
+    ['集客の流れ', b.secondaryFunnelJa], ['収益の仕掛け', b.monetizationHooksJa], ['収入の試算', b.unitEconomicsJa],
+    ['Shortsの見せ方', b.shortsMarketingHookJa], ['いちばんのリスク', b.riskJa],
+  ].filter(([, v]) => v && v.length);
+  return `<article class="panel plan anchor${live ? '' : ' idea'}" id="plan-${esc(b.id)}">
+    <div class="plan-head">
+      ${live && live.cover ? `<button class="plan-art" data-play="${esc(live.id)}" aria-label="${esc(live.titleJa)}を遊ぶ"><img loading="lazy" src="${live.cover}" width="1280" height="720" alt=""></button>` : '<div class="plan-art">画面はまだない</div>'}
+      <div>
+        <div class="plan-tags">${rankBadge(b.tier)}${live ? '<span class="pill live">いま遊べる</span>' : '<span class="pill">企画だけ（まだ遊べない）</span>'}<span class="pill">${esc(b.id.slice(0, 3))}</span></div>
+        <h3>${esc(b.titleJa)}<small>${esc(b.titleEn)}</small></h3>
+      </div>
+    </div>
+    <dl><dt>遊びの中身</dt><dd>${esc(b.genreJa)}</dd><dt>主な売り場</dt><dd class="main">${esc(b.primaryRailJa)}</dd>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${either(v)}</dd>`).join('')}</dl>
+  </article>`;
+}
+function casesHtml(cases){
+  const title = c => /^https?:\/\//.test(c.sourceUrl || '') ? `<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : `<b>${esc(c.title)}</b>`;
+  return `<table class="sheet cases">
+    <thead><tr><th>作品</th><th>売り場</th><th>売り方</th><th>数字</th><th>学べること</th></tr></thead>
+    <tbody>${cases.map(c => `<tr>
+      <td>${title(c)}<small>${esc(c.genreJa)}</small></td><td data-l="売り場">${esc(c.rail)}</td><td data-l="売り方">${esc(c.monetizationJa)}</td>
+      <td data-l="数字">${esc(c.evidenceMetricJa)}</td><td data-l="学べること">${withNames(c.takeawayJa)}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderGames(){
+  const {games, biz} = DATA, rails = biz.rails || [], plans = biz.gameBlueprints || [], cases = biz.caseStudies || [];
+  const live = plans.filter(b => games.some(g => g.plan === b.id)).length;
+  const report = DATA.reports.find(r => r.key === 'games');
+  document.getElementById('games-headline').textContent = `いま遊べるゲーム ${games.length}本と、稼ぎ方の計画`;
+  document.getElementById('games-play').innerHTML = games.map(gameCard).join('') || '<p>遊べるゲームはまだありません。games/ に index.html と game_meta.json を置いてビルドし直すと、ここに並びます。</p>';
+  const parts = [ // [anchor, jump button, heading, note, content]
+    ['games-play', '遊ぶ'],
+    biz.executiveSummaryJa && ['games-verdict', '結論と手順', '収益化の結論と、やる順番', '', verdictHtml(biz)],
+    rails.length && ['games-rails', `売り場${rails.length}つ`, `売り場${rails.length}つの比較`, '', railsHtml(rails)],
+    plans.length && ['games-plans', `企画${plans.length}本`, `ゲーム企画${plans.length}本`, `いま遊べるのは${live}本。${plans.length > live ? `点線の${plans.length - live}本は、まだ遊べません。` : ''}上から優先順です。`, `<div class="plans">${plans.map(planCard).join('')}</div>`],
+    cases.length && ['games-cases', `実例${cases.length}本`, `実例${cases.length}本`, '作品名を押すと出典が開きます。', casesHtml(cases)],
+    report && ['games-report', 'レポート', 'レポート全文', '', `<details class="full" id="games-full"><summary>マネタイズ戦略レポートを読む（約${(report.chars / 10000).toFixed(1)}万字）</summary><article class="doc" id="games-doc"></article></details>`],
+  ].filter(Boolean);
+  document.getElementById('games-jump').innerHTML = parts.map(([id, chip]) => `<button data-jump="${id}">${chip}</button>`).join('');
+  document.getElementById('games-biz').innerHTML = parts.slice(1).map(([id, , title, note, body]) => `<div class="sec" id="${id}"><h2>${title}</h2>${note ? `<p>${note}</p>` : ''}</div>${body}`).join('');
+  const full = document.getElementById('games-full'), doc = document.getElementById('games-doc');
+  if (full) full.ontoggle = () => { if (full.open && !doc.dataset.key) loadReport('games', doc); };
+}
+
+/* ---------- game player ---------- */
+const player = document.getElementById('player'), stage = document.getElementById('player-stage');
+const behindPlayer = document.querySelectorAll('body > header, main');
+let playerOpener = null;
+function openGame(id, opener){
+  const g = DATA.games.find(x => x.id === id);
+  if (!g) return;
+  playerOpener = opener;
+  document.getElementById('player-title').textContent = g.titleJa;
+  document.getElementById('player-tab').href = g.url;
+  document.getElementById('player-full').classList.toggle('hidden', !document.fullscreenEnabled);
+  stage.style.backgroundImage = g.cover ? `url("${g.cover}")` : ''; // shown while the game loads
+  const frame = document.createElement('iframe');
+  frame.title = g.titleJa;
+  frame.allow = 'autoplay; gamepad; clipboard-write; web-share; screen-wake-lock; accelerometer; gyroscope';
+  frame.allowFullscreen = true;
+  frame.onload = () => { stage.style.backgroundImage = ''; frame.contentWindow.focus(); }; // keys work without a first click
+  frame.src = g.url;
+  stage.replaceChildren(frame);
+  player.classList.remove('hidden');
+  document.documentElement.classList.add('locked');
+  behindPlayer.forEach(el => { el.inert = true; });
+  history.pushState({game: id}, ''); // Back closes the game instead of leaving the site
+}
+function closeGame(){
+  if (player.classList.contains('hidden')) return;
+  stage.replaceChildren(); // removing the frame also stops its sound
+  player.classList.add('hidden');
+  document.documentElement.classList.remove('locked');
+  behindPlayer.forEach(el => { el.inert = false; });
+  playerOpener?.focus({preventScroll: true});
+  if (history.state?.game) history.back(); // drop the entry openGame added
+}
+addEventListener('popstate', () => { closeGame(); if (DATA) { const r = parseUrlRoute(); showTab(r.tab, r.chId); } });
+document.getElementById('player-close').onclick = closeGame;
+document.getElementById('player-full').onclick = async () => { await stage.requestFullscreen(); stage.firstChild?.contentWindow.focus(); };
+document.getElementById('player-tab').onclick = () => setTimeout(closeGame); // two copies would share one save and both play sound
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement) { closeGame(); closeModal(); } });
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-play],[data-jump],[data-report],[data-watch]');
+  if (!t) return;
+  e.preventDefault();
+  const {play, jump, report, watch} = t.dataset;
+  if (play) openGame(play, t);
+  if (jump) {
+    const el = document.getElementById(jump);
+    if (el) {
+      if (el.tagName === 'DETAILS') el.open = true;
+      el.querySelector('details.r-group')?.setAttribute('open', '');
+      el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+  }
+  if (report) {
+    showReport(report);
+    const rc = document.getElementById('report-card');
+    if (rc && rc.tagName === 'DETAILS') rc.open = true;
+    if (!t.closest('#report-picker')) { showTab('research'); rc?.scrollIntoView(); }
+  }
+  if (watch) {
+    const ep = DATA.episodes.find(x => x.id === watch);
+    playVid(ep.tag, ep.videos.ja || ep.videos.en);
+  }
+});
+
+function pickThumb(uid, idx, btn){
+  const rec = VIDEO_BY_UID[uid];
+  const ep = rec ? rec.ep : DATA.episodes.find(x=>x.id===uid);
+  if (!ep || !ep.thumbs || !ep.thumbs[idx]) return;
+  const img = document.getElementById('img-'+uid);
+  img.src = ep.thumbs[idx].src;
+  const lbl = rec ? (rec.ch.id.toUpperCase()+' '+ep.code) : ep.tag;
+  img.parentElement.setAttribute('onclick', `openModal('${esc(lbl)} サムネ拡大','<img src=\\'${ep.thumbs[idx].src}\\'>')`);
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function playVid(title, src){
+  openModal(title, `<video src="${src}" controls autoplay playsinline></video>`);
+}
+function showScript(uid){
+  const rec = VIDEO_BY_UID[uid];
+  const ep = rec ? rec.ep : DATA.episodes.find(x=>x.id===uid);
+  if (!ep) return;
+  const lbl = rec ? (rec.ch.chJa+' '+ep.code) : ep.tag;
+  openModal(`${lbl} 日本語台本`, `<pre class="md">${esc(ep.scriptJaMd)}</pre>`);
+}
+
+const TABS = ['genres','channels','research','tts','games'];
+const parseUrlRoute = () => {
+  const h = location.hash.slice(1);
+  if (h.startsWith('genres/')) return {tab: 'genres', chId: h.slice(7)};
+  return {tab: TABS.includes(h) ? h : 'genres', chId: null};
+};
+function showTab(t, chId = null){
+  TABS.forEach(x => {
+    const btn = document.querySelector(`[data-tab="${x}"]`);
+    document.getElementById('tab-' + x).classList.toggle('hidden', x !== t);
+    btn.classList.toggle('active', x === t);
+    btn.setAttribute('aria-current', x === t ? 'page' : 'false');
+  });
+  if (t === 'genres') {
+    if (chId && DATA) openChannelVideos(chId, false);
+    else closeChannelVideos(false);
+  }
+  const targetHash = (t === 'genres' && chId) ? '#genres/' + chId : (t === 'genres' ? location.pathname + location.search : '#' + t);
+  history.replaceState(null, '', targetHash);
+  scrollTo(0, 0);
+  pauseAudio();
+  if (t === 'research' && DATA && !document.getElementById('report').dataset.key && researchReports().length) showReport(researchReports()[0].key);
+}
+document.getElementById('btn-back-ch').onclick = () => closeChannelVideos(true);
+document.querySelectorAll('[data-tab]').forEach(btn=>{ btn.onclick = ()=> showTab(btn.dataset.tab, null); });
+addEventListener('hashchange', () => { const r = parseUrlRoute(); showTab(r.tab, r.chId); });
+const pageHeader = document.querySelector('body > header');
+new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', pageHeader.offsetHeight + 'px')).observe(pageHeader);
+showTab(parseUrlRoute().tab, null);
+
+fetch('data.json?v=' + Date.now()).then(r=>r.json()).then(d=>{
+  DATA = d;
+  const totalVids = d.episodes.reduce((a, c) => a + (c.episodeCount || 1), 0);
+  document.getElementById('tab-label-genres').textContent = `動画（${d.episodes.length}ch / ${totalVids}話）`;
+  document.getElementById('tab-label-channels').textContent = `全${d.channels.length}ch図鑑（日英分離）`;
+  document.getElementById('pilot-headline').textContent = `チャンネル一覧 ${d.episodes.length}ch（全${totalVids}話収録・クリックで動画一覧を開く）`;
+  document.getElementById('ch-headline').textContent = `全${d.channels.length}チャンネル構想・同名チェック済チャンネル名＆立ち上げ企画`;
+  // bad data in one tab must not blank the others
+  for (const draw of [renderGrid, renderChannels, renderResearch, renderAudio, renderGames]) {
+    try { draw(); } catch (e) { console.error(draw.name, e); }
+  }
+  const r = parseUrlRoute();
+  showTab(r.tab, r.chId);
+}).catch(e => {
+  console.error(e);
+  document.querySelector('main').insertAdjacentHTML('afterbegin', '<p>データを読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>');
+});
+
+document.querySelectorAll('[data-market]').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('[data-market]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    MARKET = btn.dataset.market;
+    renderGrid();
+  };
+});
+document.querySelectorAll('[data-mode]').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    MODE = btn.dataset.mode;
+    renderGrid();
+  };
+});
+document.querySelectorAll('[data-filter]').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    CH_FILTER = btn.dataset.filter;
+    renderChannels();
+  };
+});
+document.getElementById('btn-small').onclick = function(){
+  this.classList.toggle('active');
+  document.getElementById('grid').classList.toggle('compact');
+};
+</script>
+</body>
+</html>

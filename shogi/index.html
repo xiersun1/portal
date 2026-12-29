@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="将棋プロ道場" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>将棋プロ道場</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23F4EFE6'/%3E%3Cpath d='M32 10 49 17.5 54 54H10l5-36.5z' fill='%23F4E4C1' stroke='%239B743D' stroke-width='1.4'/%3E%3Cpath d='M22 27h20M23.5 36.5h17M20 46.5h24M32 27v19.5' stroke='%231F1C18' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./koma-font.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Minimal hairline icon sprite: 24px grid, 1.65 stroke -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-koma" viewBox="0 0 24 24"><path d="M12 3 18.5 6 21 21H3L5.5 6z"/><path d="M9 11h6M12 11v5.5M8.5 16.5h7"/></symbol>
+    <symbol id="i-rank" viewBox="0 0 24 24"><path d="M4 20V14h4.5v6M9.75 20V9h4.5v11M15.5 20V4H20v16M2.5 20h19"/></symbol>
+    <symbol id="i-dojo" viewBox="0 0 24 24"><path d="M3 5.5c3 1 6 1.25 9 1.25s6-.25 9-1.25M5 11h14M7.5 6.5V20M16.5 6.5V20M12 6.75V11"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 3 4.5v14c5 0 7.5.5 9 2 1.5-1.5 4-2 9-2v-14c-5 0-7.5.5-9 2zM12 6.5v14"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M15.1 14.5c.2-1 .7-1.75 1.4-2.5A6 6 0 1 0 7.5 12c.7.7 1.2 1.5 1.4 2.5z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 14 4 9.5 8.5 5M4 9.5h10.5a5.25 5.25 0 0 1 0 10.5H11"/></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><path d="M3.5 19.5h17M4 15l4.5-5 3.5 3 7-8M15 5h4v4"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15.25" cy="7" r="2.25"/><circle cx="8.75" cy="17" r="2.25"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21.5V4s1-1 3.75-1S13.5 5 16 5s3.5-1 3.5-1v10.5s-1 1-3.5 1-4.5-2-7.25-2S5 14.5 5 14.5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19zM15.5 9a4.2 4.2 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19zM21.5 9.5l-5 5M16.5 9.5l5 5"/></symbol>
+    <symbol id="i-first" viewBox="0 0 24 24"><path d="M18 18.5 11 12l7-6.5M6.5 5.5v13"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18.5-7-6.5 7-6.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18.5 7-6.5-7-6.5"/></symbol>
+    <symbol id="i-last" viewBox="0 0 24 24"><path d="m6 18.5 7-6.5-7-6.5M17.5 5.5v13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7.5 4v16M7.5 4 4 7.5M7.5 4 11 7.5M16.5 20V4M16.5 20l3.5-3.5M16.5 20 13 16.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v5h5M4.5 9A8.25 8.25 0 1 1 4 14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11.5M9 12h11.5M9 18h11.5M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 14.2 9.8 20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5.5c0 4.4 3 7.4 7 8.5 4-1.1 7-4.1 7-8.5V6.5z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.75V5M12 19v2.25M4.75 12H2.5M21.5 12h-2.25M6.34 6.34 4.75 4.75M19.25 19.25l-1.59-1.59M17.66 6.34l1.59-1.59M4.75 19.25l1.59-1.59"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.3A8.5 8.5 0 1 1 9.7 3.8a6.8 6.8 0 0 0 10.5 10.5Z"/></symbol>
+  </svg>
+
+  <!-- 対局 (Zen Single-Column Craft View — inspired by ひとふで迷路) -->
+  <main class="view active" id="view-play">
+    <!-- Feather-light editorial top bar + razor-thin 2px advantage hairline -->
+    <header class="zen-bar">
+      <div class="zen-bar-row">
+        <div class="zen-left">
+          <button type="button" class="zen-step" id="btnPrevLevel" aria-label="前のレベル"><svg class="i"><use href="#i-prev"/></svg></button>
+          <button type="button" class="zen-stage-pick" id="btnQuickLevel" aria-label="レベルを変更">
+            <span class="zen-pre">第</span>
+            <strong class="zen-num" id="aiLevelChip">1</strong>
+            <span class="zen-suf">戦</span>
+            <svg class="i zen-grid-ic"><use href="#i-grid"/></svg>
+          </button>
+          <button type="button" class="zen-step" id="btnNextLevel" aria-label="次のレベル"><svg class="i"><use href="#i-next"/></svg></button>
+        </div>
+
+        <div class="zen-center">
+          <span class="opp-name" id="aiName">入門の番人・はじめの一歩</span>
+          <span class="opp-rank" id="aiMeta">15級</span>
+          <span class="thinking hidden" id="aiThinking" role="status" aria-label="相手が考え中"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="zen-right">
+          <span class="zen-stat" id="zenPlyText">0手</span>
+          <span class="zen-pct" id="evalBotPct">50%</span>
+          <span class="zen-cp" id="evalCpText">互角</span>
+          <span class="engine" id="engineBadge" tabindex="0" role="img" aria-label="将棋エンジンの状態">
+            <span class="dot"></span><span class="tip" id="engineBadgeText">エンジンに接続中</span>
+          </span>
+          <button type="button" class="zen-menu-btn" id="btnOpenMenu" aria-label="メニュー"><svg class="i"><use href="#i-menu"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Razor-thin 2px edge-to-edge advantage hairline -->
+      <button type="button" class="adv-hairline" id="evalBarWrap" aria-label="形勢">
+        <span class="adv-track"><span class="adv-fill" id="evalBarSente"></span><span class="adv-mid"></span></span>
+      </button>
+    </header>
+
+    <!-- Pure centered board stage -->
+    <section class="stage" id="playStage">
+      <div class="tray tray-top" id="handTop" aria-label="相手の持ち駒">
+        <span class="tray-label" id="handTopLabel">相手</span>
+        <div class="hand-pieces" id="handTopPieces"></div>
+      </div>
+
+      <div class="slab" id="playSlab">
+        <div class="file-coords" id="fileCoords" aria-hidden="true"></div>
+        <div class="rank-coords" id="rankCoords" aria-hidden="true"></div>
+        <div class="board-box">
+          <div class="shogi-board" id="shogiBoard" role="group" aria-label="将棋盤"></div>
+          <svg class="board-overlay" id="boardOverlay" viewBox="0 0 900 981" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <div class="tray tray-bottom" id="handBottom" aria-label="あなたの持ち駒">
+        <span class="tray-label" id="handBottomLabel">あなた</span>
+        <div class="hand-pieces" id="handBottomPieces"></div>
+      </div>
+    </section>
+
+    <!-- Whisper-quiet AI師匠 caption + bottom 3 tactile Washi pills -->
+    <footer class="zen-foot">
+      <section class="coach" id="coach" aria-label="AI師匠リアルタイムアドバイス">
+        <div class="coach-card">
+          <div class="coach-line" id="coachLine">
+            <div class="coach-meta" id="coachMeta">
+              <span class="coach-badge hidden" id="coachBadge"></span>
+              <span class="coach-castle hidden" id="coachCastleChip"></span>
+              <span class="grade-pill hidden" id="lastMoveGrade"></span>
+              <button type="button" class="coach-step-pill hidden" id="btnCoachStepHint" aria-label="段階ヒント">
+                <svg class="i"><use href="#i-bulb"/></svg><span id="coachStepLabel">段階ヒント</span>
+              </button>
+            </div>
+            <span class="coach-text" id="senseiMessage" aria-live="polite"></span>
+            <button type="button" class="coach-more" id="btnCoachMore" aria-label="くわしく読む" aria-expanded="false"><svg class="i"><use href="#i-down"/></svg></button>
+          </div>
+          <p class="coach-detail" id="senseiDetail"></p>
+
+          <div class="coach-row hidden" id="coachHintControls">
+            <button type="button" class="washi-pill primary sm" id="btnHintNext">次のヒント (2/3)</button>
+            <button type="button" class="washi-pill sm" id="btnHintAnswer">答えを見る</button>
+          </div>
+
+          <div class="hints-list hidden" id="hintsList"></div>
+
+          <div class="coach-row hidden" id="blunderUndoBar">
+            <button type="button" class="washi-pill warn sm" id="btnSenseiUndo"><svg class="i"><use href="#i-undo"/></svg>戻して試す</button>
+          </div>
+          <div class="coach-row hidden" id="viewingBar">
+            <button type="button" class="washi-pill primary sm" id="btnRetryFromHere"><svg class="i"><use href="#i-reset"/></svg>ここからやり直す</button>
+            <button type="button" class="washi-pill sm" id="btnBackToLive">最新の局面へ</button>
+          </div>
+          <div class="coach-row hidden" id="overBar">
+            <button type="button" class="washi-pill primary sm" id="btnOverReview">感想戦で振り返る</button>
+            <button type="button" class="washi-pill sm" id="btnOverRematch">もう一局</button>
+          </div>
+          <div class="coach-row hidden" id="nyugyokuBar">
+            <button type="button" class="washi-pill primary sm" id="btnNyugyoku">入玉宣言で勝つ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature 3-pill floating footer (exact ひとふで迷路 rhythm) -->
+      <div class="actions" role="toolbar" aria-label="対局の操作">
+        <button type="button" class="washi-pill act" id="btnUndo"><svg class="i"><use href="#i-undo"/></svg><span>ひとつ戻す</span></button>
+        <button type="button" class="washi-pill act act-hint" id="btnHint"><svg class="i"><use href="#i-bulb"/></svg><span id="hintBtnLabel">ヒント</span></button>
+        <button type="button" class="washi-pill act" id="btnRecord" aria-controls="recordPanel"><svg class="i"><use href="#i-record"/></svg><span>棋譜・感想</span></button>
+      </div>
+    </footer>
+
+    <!-- 棋譜・感想戦: clean slide-over Washi sheet (never crowds the board!) -->
+    <aside class="panel" id="recordPanel" aria-label="棋譜・感想戦">
+      <div class="grab" data-grab></div>
+      <div class="panel-head">
+        <h2>棋譜・感想戦</h2>
+        <span class="turn-pill" id="turnPill"></span>
+        <button type="button" class="icon-btn" id="btnCopySfen" aria-label="局面をSFENでコピー" title="局面をSFENでコピー"><svg class="i"><use href="#i-copy"/></svg></button>
+        <button type="button" class="icon-btn" id="btnRecordClose" aria-label="閉じる"><svg class="i"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="replay-bar">
+        <button type="button" class="icon-btn" id="btnNavStart" aria-label="初手へ"><svg class="i"><use href="#i-first"/></svg></button>
+        <button type="button" class="icon-btn" id="btnNavPrev" aria-label="1手戻る"><svg class="i"><use href="#i-prev"/></svg></button>
+        <span class="ply-counter" id="plyCounter">0 / 0手</span>
+        <button type="button" class="icon-btn" id="btnNavNext" aria-label="1手進む"><svg class="i"><use href="#i-next"/></svg></button>
+        <button type="button" class="icon-btn" id="btnNavEnd" aria-label="最新の局面へ"><svg class="i"><use href="#i-last"/></svg></button>
+      </div>
+      <div class="panel-body" id="recordBody">
+        <button type="button" class="btn gold sheet-retry hidden" id="btnRetryInSheet"><svg class="i"><use href="#i-reset"/></svg>ここからやり直す</button>
+        <button type="button" class="btn block" id="btnReview">この対局を感想戦で解析</button>
+        <div class="review hidden" id="reviewPanel">
+          <dl class="review-stats">
+            <div><dt>一致度</dt><dd id="revAccuracy">--</dd></div>
+            <div><dt>推定棋力</dt><dd id="revEstRank">--</dd></div>
+            <div><dt>悪手 / 疑問手</dt><dd id="revMistakes">--</dd></div>
+          </dl>
+          <div class="chart" id="chartBox">
+            <svg id="reviewChart" role="img" aria-label="勝率の推移グラフ"></svg>
+            <div class="chart-tip hidden" id="chartTip"></div>
+          </div>
+          <div class="turning-points" id="turningPoints"></div>
+        </div>
+        <div class="kif-list" id="kifList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 段位・成長カルテ -->
+  <main class="view page" id="view-roadmap">
+    <header class="subpage-bar">
+      <button type="button" class="back-pill" data-back-play><svg class="i"><use href="#i-prev"/></svg><span>対局へ</span></button>
+      <h2 class="subpage-title">段位・成長カルテ</h2>
+      <button type="button" class="zen-menu-btn" data-open-menu aria-label="メニュー"><svg class="i"><use href="#i-menu"/></svg></button>
+    </header>
+    <div class="page-inner">
+      <div class="standing">
+        <span class="koma standing-koma" id="playerBadge" data-p="K" aria-hidden="true"></span>
+        <div class="standing-main">
+          <strong id="playerRankText">15級</strong>
+          <div class="progress"><span id="rmProgress"></span></div>
+          <span class="standing-count"><b id="rmCleared">0</b> / 99 撃破</span>
+        </div>
+        <dl class="standing-stats">
+          <div><dt>最高撃破</dt><dd id="rmMaxLv">未挑戦</dd></div>
+          <div><dt>通算成績</dt><dd id="rmRecord">0勝 0敗</dd></div>
+        </dl>
+      </div>
+      <section class="growth-card" id="growthCard" aria-label="成長カルテ">
+        <div class="growth-head">
+          <div class="growth-title">
+            <h3>成長カルテ</h3>
+            <span class="growth-sub" id="growthSub">対局データから4軸を自動計測</span>
+          </div>
+          <dl class="growth-kpis">
+            <div><dt>直近精度</dt><dd id="growthAccuracy">--</dd></div>
+            <div><dt>解析手数</dt><dd id="growthMoves">0手</dd></div>
+          </dl>
+        </div>
+        <div class="growth-grid">
+          <div class="growth-radar" id="growthRadarBox"></div>
+          <div class="growth-axes" id="growthAxes"></div>
+        </div>
+        <div class="growth-drill" id="growthDrill">
+          <div class="growth-drill-info">
+            <span class="growth-drill-kicker">今日のおすすめ特訓</span>
+            <strong id="growthDrillTitle">頭金（あたまきん）</strong>
+            <span class="growth-drill-reason" id="growthDrillReason">1手ずつ確実に仕留める終盤力を鍛えよう</span>
+          </div>
+          <button type="button" class="btn gold sm" id="btnStartRecommendedDrill">特訓へ進む</button>
+        </div>
+      </section>
+      <div class="roadmap-tiers" id="roadmapTiers"></div>
+    </div>
+  </main>
+
+  <!-- 道場 (Exact same Zen Single-Column Craft View!) -->
+  <main class="view" id="view-dojo">
+    <header class="zen-bar">
+      <div class="zen-bar-row">
+        <div class="zen-left">
+          <button type="button" class="zen-step" id="btnDojoPrev" aria-label="前の問題"><svg class="i"><use href="#i-prev"/></svg></button>
+          <button type="button" class="zen-stage-pick" id="btnDojoList" aria-controls="dojoPanel" aria-label="問題一覧">
+            <span class="zen-pre">第</span>
+            <strong class="zen-num" id="dojoNumText">1</strong>
+            <span class="zen-suf">問</span>
+            <svg class="i zen-grid-ic"><use href="#i-grid"/></svg>
+          </button>
+          <button type="button" class="zen-step" id="btnDojoNextTop" aria-label="次の問題"><svg class="i"><use href="#i-next"/></svg></button>
+        </div>
+
+        <div class="zen-center dojo-center-meta">
+          <span class="dojo-tag" id="dojoTag"></span>
+          <h2 class="dojo-head-title" id="dojoTitle"></h2>
+          <p class="dojo-head-sub" id="dojoSubtitle"></p>
+        </div>
+
+        <div class="zen-right">
+          <div class="seg seg-sm" role="group" aria-label="道場の種類">
+            <button type="button" class="subtab active" data-dojo="tsume" aria-pressed="true">詰将棋</button>
+            <button type="button" class="subtab" data-dojo="opening" aria-pressed="false">囲い</button>
+          </div>
+          <span class="zen-stat" id="dojoIndex">1 / 15</span>
+          <button type="button" class="zen-menu-btn" data-open-menu aria-label="メニュー"><svg class="i"><use href="#i-menu"/></svg></button>
+        </div>
+      </div>
+      <div class="adv-hairline dojo-hairline"><span class="adv-track"><span class="adv-fill" id="dojoProgressBar"></span></span></div>
+    </header>
+
+    <section class="stage dojo-stage">
+      <div class="tray tray-top" aria-label="相手の持ち駒">
+        <span class="tray-label">相手</span>
+        <div class="hand-pieces" id="dojoHandTop"></div>
+      </div>
+      <div class="slab">
+        <div class="file-coords" id="dojoFileCoords" aria-hidden="true"></div>
+        <div class="rank-coords" id="dojoRankCoords" aria-hidden="true"></div>
+        <div class="board-box">
+          <div class="shogi-board" id="dojoBoard" role="group" aria-label="練習盤"></div>
+          <svg class="board-overlay" id="dojoOverlay" viewBox="0 0 900 981" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="tray tray-bottom" aria-label="あなたの持ち駒">
+        <span class="tray-label">あなた</span>
+        <div class="hand-pieces" id="dojoHandBottom"></div>
+      </div>
+    </section>
+
+    <footer class="zen-foot">
+      <div class="dojo-feedback" id="dojoFeedback" aria-live="polite"></div>
+      <div class="actions dojo-actions">
+        <button type="button" class="washi-pill act" id="btnDojoReset"><svg class="i"><use href="#i-reset"/></svg><span>最初から</span></button>
+        <button type="button" class="washi-pill act act-hint" id="btnDojoHint"><svg class="i"><use href="#i-bulb"/></svg><span>ヒント</span></button>
+        <button type="button" class="washi-pill act" id="btnDojoNext"><span>次の問題</span><svg class="i"><use href="#i-arrow-r"/></svg></button>
+      </div>
+    </footer>
+
+    <aside class="panel dojo-panel" id="dojoPanel" aria-label="問題一覧">
+      <div class="grab" data-grab></div>
+      <div class="panel-head">
+        <h2 id="dojoPanelTitle">詰将棋</h2>
+        <button type="button" class="icon-btn" id="btnDojoPanelClose" aria-label="閉じる"><svg class="i"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="panel-body dojo-list" id="dojoList"></div>
+    </aside>
+  </main>
+
+  <!-- 図鑑 -->
+  <main class="view page" id="view-guide">
+    <header class="subpage-bar">
+      <button type="button" class="back-pill" data-back-play><svg class="i"><use href="#i-prev"/></svg><span>対局へ</span></button>
+      <div class="seg seg-sm" role="group" aria-label="図鑑の種類">
+        <button type="button" class="subtab active" data-guide="pieces" aria-pressed="true">駒の動き</button>
+        <button type="button" class="subtab" data-guide="rules" aria-pressed="false">基本ルール</button>
+      </div>
+      <button type="button" class="zen-menu-btn" data-open-menu aria-label="メニュー"><svg class="i"><use href="#i-menu"/></svg></button>
+    </header>
+    <div class="page-inner">
+      <div id="guidePieces">
+        <ul class="legend">
+          <li><span class="lg-dot"></span>1マス</li>
+          <li><svg class="lg-arrow" viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6"/></svg>どこまでも</li>
+          <li><span class="lg-ring"></span>飛び越す</li>
+        </ul>
+        <div class="piece-guide-grid" id="pieceGuideGrid"></div>
+      </div>
+      <div class="rules-grid hidden" id="rulesGrid"></div>
+    </div>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- メニューシート (Clean minimal navigation & actions drawer, keeping the board 100% calm!) -->
+  <dialog class="sheet menu-sheet hidden" id="menuModal" aria-labelledby="menuTitle">
+    <div class="grab" data-grab></div>
+    <div class="sheet-head">
+      <div class="menu-brand">
+        <span class="hanko-seal" aria-hidden="true">王</span>
+        <div>
+          <h2 id="menuTitle">将棋プロ道場</h2>
+          <span class="menu-sub">和紙と墨の本格対局</span>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="閉じる"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <nav class="menu-nav" aria-label="メイン">
+        <button type="button" class="menu-row tab-btn active" data-tab="play" aria-current="page"><svg class="i"><use href="#i-koma"/></svg><span>対局</span><small>AI師匠・実戦</small></button>
+        <button type="button" class="menu-row tab-btn" data-tab="roadmap"><svg class="i"><use href="#i-rank"/></svg><span>段位・成長カルテ</span><small>全99段階</small></button>
+        <button type="button" class="menu-row tab-btn" data-tab="dojo"><svg class="i"><use href="#i-dojo"/></svg><span>道場</span><small>詰将棋・囲い</small></button>
+        <button type="button" class="menu-row tab-btn" data-tab="guide"><svg class="i"><use href="#i-book"/></svg><span>図鑑</span><small>駒の動き・ルール</small></button>
+      </nav>
+      <div class="rows">
+        <button type="button" class="row" id="btnSettings" aria-haspopup="dialog"><span>設定・相手レベル</span><svg class="i"><use href="#i-tune"/></svg></button>
+        <button type="button" class="row" id="btnSound"><span>効果音</span><span class="row-val" id="soundStateLabel">オン</span></button>
+        <button type="button" class="row" id="btnTheme"><span>外観テーマ</span><span class="row-val" id="themeStateLabel">和紙</span></button>
+        <button type="button" class="row row-danger" id="btnResign" aria-haspopup="dialog"><span>投了する</span><svg class="i"><use href="#i-flag"/></svg></button>
+      </div>
+      <p class="engine-line" id="menuEngineLine"><span class="dot"></span><span id="menuEngineText">エンジンに接続中</span></p>
+    </div>
+  </dialog>
+
+  <!-- 設定 -->
+  <dialog class="sheet hidden" id="settingsModal" aria-labelledby="settingsTitle">
+    <div class="grab" data-grab></div>
+    <div class="sheet-head">
+      <h2 id="settingsTitle">設定</h2>
+      <button type="button" class="icon-btn" data-close aria-label="閉じる"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="level-readout">
+        <strong id="sliderLvLabel">Lv.1</strong>
+        <span id="sliderRankLabel">15級</span>
+        <span class="level-name" id="sliderNameLabel"></span>
+      </div>
+      <input type="range" id="levelSlider" min="1" max="99" value="1" aria-label="相手のレベル" />
+      <div class="chips">
+        <button type="button" class="chip" data-setlv="1"><b>1</b>入門</button>
+        <button type="button" class="chip" data-setlv="15"><b>15</b>初級</button>
+        <button type="button" class="chip" data-setlv="35"><b>35</b>中級</button>
+        <button type="button" class="chip" data-setlv="60"><b>60</b>有段</button>
+        <button type="button" class="chip" data-setlv="85"><b>85</b>プロ</button>
+        <button type="button" class="chip" data-setlv="99"><b>99</b>名人</button>
+      </div>
+      <button type="button" class="btn gold block big" id="btnNewGame">新しく対局する</button>
+
+      <div class="rows">
+        <div class="row row-static">
+          <span>外観<small>和紙（ライト）/ 墨（ダーク）</small></span>
+          <div class="seg seg-sm" role="group" aria-label="外観モード">
+            <button type="button" class="subtab active" data-theme-choice="light" aria-pressed="true">和紙</button>
+            <button type="button" class="subtab" data-theme-choice="dark" aria-pressed="false">墨</button>
+          </div>
+        </div>
+        <label class="row"><span>常時AI師匠アドバイス<small>盤面下にリアルタイムで一行助言</small></span><input type="checkbox" class="switch" id="chkAlwaysCoach" checked /></label>
+        <label class="row"><span>危険マスの警告<small>取られる場所を朱色の輪で表示</small></span><input type="checkbox" class="switch" id="chkDanger" checked /></label>
+        <label class="row"><span>形勢ライン<small>上部の極細ラインで勝率を表示</small></span><input type="checkbox" class="switch" id="chkEval" checked /></label>
+        <label class="row"><span>悪手ガード<small>大きく損した手を師匠が知らせる</small></span><input type="checkbox" class="switch" id="chkBlunderGuard" checked /></label>
+        <label class="row"><span>効果音</span><input type="checkbox" class="switch" id="chkSound" checked /></label>
+        <button type="button" class="row" id="btnFlip"><span>盤面を反転</span><svg class="i"><use href="#i-flip"/></svg></button>
+      </div>
+      <p class="engine-line" id="engineLine"><span class="dot"></span><span id="engineLineText">エンジンに接続中</span></p>
+    </div>
+  </dialog>
+
+  <!-- レベル詳細 -->
+  <dialog class="sheet hidden" id="levelModal" aria-labelledby="lvTitle">
+    <div class="grab" data-grab></div>
+    <div class="sheet-body level-detail">
+      <span class="koma big-koma" id="lvKoma" aria-hidden="true"></span>
+      <h2 id="lvTitle">Lv.1</h2>
+      <p class="level-name" id="lvName"></p>
+      <dl class="facts">
+        <div><dt>段級</dt><dd id="lvRank"></dd></div>
+        <div><dt>推定レート</dt><dd id="lvElo"></dd></div>
+        <div><dt>棋風</dt><dd id="lvStyle"></dd></div>
+      </dl>
+      <p class="lv-tip" id="lvTip"></p>
+      <button type="button" class="btn gold block big" id="btnLvStart">対局をはじめる</button>
+      <button type="button" class="btn ghost block" data-close>閉じる</button>
+    </div>
+  </dialog>
+
+  <!-- 成り -->
+  <dialog class="modal hidden" id="promoModal" aria-labelledby="promoTitle">
+    <h2 id="promoTitle">成りますか</h2>
+    <div class="promo-choices">
+      <button type="button" class="promo-choice promote" id="btnPromoYes"><span class="koma promo-koma" id="promoPreviewYes"></span><strong>成る</strong></button>
+      <button type="button" class="promo-choice keep" id="btnPromoNo"><span class="koma promo-koma" id="promoPreviewNo"></span><strong>成らない</strong></button>
+    </div>
+    <p id="promoDesc"></p>
+  </dialog>
+
+  <!-- 終局 (Signature ひとふで迷路 Washi Hanko Certificate + Double-Ring Sumi Pill!) -->
+  <dialog class="modal gameover-modal hidden" id="gameOverModal" aria-labelledby="goTitle">
+    <div class="hanko-card">
+      <span class="koma big-koma" id="goBadge" aria-hidden="true"></span>
+      <span class="hanko-mark" id="goHanko">勝</span>
+      <span class="hanko-vert" id="goVertLabel">第1局</span>
+    </div>
+    <span class="go-kicker" id="goKicker">CLEAR RESULT</span>
+    <h2 id="goTitle"></h2>
+    <p id="goSubtitle"></p>
+    <div class="stack">
+      <button type="button" class="btn sumi-ring block big" id="btnGoNextLv">次の相手へ →</button>
+      <button type="button" class="btn block" id="btnGoReview">感想戦で振り返る</button>
+      <button type="button" class="btn block" id="btnGoRematch">もう一局</button>
+      <button type="button" class="btn ghost block" id="btnGoClose">盤面を見る</button>
+    </div>
+  </dialog>
+
+  <!-- 投了の確認 -->
+  <dialog class="modal hidden" id="resignModal" aria-labelledby="resignTitle">
+    <h2 id="resignTitle">投了しますか</h2>
+    <p>この対局は負けとして記録されます。</p>
+    <div class="stack">
+      <button type="button" class="btn warn block big" id="btnResignYes">投了する</button>
+      <button type="button" class="btn ghost block" data-close>対局を続ける</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
