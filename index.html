@@ -25,7 +25,7 @@
   const ORIGIN_RE = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/i;
   const SHORTCUTS = {
     "/shogi": "/shogi/",
-    "/kebab": "/games/charcoal-and-lavash/",
+    "/kebab": "__STATIC__/portal/kebab/",
     "/charcoal": "/games/charcoal-and-lavash/",
     "/kebab3d": "/games/g14-kebab-chefs-3d/index.html",
     "/kebab2d": "/games/g13-kebab-shop-sim/index.html",
@@ -66,7 +66,7 @@
   }
 
   const origin = await fetchOrigin();
-  if (origin) {
+  if (mapped.startsWith("__STATIC__")) { location.replace(mapped.replace("__STATIC__", "")); return; } if (origin) {
     const dest = origin + suffix;
     location.replace(dest);
     setTimeout(() => {
